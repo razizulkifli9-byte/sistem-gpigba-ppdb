@@ -1404,7 +1404,7 @@
                     </div>
                     <div>
                         <h3 class="font-heading font-bold text-slate-900 text-base">Tetapan Pangkalan Data Google Sheets & Keselamatan Admin</h3>
-                        <p class="text-xs text-slate-500">Langkah 1 untuk perkongsian pautan rasmi kepada semua GPI, GBA & Tahfiz Daerah Bentong</p>
+                        <p class="text-xs text-slate-500">Sambungan terus ke Google Sheets rasmi PPD Bentong (Sudah tertanam secara kekal)</p>
                     </div>
                 </div>
                 <button onclick="closeCloudSetupModal()" class="text-slate-400 hover:text-slate-700 text-lg">
@@ -1415,11 +1415,11 @@
             <!-- Bahagian 1: Sambungan URL Google Apps Script -->
             <div class="bg-sky-50/70 p-4 rounded-2xl border border-sky-200 space-y-3">
                 <div class="flex items-center justify-between flex-wrap gap-2">
-                    <h4 class="font-heading font-bold text-sky-950 text-sm">A. Pautan Google Sites & Google Apps Script (Tanpa Had Bulanan)</h4>
-                    <span id="cloud-sync-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800">Mod Simpanan Tempatan</span>
+                    <h4 class="font-heading font-bold text-sky-950 text-sm">A. Pautan Google Apps Script PPD Bentong</h4>
+                    <span id="cloud-sync-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">Disambung ke Google Sheets</span>
                 </div>
                 <p class="text-xs text-sky-900 leading-relaxed">
-                    Aplikasi ini sudah dinaik taraf supaya <strong>terus berkomunikasi secara automatik dengan Google Sheets</strong> apabila dilancarkan melalui <strong>Google Apps Script Web App</strong> dan ditanam (<em>Embed</em>) ke dalam <strong>Google Sites PPD Bentong</strong>! Jika anda membuka fail ini secara terus dari pelayar luar, anda juga boleh menampal URL Web App di bawah:
+                    Pautan pangkalan data Google Sheets rasmi PPD Bentong telah ditanam secara kekal dalam aplikasi ini supaya semua guru dan pegawai terus bersambung secara langsung.
                 </p>
                 <div class="flex flex-col sm:flex-row gap-2">
                     <input type="url" id="google-script-url-input" placeholder="https://script.google.com/macros/s/AKfycb.../exec" class="flex-1 px-3 py-2 text-xs border border-sky-300 rounded-xl bg-white outline-none focus:ring-2 focus:ring-sky-600">
@@ -1429,18 +1429,11 @@
                 </div>
 
                 <!-- Kod Google Apps Script Siap Salin -->
-                <details open class="bg-white rounded-xl border border-sky-200 p-3 text-xs">
+                <details class="bg-white rounded-xl border border-sky-200 p-3 text-xs">
                     <summary class="font-bold text-sky-900 cursor-pointer select-none">
-                        <i class="fa-solid fa-code mr-1"></i> Panduan & Kod Lengkap Google Apps Script (<code>Code.gs</code>) Untuk Google Sites
+                        <i class="fa-solid fa-code mr-1"></i> Rujukan Kod Google Apps Script (<code>Code.gs</code>)
                     </summary>
                     <div class="mt-2.5 space-y-2 text-slate-700">
-                        <ol class="list-decimal list-inside space-y-1 text-[11px] leading-relaxed">
-                            <li>Buka <strong>Google Drive</strong> akaun PPD Bentong dan cipta satu fail <strong>Google Sheets</strong> baharu (namakan tab pertama sebagai <code>DataGuru</code>).</li>
-                            <li>Klik menu atas <strong>Extensions (Sambungan) &gt; Apps Script</strong>.</li>
-                            <li>Di dalam fail <code>Code.gs</code>, padam kod asal dan tampal kod di bawah.</li>
-                            <li>Klik tanda <strong><code>+</code></strong> di sebelah <em>Files</em> &gt; pilih <strong>HTML</strong> &gt; namakan sebagai <code>index</code>, kemudian tampal keseluruhan kod HTML papan pemuka ini ke dalamnya.</li>
-                            <li>Klik <strong>Deploy &gt; New deployment &gt; Web app</strong> (Tetapkan <em>Execute as: Me</em> dan <em>Who has access: Anyone</em>), salin pautan Web App tersebut dan masukkan ke dalam <strong>Google Sites PPD Bentong</strong> melalui menu <em>Insert &gt; Embed &gt; By URL</em>!</li>
-                        </ol>
                         <div class="relative">
                             <button type="button" onclick="copyAppsScriptCode()" class="absolute top-2 right-2 px-2.5 py-1 rounded-lg bg-slate-800 text-white text-[10px] font-bold hover:bg-slate-700">
                                 <i class="fa-solid fa-copy mr-1"></i> Salin Kod Code.gs
@@ -1652,9 +1645,10 @@ function doPost(e) {
         const SIGN_SCALE_STORAGE_KEY = 'ppd_bentong_sign_scale_v1';
         const ADMIN_PWD_KEY = 'ppd_bentong_admin_pwd_v1';
         const GSCRIPT_URL_KEY = 'ppd_bentong_gscript_url_v1';
+        const DEFAULT_GSCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxnndXK4R3o95T3vgWmgxk1_L8VfUGeSmq36lXWpUyVVLZvxENfqI6ftxL09ZqNhX3S/exec';
 
         let isAdminAuthenticated = false;
-        let googleScriptUrl = '';
+        let googleScriptUrl = DEFAULT_GSCRIPT_URL;
         let attendanceEvents = [];
         let activeAttendanceEventId = null;
         let customCertRecipients = [];
@@ -2159,7 +2153,7 @@ function doPost(e) {
 
         // Modal Tetapan Google Sheets & Import Pukal
         function openCloudSetupModal() {
-            googleScriptUrl = localStorage.getItem(GSCRIPT_URL_KEY) || '';
+            googleScriptUrl = localStorage.getItem(GSCRIPT_URL_KEY) || DEFAULT_GSCRIPT_URL;
             document.getElementById('google-script-url-input').value = googleScriptUrl;
             updateCloudSyncBadge();
             document.getElementById('cloud-setup-modal').classList.remove('hidden');
@@ -2186,17 +2180,11 @@ function doPost(e) {
 
         function saveGoogleScriptUrl() {
             const val = document.getElementById('google-script-url-input').value.trim();
-            googleScriptUrl = val;
-            if (val) {
-                localStorage.setItem(GSCRIPT_URL_KEY, val);
-                updateCloudSyncBadge();
-                syncToGoogleSheetsIfConfigured();
-                showToast("Pautan Google Sheets PPD disimpan & data semasa sedang disegerakkan!", "success");
-            } else {
-                localStorage.removeItem(GSCRIPT_URL_KEY);
-                updateCloudSyncBadge();
-                showToast("Pautan Google Sheets dipadam (kembali ke mod tempatan).", "info");
-            }
+            googleScriptUrl = val || DEFAULT_GSCRIPT_URL;
+            localStorage.setItem(GSCRIPT_URL_KEY, googleScriptUrl);
+            updateCloudSyncBadge();
+            syncToGoogleSheetsIfConfigured();
+            showToast("Pautan Google Sheets PPD disimpan & data semasa sedang disegerakkan!", "success");
         }
 
         function copyAppsScriptCode() {
@@ -4113,7 +4101,7 @@ Pejabat Pendidikan Daerah Bentong`
 
         // Mula Aplikasi Selepas Halaman Dimuatkan
         window.onload = function () {
-            googleScriptUrl = localStorage.getItem(GSCRIPT_URL_KEY) || '';
+            googleScriptUrl = localStorage.getItem(GSCRIPT_URL_KEY) || DEFAULT_GSCRIPT_URL;
             loadOfficialAssets();
             loadTeachersData();
             loadAttendanceEvents();
