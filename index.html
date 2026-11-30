@@ -127,22 +127,18 @@
     <!-- Notifikasi Toast -->
     <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm no-print"></div>
 
-    <!-- Bar Kawalan Simulator Tarikh (Untuk Ujian 1hb, 16hb & Hari Biasa) -->
+    <!-- Bar Status Tarikh Sistem Rasmi (Automatik 1hb & 16hb) -->
     <div class="bg-slate-900 text-slate-200 border-b border-slate-800 px-4 py-2 text-xs no-print">
-        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-2">
-            <div class="flex items-center gap-2 flex-wrap justify-center md:justify-start">
-                <span class="font-bold text-amber-400"><i class="fa-solid fa-calendar-check mr-1"></i> Simulator Tarikh Sistem:</span>
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+            <div class="flex items-center gap-2 flex-wrap justify-center sm:justify-start">
+                <span class="font-bold text-amber-400"><i class="fa-solid fa-calendar-check mr-1"></i> Status Sistem:</span>
                 <span id="sim-status-badge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
                     Menyemak tarikh...
                 </span>
-                <span class="text-slate-400 hidden sm:inline">| Tarikh Sistem: <strong id="current-date-display" class="text-white">-</strong></span>
             </div>
-            <div class="flex items-center gap-1.5 flex-wrap justify-center">
-                <span class="text-slate-400 mr-1">Uji Tarikh:</span>
-                <button id="btn-sim-today" onclick="updateDateSimulation('today')" class="sim-btn px-2.5 py-1 rounded-md text-xs font-bold bg-amber-400 text-slate-900">Hari Ini</button>
-                <button id="btn-sim-day1" onclick="updateDateSimulation('day1')" class="sim-btn px-2.5 py-1 rounded-md text-xs font-medium bg-slate-800 text-slate-300 hover:bg-slate-700">Simulasi 1hb (Buka)</button>
-                <button id="btn-sim-day16" onclick="updateDateSimulation('day16')" class="sim-btn px-2.5 py-1 rounded-md text-xs font-medium bg-slate-800 text-slate-300 hover:bg-slate-700">Simulasi 16hb (Buka)</button>
-                <button id="btn-sim-locked" onclick="updateDateSimulation('locked')" class="sim-btn px-2.5 py-1 rounded-md text-xs font-medium bg-slate-800 text-slate-300 hover:bg-slate-700">Hari Biasa (Kunci)</button>
+            <div class="text-slate-300 text-center sm:text-right">
+                <span>Tarikh Hari Ini: <strong id="current-date-display" class="text-white">-</strong></span>
+                <span class="hidden md:inline text-slate-400 ml-2">• Kemas Kini Data Sedia Ada: Setiap 1hb & 16hb Sahaja</span>
             </div>
         </div>
     </div>
@@ -2311,18 +2307,7 @@ function doPost(e) {
         }
 
         function updateDateSimulation(mode) {
-            simDateMode = mode;
-
-            document.querySelectorAll('.sim-btn').forEach(btn => {
-                btn.classList.remove('bg-amber-400', 'text-slate-900', 'font-bold');
-                btn.classList.add('bg-slate-800', 'text-slate-300', 'font-medium');
-            });
-
-            const activeBtn = document.getElementById(`btn-sim-${mode}`);
-            if (activeBtn) {
-                activeBtn.classList.remove('bg-slate-800', 'text-slate-300', 'font-medium');
-                activeBtn.classList.add('bg-amber-400', 'text-slate-900', 'font-bold');
-            }
+            simDateMode = 'today';
 
             const info = getSimulatedDateInfo();
             document.getElementById('current-date-display').textContent = info.formattedDate;
