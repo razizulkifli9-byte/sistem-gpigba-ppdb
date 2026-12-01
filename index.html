@@ -290,7 +290,7 @@
                         <span class="w-8 h-8 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-sm no-print"><i class="fa-solid fa-user-clock"></i></span>
                     </div>
                     <div id="kpi-pending" class="font-heading text-2xl sm:text-3xl font-extrabold text-amber-600 mt-2">0</div>
-                    <div class="text-[11px] text-slate-500 mt-1">Baharu Menunggu</div>
+                    <div class="text-[11px] text-slate-500 mt-1">Baharu / Keluar</div>
                 </div>
             </div>
 
@@ -323,6 +323,38 @@
                             </tr>
                         </thead>
                         <tbody id="pending-table-body"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Kotak Permohonan Bersara / Bertukar Keluar Daerah (Muncul jika ada laporan keluar) -->
+            <div id="exit-requests-box" class="hidden bg-rose-50 border border-rose-300 rounded-2xl p-5 shadow-xs no-print">
+                <div class="flex items-center justify-between mb-3">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-8 h-8 rounded-xl bg-rose-600 text-white flex items-center justify-center text-sm">
+                            <i class="fa-solid fa-user-minus"></i>
+                        </span>
+                        <div>
+                            <h3 class="font-heading font-bold text-rose-950 text-sm sm:text-base">
+                                Laporan Guru / Pegawai Bersara atau Bertukar Keluar Daerah Bentong
+                                <span id="exit-badge-count" class="ml-1.5 px-2 py-0.5 rounded-full text-xs bg-rose-600 text-white">0</span>
+                            </h3>
+                            <p class="text-xs text-rose-800">Rekod di bawah telah dikeluarkan daripada statistik aktif. Sila sahkan pemadaman kekal atau kembalikan ke aktif jika tersilap.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="overflow-x-auto bg-white rounded-xl border border-rose-200">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-rose-100/70 text-rose-950 text-xs uppercase border-b border-rose-200">
+                                <th class="py-2.5 px-3">Nama & No. KP</th>
+                                <th class="py-2.5 px-3">Sekolah Asal</th>
+                                <th class="py-2.5 px-3">Status & Catatan Keluar</th>
+                                <th class="py-2.5 px-3">Tarikh Lapor</th>
+                                <th class="py-2.5 px-3 text-right">Tindakan Admin</th>
+                            </tr>
+                        </thead>
+                        <tbody id="exit-table-body"></tbody>
                     </table>
                 </div>
             </div>
@@ -938,7 +970,7 @@
                     <i class="fa-solid fa-clipboard-check"></i> Rekod Kehadiran Kursus
                 </button>
                 <button id="subtab-teacher-update" onclick="switchTeacherSubTab('update')" class="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition">
-                    <i class="fa-solid fa-user-lock"></i> Kemas Kini Data (1hb & 16hb)
+                    <i class="fa-solid fa-user-lock"></i> Kemas Kini Data / Lapor Bersara
                 </button>
                 <button id="subtab-teacher-new" onclick="switchTeacherSubTab('new')" class="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition">
                     <i class="fa-solid fa-user-plus"></i> Daftar Guru Baharu Daerah
@@ -1057,7 +1089,7 @@
                         </div>
                         <div>
                             <h3 class="font-heading font-bold text-slate-900 text-lg">Pengesahan Identiti Guru / Pegawai (Kawalan Privasi Data)</h3>
-                            <p class="text-xs text-slate-500 mt-0.5">Sila masukkan <strong>Email DELIMa</strong> dan <strong>No. Kad Pengenalan</strong> anda. Sistem hanya memaparkan rekod peribadi anda sahaja supaya data pengguna lain kekal terpelihara.</p>
+                            <p class="text-xs text-slate-500 mt-0.5">Sila masukkan <strong>Email DELIMa</strong> dan <strong>No. Kad Pengenalan</strong> anda untuk menyunting rekod peribadi atau melapor status <strong>Bersara / Bertukar Keluar Daerah Bentong</strong>.</p>
                         </div>
                     </div>
 
@@ -1210,6 +1242,53 @@
                             </button>
                         </div>
                     </form>
+
+                    <!-- Zon Permohonan Padam Data / Bersara / Bertukar Keluar Daerah Bentong (Buka Setiap Hari) -->
+                    <div class="pt-5 border-t border-rose-200">
+                        <div class="bg-rose-50/70 p-4 rounded-2xl border border-rose-200 space-y-3">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                                <div class="flex items-start gap-2.5">
+                                    <div class="w-8 h-8 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center shrink-0 mt-0.5">
+                                        <i class="fa-solid fa-user-slash"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-heading font-bold text-rose-950 text-sm">Permohonan Keluar Pangkalan Data (Bersara / Bertukar Keluar Daerah Bentong)</h4>
+                                        <p class="text-xs text-rose-800">Boleh dihantar <strong>pada bila-bila masa</strong> tanpa perlu menunggu 1hb atau 16hb. Rekod anda akan dikeluarkan daripada statistik aktif Daerah Bentong untuk pengesahan pemadaman oleh Pentadbir PPD.</p>
+                                    </div>
+                                </div>
+                                <button type="button" onclick="toggleSelfExitForm()" class="self-start sm:self-center px-3.5 py-2 rounded-xl text-xs font-bold bg-rose-600 hover:bg-rose-700 text-white shrink-0 transition">
+                                    <i class="fa-solid fa-right-from-bracket mr-1"></i> Lapor Bersara / Bertukar Keluar
+                                </button>
+                            </div>
+
+                            <form id="self-exit-form" onsubmit="handleTeacherSelfExit(event)" class="hidden pt-3 border-t border-rose-200/80 space-y-3 text-xs">
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                    <div>
+                                        <label class="block font-bold text-rose-950 mb-1">Sebab Keluar Daerah <span class="text-rose-600">*</span></label>
+                                        <select id="exit-reason" required class="w-full px-3 py-2 border border-rose-300 rounded-xl bg-white outline-none focus:ring-2 focus:ring-rose-600">
+                                            <option value="Bersara Wajib / Pilihan">Bersara Wajib / Pilihan</option>
+                                            <option value="Bertukar Keluar Daerah / Negeri">Bertukar Keluar Daerah / Negeri</option>
+                                            <option value="Tamat Kontrak / Meletak Jawatan">Tamat Kontrak / Meletak Jawatan</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="block font-bold text-rose-950 mb-1">Tarikh Kuat Kuasa <span class="text-rose-600">*</span></label>
+                                        <input type="date" id="exit-effective-date" required class="w-full px-3 py-2 border border-rose-300 rounded-xl bg-white outline-none focus:ring-2 focus:ring-rose-600">
+                                    </div>
+                                    <div>
+                                        <label class="block font-bold text-rose-950 mb-1">Catatan / PPD / Negeri Baharu</label>
+                                        <input type="text" id="exit-notes" placeholder="Contoh: Bertukar ke PPD Temerloh / Bersara Wajib" class="w-full px-3 py-2 border border-rose-300 rounded-xl bg-white outline-none focus:ring-2 focus:ring-rose-600">
+                                    </div>
+                                </div>
+                                <div class="flex items-center justify-end gap-2">
+                                    <button type="button" onclick="toggleSelfExitForm()" class="px-3.5 py-2 rounded-xl font-semibold text-slate-600 hover:bg-rose-100">Batal</button>
+                                    <button type="submit" class="px-4 py-2 rounded-xl font-bold bg-rose-700 hover:bg-rose-800 text-white shadow-xs transition">
+                                        <i class="fa-solid fa-trash-can-arrow-up mr-1"></i> Sahkan & Hantar Permohonan Padam Data
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
                 </div>
             </div>
 
@@ -1614,6 +1693,7 @@ function doPost(e) {
                         <select id="adm-status" required class="w-full px-3 py-2 border border-slate-300 rounded-xl bg-white">
                             <option value="Sah / Aktif">Sah / Aktif</option>
                             <option value="Menunggu Pengesahan PPD">Menunggu Pengesahan PPD</option>
+                            <option value="Mohon Padam (Bersara / Bertukar Keluar)">Mohon Padam (Bersara / Bertukar Keluar)</option>
                         </select>
                     </div>
                 </div>
@@ -1997,21 +2077,21 @@ function doPost(e) {
             }
         }
 
-        function saveTeachersData() {
+        function saveTeachersData(allowEmpty = false) {
             try {
                 localStorage.setItem(STORAGE_KEY, JSON.stringify(teachers));
             } catch (err) {
                 console.warn("Gagal menyimpan ke localStorage:", err);
             }
-            syncToGoogleSheetsIfConfigured();
+            syncToGoogleSheetsIfConfigured(allowEmpty);
         }
 
         function isRunningInsideGoogleAppsScript() {
             return typeof google !== 'undefined' && google.script && google.script.run;
         }
 
-        function syncToGoogleSheetsIfConfigured() {
-            if (!Array.isArray(teachers) || teachers.length === 0) return;
+        function syncToGoogleSheetsIfConfigured(allowEmpty = false) {
+            if (!Array.isArray(teachers) || (teachers.length === 0 && !allowEmpty)) return;
 
             if (isRunningInsideGoogleAppsScript()) {
                 google.script.run
@@ -2247,7 +2327,7 @@ function doPost(e) {
 
         function resetDemoData() {
             teachers = JSON.parse(JSON.stringify(INITIAL_TEACHERS));
-            saveTeachersData();
+            saveTeachersData(true);
             loggedInTeacherId = null;
             selectedCertTeacherIds = new Set();
             logoutTeacher();
@@ -2351,7 +2431,7 @@ function doPost(e) {
                     <i class="fa-solid fa-lock text-amber-700 text-lg mt-0.5"></i>
                     <div>
                         <div class="font-bold text-sm">Mod Baca Sahaja — Kemas Kini Data Dikunci Hari Ini (${info.formattedDate})</div>
-                        <p class="text-xs text-amber-900 mt-0.5">Kemas kini maklumat guru/pegawai sedia ada hanya dibenarkan pada setiap <strong>1 haribulan</strong> dan <strong>16 haribulan</strong> sahaja. Walau bagaimanapun, pendaftaran <strong>Guru / Pegawai Baharu Masuk Daerah</strong> sentiasa dibuka setiap hari.</p>
+                        <p class="text-xs text-amber-900 mt-0.5">Kemas kini maklumat guru/pegawai sedia ada hanya dibenarkan pada setiap <strong>1 haribulan</strong> dan <strong>16 haribulan</strong> sahaja. Walau bagaimanapun, laporan <strong>Bersara / Bertukar Keluar Daerah</strong> dan pendaftaran <strong>Guru Baharu</strong> dibuka setiap hari.</p>
                     </div>
                 `;
                 editableFields.forEach(el => el.disabled = true);
@@ -2657,6 +2737,9 @@ function doPost(e) {
             if (t.status === 'Sah / Aktif') {
                 statusBadge.className = "px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800";
                 statusBadge.textContent = "Sah / Aktif";
+            } else if (t.status.startsWith('Mohon Padam')) {
+                statusBadge.className = "px-2.5 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-800";
+                statusBadge.textContent = t.status;
             } else {
                 statusBadge.className = "px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800";
                 statusBadge.textContent = "Menunggu Pengesahan PPD";
@@ -2669,6 +2752,34 @@ function doPost(e) {
             document.getElementById('teacher-login-box').classList.remove('hidden');
             document.getElementById('login-delima').value = '';
             document.getElementById('login-ic').value = '';
+            const exitForm = document.getElementById('self-exit-form');
+            if (exitForm) exitForm.classList.add('hidden');
+        }
+
+        function toggleSelfExitForm() {
+            const form = document.getElementById('self-exit-form');
+            if (!form) return;
+            form.classList.toggle('hidden');
+        }
+
+        function handleTeacherSelfExit(event) {
+            event.preventDefault();
+            const idx = teachers.findIndex(t => t.id === loggedInTeacherId);
+            if (idx === -1) return;
+
+            const reason = document.getElementById('exit-reason').value;
+            const effDate = document.getElementById('exit-effective-date').value;
+            const notes = document.getElementById('exit-notes').value.trim();
+            const info = getSimulatedDateInfo();
+
+            teachers[idx].status = `Mohon Padam (${reason})`;
+            teachers[idx].opsyen = `${teachers[idx].opsyen} | [${reason} - Tarikh: ${effDate}${notes ? ' - ' + notes : ''}]`;
+            teachers[idx].updatedAt = info.formattedDate;
+
+            saveTeachersData();
+            populateTeacherSelfForm(teachers[idx]);
+            document.getElementById('self-exit-form').classList.add('hidden');
+            showToast("Permohonan bersara / bertukar keluar daerah telah dihantar! Rekod anda telah dikeluarkan daripada senarai aktif dan menunggu pemadaman muktamad oleh Admin PPD.", "success");
         }
 
         // Simpan Kemas Kini Data Peribadi
@@ -2784,6 +2895,7 @@ function doPost(e) {
         function refreshAllViews() {
             updateKPICards();
             renderPendingApprovals();
+            renderExitRequests();
             renderCharts();
             renderDirectoryTable();
             renderAttendanceEventSelector();
@@ -3614,7 +3726,7 @@ Pejabat Pendidikan Daerah Bentong`
         }
 
         function renderPendingApprovals() {
-            const pendingList = teachers.filter(t => t.status !== 'Sah / Aktif');
+            const pendingList = teachers.filter(t => t.status === 'Menunggu Pengesahan PPD');
             const box = document.getElementById('pending-approvals-box');
             const tbody = document.getElementById('pending-table-body');
             const countBadge = document.getElementById('pending-badge-count');
@@ -3643,6 +3755,46 @@ Pejabat Pendidikan Daerah Bentong`
                             </button>
                             <button onclick="deleteTeacherRecord('${t.id}')" class="px-2.5 py-1 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-700 text-xs font-bold transition">
                                 Tolak
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            });
+        }
+
+        function renderExitRequests() {
+            const exitList = teachers.filter(t => String(t.status || '').startsWith('Mohon Padam'));
+            const box = document.getElementById('exit-requests-box');
+            const tbody = document.getElementById('exit-table-body');
+            const countBadge = document.getElementById('exit-badge-count');
+            if (!box || !tbody) return;
+
+            if (exitList.length === 0) {
+                box.classList.add('hidden');
+                return;
+            }
+
+            box.classList.remove('hidden');
+            countBadge.textContent = exitList.length;
+            tbody.innerHTML = '';
+
+            exitList.forEach(t => {
+                const kodSek = getSchoolKod(t.sekolah);
+                tbody.innerHTML += `
+                    <tr class="border-b border-rose-200/70 hover:bg-rose-100/40">
+                        <td class="py-2.5 px-3 font-bold text-slate-800">${t.nama}<br><span class="text-xs font-mono font-normal text-slate-500">${t.ic} • ${t.delima}</span></td>
+                        <td class="py-2.5 px-3 text-xs font-semibold text-slate-800"><span class="font-mono text-rose-800">${kodSek}</span> • ${t.sekolah}</td>
+                        <td class="py-2.5 px-3 text-xs">
+                            <span class="px-2 py-0.5 rounded-md font-bold bg-rose-100 text-rose-800">${t.status}</span>
+                            <div class="text-[11px] text-slate-600 mt-0.5">${t.opsyen}</div>
+                        </td>
+                        <td class="py-2.5 px-3 text-xs text-slate-600">${formatDisplayDate(t.updatedAt)}</td>
+                        <td class="py-2.5 px-3 text-right space-x-1">
+                            <button onclick="deleteTeacherRecord('${t.id}')" class="px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition">
+                                <i class="fa-solid fa-trash-can mr-1"></i> Sahkan Padam Kekal
+                            </button>
+                            <button onclick="approveTeacher('${t.id}')" class="px-2.5 py-1 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold transition">
+                                Kekal Aktif
                             </button>
                         </td>
                     </tr>
@@ -3896,9 +4048,14 @@ Pejabat Pendidikan Daerah Bentong`
                 const katBadge = getCategoryBadgeHtml(t.kategori);
                 const cleanUpdatedDate = formatDisplayDate(t.updatedAt);
 
-                const statusBadge = t.status === 'Sah / Aktif'
-                    ? '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>Aktif</span>'
-                    : '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-50 text-amber-700 border border-amber-200"><span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>Menunggu</span>';
+                let statusBadge = '';
+                if (t.status === 'Sah / Aktif') {
+                    statusBadge = '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>Aktif</span>';
+                } else if (String(t.status || '').startsWith('Mohon Padam')) {
+                    statusBadge = '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-50 text-rose-700 border border-rose-200"><span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span>Mohon Padam</span>';
+                } else {
+                    statusBadge = '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-50 text-amber-700 border border-amber-200"><span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>Menunggu</span>';
+                }
 
                 tbody.innerHTML += `
                     <tr class="border-b border-slate-100 hover:bg-slate-50/90 transition">
@@ -3963,7 +4120,7 @@ Pejabat Pendidikan Daerah Bentong`
             document.getElementById('adm-gred').value = t.gred;
             document.getElementById('adm-opsyen').value = t.opsyen;
             document.getElementById('adm-jawatan').value = t.jawatan;
-            document.getElementById('adm-status').value = t.status;
+            document.getElementById('adm-status').value = String(t.status || '').startsWith('Mohon Padam') ? 'Mohon Padam (Bersara / Bertukar Keluar)' : t.status;
 
             document.getElementById('admin-edit-modal').classList.remove('hidden');
         }
@@ -4005,7 +4162,7 @@ Pejabat Pendidikan Daerah Bentong`
             if (idx === -1) return;
             const removedName = teachers[idx].nama;
             teachers.splice(idx, 1);
-            saveTeachersData();
+            saveTeachersData(true);
             refreshAllViews();
             showToast(`Rekod ${removedName} telah dipadamkan daripada senarai.`, "info");
         }
