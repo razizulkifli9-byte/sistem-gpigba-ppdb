@@ -210,7 +210,7 @@
                         <h2 class="font-heading font-bold text-slate-800 text-base">Ringkasan Eksekutif & Kawalan Data PPD</h2>
                         <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800"><i class="fa-solid fa-shield-check mr-1"></i>Sesi Admin Sah</span>
                     </div>
-                    <p class="text-xs text-slate-500">Paparan masa nyata bilangan guru aktif mengikut sekolah/PPD, gred SSPA dan jawatan.</p>
+                    <p class="text-xs text-slate-500">Paparan masa nyata bilangan guru aktif mengikut sekolah/PPD, jantina, gred SSPA, bersara & bertukar keluar.</p>
                 </div>
                 <div class="flex flex-wrap items-center gap-2">
                     <button onclick="openCloudSetupModal()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-sky-50 hover:bg-sky-100 text-sky-900 border border-sky-300 transition flex items-center gap-1.5">
@@ -294,6 +294,148 @@
                 </div>
             </div>
 
+            <!-- ========================================================= -->
+            <!-- PANEL RUMUSAN STATISTIK LENGKAP DAERAH BENTONG            -->
+            <!-- ========================================================= -->
+            <div class="bg-white rounded-2xl p-5 shadow-xs border border-slate-200 space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-100">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-8 h-8 rounded-xl bg-brand-700 text-white flex items-center justify-center text-sm shrink-0">
+                            <i class="fa-solid fa-table-list"></i>
+                        </span>
+                        <div>
+                            <h3 class="font-heading font-bold text-slate-900 text-base">Rumusan Statistik Terperinci Daerah Bentong</h3>
+                            <p class="text-xs text-slate-500">Jantina dikesan secara automatik daripada digit terakhir No. Kad Pengenalan (Ganjil = Lelaki, Genap = Perempuan).</p>
+                        </div>
+                    </div>
+                    <span class="text-[11px] font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-700 self-start sm:self-center">
+                        Jumlah Keseluruhan Rekod Direkodkan: <strong id="stat-grand-total" class="text-brand-800">0</strong> orang
+                    </span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
+                    <!-- Kad 1: Pecahan Jantina & Kategori Aktif -->
+                    <div class="bg-emerald-50/60 border border-emerald-200 rounded-xl p-3.5 space-y-2">
+                        <div class="font-heading font-bold text-emerald-950 text-xs uppercase tracking-wide flex items-center justify-between">
+                            <span><i class="fa-solid fa-venus-mars text-emerald-700 mr-1.5"></i>Jantina & Kategori Aktif</span>
+                            <span id="stat-active-total-badge" class="px-2 py-0.5 rounded-full bg-emerald-700 text-white font-extrabold">0</span>
+                        </div>
+                        <div class="divide-y divide-emerald-200/70">
+                            <div class="py-1.5 flex justify-between">
+                                <span class="text-slate-700 font-medium">Lelaki (Aktif)</span>
+                                <strong id="stat-active-lelaki" class="text-slate-900">0</strong>
+                            </div>
+                            <div class="py-1.5 flex justify-between">
+                                <span class="text-slate-700 font-medium">Perempuan (Aktif)</span>
+                                <strong id="stat-active-perempuan" class="text-slate-900">0</strong>
+                            </div>
+                            <div class="py-1.5 flex justify-between">
+                                <span class="text-slate-700">GPI <span class="text-[10px] text-slate-500">(L / P)</span></span>
+                                <strong id="stat-cat-gpi-lp" class="text-emerald-900">0 (0 L / 0 P)</strong>
+                            </div>
+                            <div class="py-1.5 flex justify-between">
+                                <span class="text-slate-700">GBA <span class="text-[10px] text-slate-500">(L / P)</span></span>
+                                <strong id="stat-cat-gba-lp" class="text-sky-900">0 (0 L / 0 P)</strong>
+                            </div>
+                            <div class="py-1.5 flex justify-between">
+                                <span class="text-slate-700">Tahfiz <span class="text-[10px] text-slate-500">(L / P)</span></span>
+                                <strong id="stat-cat-tahfiz-lp" class="text-purple-900">0 (0 L / 0 P)</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Kad 2: Sekolah Rendah & Pecahan SJK -->
+                    <div class="bg-sky-50/60 border border-sky-200 rounded-xl p-3.5 space-y-2">
+                        <div class="font-heading font-bold text-sky-950 text-xs uppercase tracking-wide flex items-center justify-between">
+                            <span><i class="fa-solid fa-school text-sky-700 mr-1.5"></i>Sekolah Rendah & SJK</span>
+                            <span id="stat-sr-total-badge" class="px-2 py-0.5 rounded-full bg-sky-700 text-white font-extrabold">0</span>
+                        </div>
+                        <div class="divide-y divide-sky-200/70">
+                            <div class="py-1.5 flex justify-between">
+                                <span class="text-slate-800 font-bold">Jumlah Sekolah Rendah (SK+SJK)</span>
+                                <strong id="stat-sr-total" class="text-sky-950">0</strong>
+                            </div>
+                            <div class="py-1.5 flex justify-between">
+                                <span class="text-slate-700">Sekolah Kebangsaan (SK)</span>
+                                <strong id="stat-sk-total" class="text-slate-900">0</strong>
+                            </div>
+                            <div class="py-1.5 flex justify-between bg-sky-100/60 px-1.5 rounded">
+                                <span class="text-sky-950 font-bold">Jumlah SJK (SJKC + SJKT)</span>
+                                <strong id="stat-sjk-total" class="text-sky-950">0</strong>
+                            </div>
+                            <div class="py-1.5 flex justify-between pl-2">
+                                <span class="text-slate-700">• SJK(C)</span>
+                                <strong id="stat-sjkc-total" class="text-slate-900">0</strong>
+                            </div>
+                            <div class="py-1.5 flex justify-between pl-2">
+                                <span class="text-slate-700">• SJK(T)</span>
+                                <strong id="stat-sjkt-total" class="text-slate-900">0</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Kad 3: Sekolah Menengah & Pegawai PPD -->
+                    <div class="bg-indigo-50/60 border border-indigo-200 rounded-xl p-3.5 space-y-2">
+                        <div class="font-heading font-bold text-indigo-950 text-xs uppercase tracking-wide flex items-center justify-between">
+                            <span><i class="fa-solid fa-building-columns text-indigo-700 mr-1.5"></i>Menengah & PPD</span>
+                            <span id="stat-sm-ppd-badge" class="px-2 py-0.5 rounded-full bg-indigo-700 text-white font-extrabold">0</span>
+                        </div>
+                        <div class="divide-y divide-indigo-200/70">
+                            <div class="py-1.5 flex justify-between">
+                                <span class="text-slate-800 font-bold">Jumlah Sekolah Menengah (SM)</span>
+                                <strong id="stat-sm-total" class="text-indigo-950">0</strong>
+                            </div>
+                            <div class="py-1.5 flex justify-between pl-2">
+                                <span class="text-slate-700">• SM Lelaki / Perempuan</span>
+                                <strong id="stat-sm-lp" class="text-slate-900">0 L / 0 P</strong>
+                            </div>
+                            <div class="py-1.5 flex justify-between">
+                                <span class="text-slate-800 font-bold">Pegawai di PPD Bentong</span>
+                                <strong id="stat-ppd-total" class="text-indigo-950">0</strong>
+                            </div>
+                            <div class="py-1.5 flex justify-between pl-2">
+                                <span class="text-slate-700">• PPD Lelaki / Perempuan</span>
+                                <strong id="stat-ppd-lp" class="text-slate-900">0 L / 0 P</strong>
+                            </div>
+                            <div class="py-1.5 flex justify-between">
+                                <span class="text-slate-700">Menunggu Pengesahan Baharu</span>
+                                <strong id="stat-new-pending" class="text-amber-700">0</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Kad 4: Bersara & Bertukar Keluar Daerah -->
+                    <div class="bg-rose-50/60 border border-rose-200 rounded-xl p-3.5 space-y-2">
+                        <div class="font-heading font-bold text-rose-950 text-xs uppercase tracking-wide flex items-center justify-between">
+                            <span><i class="fa-solid fa-user-minus text-rose-700 mr-1.5"></i>Bersara & Keluar Daerah</span>
+                            <span id="stat-exit-all-badge" class="px-2 py-0.5 rounded-full bg-rose-700 text-white font-extrabold">0</span>
+                        </div>
+                        <div class="divide-y divide-rose-200/70">
+                            <div class="py-1.5 flex justify-between">
+                                <span class="text-slate-800 font-bold">Jumlah Guru Bersara</span>
+                                <strong id="stat-bersara-total" class="text-rose-900">0</strong>
+                            </div>
+                            <div class="py-1.5 flex justify-between pl-2">
+                                <span class="text-slate-700">• Bersara (Lelaki / Perempuan)</span>
+                                <strong id="stat-bersara-lp" class="text-slate-900">0 L / 0 P</strong>
+                            </div>
+                            <div class="py-1.5 flex justify-between">
+                                <span class="text-slate-800 font-bold">Jumlah Bertukar Keluar Daerah</span>
+                                <strong id="stat-keluar-total" class="text-rose-900">0</strong>
+                            </div>
+                            <div class="py-1.5 flex justify-between pl-2">
+                                <span class="text-slate-700">• Keluar Daerah (L / P)</span>
+                                <strong id="stat-keluar-lp" class="text-slate-900">0 L / 0 P</strong>
+                            </div>
+                            <div class="py-1.5 flex justify-between">
+                                <span class="text-slate-700">Tamat Kontrak / Lain-lain</span>
+                                <strong id="stat-exit-other" class="text-slate-900">0</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
             <!-- Kotak Pengesahan Guru Baharu (Muncul jika ada guru baharu mendaftar) -->
             <div id="pending-approvals-box" class="hidden bg-amber-50 border border-amber-300 rounded-2xl p-5 shadow-xs no-print">
                 <div class="flex items-center justify-between mb-3">
@@ -339,7 +481,7 @@
                                 Laporan Guru / Pegawai Bersara atau Bertukar Keluar Daerah Bentong
                                 <span id="exit-badge-count" class="ml-1.5 px-2 py-0.5 rounded-full text-xs bg-rose-600 text-white">0</span>
                             </h3>
-                            <p class="text-xs text-rose-800">Rekod di bawah telah dikeluarkan daripada statistik aktif. Sila sahkan pemadaman kekal atau kembalikan ke aktif jika tersilap.</p>
+                            <p class="text-xs text-rose-800">Klik <strong>"Sahkan & Arkibkan Statistik"</strong> untuk mengeluarkan guru daripada senarai aktif sambil mengekalkan angka statistik Bersara / Keluar Daerah, atau klik <strong>"Padam Kekal"</strong>.</p>
                         </div>
                     </div>
                 </div>
@@ -493,7 +635,7 @@
                             <tr class="bg-slate-100 text-slate-700 text-xs uppercase border-b border-slate-200">
                                 <th class="py-3 px-3 w-[5%]">Bil</th>
                                 <th class="py-3 px-3 w-[20%]">Nama Penuh & Email DELIMa</th>
-                                <th class="py-3 px-3 w-[12%]">No. KP</th>
+                                <th class="py-3 px-3 w-[12%]">No. KP & Jantina</th>
                                 <th class="py-3 px-3 w-[11%]">No. Telefon</th>
                                 <th class="py-3 px-3 w-[16%]">Kod & Sekolah / Tempat Bertugas</th>
                                 <th class="py-3 px-3 w-[15%]">Kategori / Gred / Opsyen</th>
@@ -1694,6 +1836,8 @@ function doPost(e) {
                             <option value="Sah / Aktif">Sah / Aktif</option>
                             <option value="Menunggu Pengesahan PPD">Menunggu Pengesahan PPD</option>
                             <option value="Mohon Padam (Bersara / Bertukar Keluar)">Mohon Padam (Bersara / Bertukar Keluar)</option>
+                            <option value="Arkib - Bersara">Arkib - Bersara</option>
+                            <option value="Arkib - Bertukar Keluar Daerah">Arkib - Bertukar Keluar Daerah</option>
                         </select>
                     </div>
                 </div>
@@ -1798,6 +1942,19 @@ function doPost(e) {
         function getSchoolKod(schoolName) {
             const found = SEKOLAH_BENTONG_DATA.find(s => s.nama === schoolName);
             return found ? found.kod : "-";
+        }
+
+        function getSchoolKategori(schoolName) {
+            const found = SEKOLAH_BENTONG_DATA.find(s => s.nama === schoolName);
+            return found ? found.kategori : "LAIN";
+        }
+
+        function getGenderFromIC(ic) {
+            const digits = String(ic || '').replace(/[^0-9]/g, '');
+            if (!digits) return 'Tidak Dinyatakan';
+            const lastDigit = parseInt(digits.slice(-1), 10);
+            if (isNaN(lastDigit)) return 'Tidak Dinyatakan';
+            return (lastDigit % 2 === 1) ? 'Lelaki' : 'Perempuan';
         }
 
         function formatDisplayDate(rawVal) {
@@ -2737,7 +2894,7 @@ function doPost(e) {
             if (t.status === 'Sah / Aktif') {
                 statusBadge.className = "px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800";
                 statusBadge.textContent = "Sah / Aktif";
-            } else if (t.status.startsWith('Mohon Padam')) {
+            } else if (t.status.startsWith('Mohon Padam') || t.status.startsWith('Arkib')) {
                 statusBadge.className = "px-2.5 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-800";
                 statusBadge.textContent = t.status;
             } else {
@@ -2779,7 +2936,7 @@ function doPost(e) {
             saveTeachersData();
             populateTeacherSelfForm(teachers[idx]);
             document.getElementById('self-exit-form').classList.add('hidden');
-            showToast("Permohonan bersara / bertukar keluar daerah telah dihantar! Rekod anda telah dikeluarkan daripada senarai aktif dan menunggu pemadaman muktamad oleh Admin PPD.", "success");
+            showToast("Permohonan bersara / bertukar keluar daerah telah dihantar! Rekod anda telah dikeluarkan daripada senarai aktif dan menunggu pengesahan Admin PPD.", "success");
         }
 
         // Simpan Kemas Kini Data Peribadi
@@ -2866,14 +3023,16 @@ function doPost(e) {
             }
         }
 
-        // Kemas Kini Semua Paparan Admin
+        // Kemas Kini Semua Paparan Admin & Rumusan Statistik
         function updateKPICards() {
             const activeTeachers = teachers.filter(t => t.status === 'Sah / Aktif');
-            const gpiCount = activeTeachers.filter(t => t.kategori === 'GPI').length;
-            const gbaCount = activeTeachers.filter(t => t.kategori === 'GBA').length;
-            const tahfizCount = activeTeachers.filter(t => t.kategori === 'Tahfiz').length;
+            const gpiActive = activeTeachers.filter(t => t.kategori === 'GPI');
+            const gbaActive = activeTeachers.filter(t => t.kategori === 'GBA');
+            const tahfizActive = activeTeachers.filter(t => t.kategori === 'Tahfiz');
             const uniqueSchools = new Set(activeTeachers.map(t => t.sekolah)).size;
-            const pendingCount = teachers.filter(t => t.status !== 'Sah / Aktif').length;
+            const pendingOnlyCount = teachers.filter(t => t.status === 'Menunggu Pengesahan PPD').length;
+            const exitPendingCount = teachers.filter(t => String(t.status || '').startsWith('Mohon Padam')).length;
+            const pendingCount = pendingOnlyCount + exitPendingCount;
 
             const elTotal = document.getElementById('kpi-total');
             const elGpi = document.getElementById('kpi-gpi');
@@ -2884,12 +3043,82 @@ function doPost(e) {
             const elPrintDate = document.getElementById('print-generated-date');
 
             if (elTotal) elTotal.textContent = activeTeachers.length;
-            if (elGpi) elGpi.textContent = gpiCount;
-            if (elGba) elGba.textContent = gbaCount;
-            if (elTahfiz) elTahfiz.textContent = tahfizCount;
+            if (elGpi) elGpi.textContent = gpiActive.length;
+            if (elGba) elGba.textContent = gbaActive.length;
+            if (elTahfiz) elTahfiz.textContent = tahfizActive.length;
             if (elSchools) elSchools.textContent = uniqueSchools;
             if (elPending) elPending.textContent = pendingCount;
             if (elPrintDate) elPrintDate.textContent = getSimulatedDateInfo().formattedDate;
+
+            // --- RUMUSAN STATISTIK TERPERINCI ---
+            const countLP = (list) => {
+                const l = list.filter(t => getGenderFromIC(t.ic) === 'Lelaki').length;
+                const p = list.filter(t => getGenderFromIC(t.ic) === 'Perempuan').length;
+                return { l, p, total: list.length };
+            };
+
+            const activeLP = countLP(activeTeachers);
+            const gpiLP = countLP(gpiActive);
+            const gbaLP = countLP(gbaActive);
+            const tahfizLP = countLP(tahfizActive);
+
+            // Pecahan Sekolah Rendah, SK, SJK, SJKC, SJKT, SM, PPD (Aktif)
+            const skList = activeTeachers.filter(t => getSchoolKategori(t.sekolah) === 'SK');
+            const sjkcList = activeTeachers.filter(t => getSchoolKategori(t.sekolah) === 'SJKC');
+            const sjktList = activeTeachers.filter(t => getSchoolKategori(t.sekolah) === 'SJKT');
+            const sjkTotal = sjkcList.length + sjktList.length;
+            const srTotal = skList.length + sjkTotal;
+
+            const smList = activeTeachers.filter(t => getSchoolKategori(t.sekolah) === 'SM');
+            const smLP = countLP(smList);
+            const ppdList = activeTeachers.filter(t => getSchoolKategori(t.sekolah) === 'PPD');
+            const ppdLP = countLP(ppdList);
+
+            // Pecahan Bersara & Bertukar Keluar (Merangkumi Mohon Padam + Arkib)
+            const exitRecords = teachers.filter(t => {
+                const st = String(t.status || '');
+                return st.startsWith('Mohon Padam') || st.startsWith('Arkib');
+            });
+            const bersaraList = exitRecords.filter(t => String(t.status || '').toLowerCase().includes('bersara'));
+            const keluarList = exitRecords.filter(t => String(t.status || '').toLowerCase().includes('bertukar keluar'));
+            const exitOtherList = exitRecords.filter(t => {
+                const st = String(t.status || '').toLowerCase();
+                return !st.includes('bersara') && !st.includes('bertukar keluar');
+            });
+
+            const bersaraLP = countLP(bersaraList);
+            const keluarLP = countLP(keluarList);
+
+            const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+
+            setTxt('stat-grand-total', teachers.length);
+            setTxt('stat-active-total-badge', activeTeachers.length);
+            setTxt('stat-active-lelaki', `${activeLP.l} orang`);
+            setTxt('stat-active-perempuan', `${activeLP.p} orang`);
+            setTxt('stat-cat-gpi-lp', `${gpiLP.total} (${gpiLP.l} L / ${gpiLP.p} P)`);
+            setTxt('stat-cat-gba-lp', `${gbaLP.total} (${gbaLP.l} L / ${gbaLP.p} P)`);
+            setTxt('stat-cat-tahfiz-lp', `${tahfizLP.total} (${tahfizLP.l} L / ${tahfizLP.p} P)`);
+
+            setTxt('stat-sr-total-badge', srTotal);
+            setTxt('stat-sr-total', `${srTotal} orang`);
+            setTxt('stat-sk-total', `${skList.length} orang`);
+            setTxt('stat-sjk-total', `${sjkTotal} orang`);
+            setTxt('stat-sjkc-total', `${sjkcList.length} orang`);
+            setTxt('stat-sjkt-total', `${sjktList.length} orang`);
+
+            setTxt('stat-sm-ppd-badge', smList.length + ppdList.length);
+            setTxt('stat-sm-total', `${smList.length} orang`);
+            setTxt('stat-sm-lp', `${smLP.l} L / ${smLP.p} P`);
+            setTxt('stat-ppd-total', `${ppdList.length} orang`);
+            setTxt('stat-ppd-lp', `${ppdLP.l} L / ${ppdLP.p} P`);
+            setTxt('stat-new-pending', `${pendingOnlyCount} orang`);
+
+            setTxt('stat-exit-all-badge', exitRecords.length);
+            setTxt('stat-bersara-total', `${bersaraLP.total} orang`);
+            setTxt('stat-bersara-lp', `${bersaraLP.l} L / ${bersaraLP.p} P`);
+            setTxt('stat-keluar-total', `${keluarLP.total} orang`);
+            setTxt('stat-keluar-lp', `${keluarLP.l} L / ${keluarLP.p} P`);
+            setTxt('stat-exit-other', `${exitOtherList.length} orang`);
         }
 
         function refreshAllViews() {
@@ -3097,6 +3326,7 @@ function doPost(e) {
             const fSek = document.getElementById('att-filter-sekolah')?.value || '';
 
             return teachers.filter(t => {
+                if (String(t.status || '').startsWith('Arkib')) return false;
                 const matchSearch = !search ||
                     t.nama.toLowerCase().includes(search) ||
                     t.ic.includes(search) ||
@@ -3403,6 +3633,7 @@ function doPost(e) {
             const schoolFilter = document.getElementById('cert-filter-school')?.value || '';
 
             const filtered = teachers.filter(t => {
+                if (String(t.status || '').startsWith('Arkib')) return false;
                 const matchSearch = !search ||
                     t.nama.toLowerCase().includes(search) ||
                     t.ic.includes(search) ||
@@ -3475,13 +3706,14 @@ function doPost(e) {
 
         function selectCertRecipients(mode) {
             customCertRecipients = [];
+            const activeOnly = teachers.filter(t => t.status === 'Sah / Aktif');
             if (mode === 'none') {
                 selectedCertTeacherIds.clear();
             } else if (mode === 'all') {
-                teachers.forEach(t => selectedCertTeacherIds.add(t.id));
+                activeOnly.forEach(t => selectedCertTeacherIds.add(t.id));
             } else if (mode === 'GPI' || mode === 'GBA' || mode === 'Tahfiz') {
                 selectedCertTeacherIds.clear();
-                teachers.filter(t => t.kategori === mode).forEach(t => selectedCertTeacherIds.add(t.id));
+                activeOnly.filter(t => t.kategori === mode).forEach(t => selectedCertTeacherIds.add(t.id));
             }
             renderCertRecipientList();
             updateCertPreview();
@@ -3782,7 +4014,7 @@ Pejabat Pendidikan Daerah Bentong`
                 const kodSek = getSchoolKod(t.sekolah);
                 tbody.innerHTML += `
                     <tr class="border-b border-rose-200/70 hover:bg-rose-100/40">
-                        <td class="py-2.5 px-3 font-bold text-slate-800">${t.nama}<br><span class="text-xs font-mono font-normal text-slate-500">${t.ic} • ${t.delima}</span></td>
+                        <td class="py-2.5 px-3 font-bold text-slate-800">${t.nama}<br><span class="text-xs font-mono font-normal text-slate-500">${t.ic} • ${getGenderFromIC(t.ic)}</span></td>
                         <td class="py-2.5 px-3 text-xs font-semibold text-slate-800"><span class="font-mono text-rose-800">${kodSek}</span> • ${t.sekolah}</td>
                         <td class="py-2.5 px-3 text-xs">
                             <span class="px-2 py-0.5 rounded-md font-bold bg-rose-100 text-rose-800">${t.status}</span>
@@ -3790,8 +4022,11 @@ Pejabat Pendidikan Daerah Bentong`
                         </td>
                         <td class="py-2.5 px-3 text-xs text-slate-600">${formatDisplayDate(t.updatedAt)}</td>
                         <td class="py-2.5 px-3 text-right space-x-1">
+                            <button onclick="archiveTeacherExit('${t.id}')" class="px-2.5 py-1 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold transition" title="Simpan dalam statistik Bersara / Keluar Daerah">
+                                <i class="fa-solid fa-box-archive mr-1"></i> Sahkan & Arkib Statistik
+                            </button>
                             <button onclick="deleteTeacherRecord('${t.id}')" class="px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition">
-                                <i class="fa-solid fa-trash-can mr-1"></i> Sahkan Padam Kekal
+                                <i class="fa-solid fa-trash-can mr-1"></i> Padam Kekal
                             </button>
                             <button onclick="approveTeacher('${t.id}')" class="px-2.5 py-1 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold transition">
                                 Kekal Aktif
@@ -3800,6 +4035,22 @@ Pejabat Pendidikan Daerah Bentong`
                     </tr>
                 `;
             });
+        }
+
+        function archiveTeacherExit(id) {
+            const idx = teachers.findIndex(t => t.id === id);
+            if (idx === -1) return;
+            const st = String(teachers[idx].status || '').toLowerCase();
+            if (st.includes('bersara')) {
+                teachers[idx].status = 'Arkib - Bersara';
+            } else if (st.includes('bertukar keluar')) {
+                teachers[idx].status = 'Arkib - Bertukar Keluar Daerah';
+            } else {
+                teachers[idx].status = 'Arkib - Tamat Perkhidmatan';
+            }
+            saveTeachersData();
+            refreshAllViews();
+            showToast(`Rekod ${teachers[idx].nama} telah disahkan & disimpan dalam statistik arkib daerah.`, "success");
         }
 
         function approveTeacher(id) {
@@ -4000,7 +4251,8 @@ Pejabat Pendidikan Daerah Bentong`
                     t.delima.toLowerCase().includes(search) ||
                     t.sekolah.toLowerCase().includes(search) ||
                     getSchoolKod(t.sekolah).toLowerCase().includes(search) ||
-                    t.opsyen.toLowerCase().includes(search);
+                    t.opsyen.toLowerCase().includes(search) ||
+                    getGenderFromIC(t.ic).toLowerCase().includes(search);
 
                 const matchKat = !fKategori || t.kategori === fKategori;
                 const matchGred = !fGred || t.gred === fGred;
@@ -4047,10 +4299,13 @@ Pejabat Pendidikan Daerah Bentong`
                 const kodSek = getSchoolKod(t.sekolah);
                 const katBadge = getCategoryBadgeHtml(t.kategori);
                 const cleanUpdatedDate = formatDisplayDate(t.updatedAt);
+                const genderLabel = getGenderFromIC(t.ic);
 
                 let statusBadge = '';
                 if (t.status === 'Sah / Aktif') {
                     statusBadge = '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>Aktif</span>';
+                } else if (String(t.status || '').startsWith('Arkib')) {
+                    statusBadge = `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10.5px] font-bold bg-slate-100 text-slate-700 border border-slate-300">${t.status}</span>`;
                 } else if (String(t.status || '').startsWith('Mohon Padam')) {
                     statusBadge = '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-50 text-rose-700 border border-rose-200"><span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span>Mohon Padam</span>';
                 } else {
@@ -4071,7 +4326,10 @@ Pejabat Pendidikan Daerah Bentong`
                                 </div>
                             </div>
                         </td>
-                        <td class="py-3 px-3 text-xs font-mono text-slate-700">${t.ic}</td>
+                        <td class="py-3 px-3 text-xs font-mono text-slate-700">
+                            <div>${t.ic}</div>
+                            <span class="inline-block mt-0.5 px-1.5 py-0.2 rounded font-sans text-[10px] font-bold ${genderLabel === 'Lelaki' ? 'bg-blue-50 text-blue-700' : 'bg-pink-50 text-pink-700'}">${genderLabel}</span>
+                        </td>
                         <td class="py-3 px-3 text-xs text-slate-700">${t.telefon}</td>
                         <td class="py-3 px-3 text-xs">
                             <span class="inline-block px-1.5 py-0.5 rounded font-mono font-bold text-[11px] border ${kodSek === 'PPDB' ? 'bg-amber-100 text-amber-900 border-amber-300' : 'bg-slate-100 text-slate-700 border-slate-200'}">${kodSek}</span>
@@ -4176,7 +4434,7 @@ Pejabat Pendidikan Daerah Bentong`
             }
 
             const headers = [
-                'Bil', 'Nama Penuh', 'Link Google Drive Foto', 'No. Kad Pengenalan',
+                'Bil', 'Nama Penuh', 'Link Google Drive Foto', 'No. Kad Pengenalan', 'Jantina',
                 'No. Telefon', 'Email DELIMa', 'Kod Sekolah / PPD', 'Sekolah / Tempat Bertugas', 'Kategori',
                 'Gred SSPA', 'Opsyen', 'Jawatan', 'Status Rekod', 'Tarikh Kemas Kini'
             ];
@@ -4186,6 +4444,7 @@ Pejabat Pendidikan Daerah Bentong`
                 `"${t.nama.replace(/"/g, '""')}"`,
                 `"${t.gdrive}"`,
                 `"\t${t.ic}"`,
+                `"${getGenderFromIC(t.ic)}"`,
                 `"\t${t.telefon}"`,
                 `"${t.delima}"`,
                 `"${getSchoolKod(t.sekolah)}"`,
