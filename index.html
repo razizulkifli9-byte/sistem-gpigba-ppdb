@@ -1555,7 +1555,7 @@
                     </div>
 
                     <div class="pt-3 border-t border-slate-200 flex justify-end">
-                        <button type="submit" class="px-6 py-2.5 rounded-xl text-sm font-bold bg-emerald-700 hover:bg-emerald-800 text-white shadow-xs transition">
+                        <button type="submit" id="btn-new-teacher-submit" class="px-6 py-2.5 rounded-xl text-sm font-bold bg-emerald-700 hover:bg-emerald-800 text-white shadow-xs transition">
                             <i class="fa-solid fa-paper-plane mr-1.5"></i> Hantar Pendaftaran Baharu
                         </button>
                     </div>
@@ -2181,50 +2181,43 @@ function doPost(e) {
             if (scaleLabel) scaleLabel.textContent = customSignScale + '%';
             renderOfficialAssets();
         }
+        // Pengurusan Simpanan Data Tempatan (LocalStorage) & Penyahgandaan Automatik
+        function deduplicateTeachersList(list) {
+            if (!Array.isArray(list)) return [];
+            const mapByIc = new Map();
+            list.forEach(raw => {
+                if (!raw || !raw.nama) return;
+                const cleanIc = String(raw.ic || '').replace(/[^0-9]/g, '');
+                const key = cleanIc || String(raw.delima || raw.id || Math.random()).toLowerCase();
+                const item = {
+                    ...raw,
+                    ic: cleanIc,
+                    telefon: String(raw.telefon || ''),
+                    updatedAt: formatDisplayDate(raw.updatedAt)
+                };
 
-        function convertGoogleDriveToDirectImage(url) {
-            if (!url) return url;
-            const matchFile = url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
-            const matchId = url.match(/[?&]id=([a-zA-Z0-9_-]+)/);
-            const fileId = matchFile ? matchFile[1] : (matchId ? matchId[1] : null);
-            if (fileId) {
-                return `https://lh3.googleusercontent.com/d/${fileId}=w1000`;
-            }
-            return url;
+                if (!mapByIc.has(key)) {
+                    mapByIc.set(key, item);
+                } else {
+                    const existing = mapByIc.get(key);
+                    // Utamakan rekod yang sudah disahkan ('Sah / Aktif') atau status terkini
+                    const existingActive = existing.status === 'Sah / Aktif';
+                    const newActive = item.status === 'Sah / Aktif';
+                    if (newActive && !existingActive) {
+                        mapByIc.set(key, item);
+                    } else if (newActive === existingActive) {
+                        mapByIc.set(key, item);
+                    }
+                }
+            });
+            return Array.from(mapByIc.values());
         }
 
-        function saveAssetUrl(type) {
-            if (type === 'logo') {
-                const rawUrl = document.getElementById('url-ppd-logo')?.value.trim();
-                if (!rawUrl) {
-                    showToast("Sila tampal pautan Google Drive / URL gambar logo terlebih dahulu.", "error");
-                    return;
-                }
-                const directUrl = convertGoogleDriveToDirectImage(rawUrl);
-                customLogoDataUrl = directUrl;
-                try { localStorage.setItem(LOGO_STORAGE_KEY, directUrl); } catch (e) {}
-                renderOfficialAssets();
-                showToast("Pautan Logo PPD Bentong berjaya ditetapkan pada papan pemuka & sijil!", "success");
-            } else {
-                const rawUrl = document.getElementById('url-ppd-sign')?.value.trim();
-                if (!rawUrl) {
-                    showToast("Sila tampal pautan Google Drive / URL gambar tandatangan terlebih dahulu.", "error");
-                    return;
-                }
-                const directUrl = convertGoogleDriveToDirectImage(rawUrl);
-                customSignDataUrl = directUrl;
-                try { localStorage.setItem(SIGN_STORAGE_KEY, directUrl); } catch (e) {}
-                renderOfficialAssets();
-                showToast("Pautan Tandatangan PPD Bentong berjaya ditetapkan!", "success");
-            }
-        }
-
-        // Pengurusan Simpanan Data Tempatan (LocalStorage)
         function loadTeachersData() {
             try {
                 const saved = localStorage.getItem(STORAGE_KEY);
                 if (saved) {
-                    teachers = JSON.parse(saved);
+                    teachers = deduplicateTeachersList(JSON.parse(saved));
                 } else {
                     teachers = JSON.parse(JSON.stringify(INITIAL_TEACHERS));
                     saveTeachersData();
@@ -2235,12 +2228,13 @@ function doPost(e) {
         }
 
         function saveTeachersData(allowEmpty = false) {
+            teachers = deduplicateTeachersList(teachers);
             try {
                 localStorage.setItem(STORAGE_KEY, JSON.stringify(teachers));
             } catch (err) {
                 console.warn("Gagal menyimpan ke localStorage:", err);
             }
-            syncToGoogleSheetsIfConfigured(allowEmpty);
+            return syncToGoogleSheetsIfConfigured(allowEmpty);
         }
 
         function isRunningInsideGoogleAppsScript() {
@@ -2248,21 +2242,26 @@ function doPost(e) {
         }
 
         function syncToGoogleSheetsIfConfigured(allowEmpty = false) {
-            if (!Array.isArray(teachers) || (teachers.length === 0 && !allowEmpty)) return;
+            if (!Array.isArray(teachers) || (teachers.length === 0 && !allowEmpty)) {
+                return Promise.resolve();
+            }
 
             if (isRunningInsideGoogleAppsScript()) {
-                google.script.run
-                    .withSuccessHandler(function () {
-                        updateCloudSyncBadge();
-                    })
-                    .withFailureHandler(function (err) {
-                        console.warn("Ralat simpan ke Google Sheets:", err);
-                    })
-                    .saveTeachersToSheet(teachers);
-                return;
+                return new Promise((resolve) => {
+                    google.script.run
+                        .withSuccessHandler(function () {
+                            updateCloudSyncBadge();
+                            resolve();
+                        })
+                        .withFailureHandler(function (err) {
+                            console.warn("Ralat simpan ke Google Sheets:", err);
+                            resolve();
+                        })
+                        .saveTeachersToSheet(teachers);
+                });
             }
-            if (!googleScriptUrl) return;
-            fetch(googleScriptUrl, {
+            if (!googleScriptUrl) return Promise.resolve();
+            return fetch(googleScriptUrl, {
                 method: 'POST',
                 mode: 'no-cors',
                 headers: { 'Content-Type': 'application/json' },
@@ -2272,49 +2271,50 @@ function doPost(e) {
 
         async function fetchFromGoogleSheetsIfConfigured(manualTrigger = false) {
             if (isRunningInsideGoogleAppsScript()) {
-                google.script.run
-                    .withSuccessHandler(function (data) {
-                        if (Array.isArray(data) && data.length > 0) {
-                            teachers = data.map(row => ({
-                                ...row,
-                                ic: String(row.ic || '').replace(/[^0-9]/g, ''),
-                                telefon: String(row.telefon || ''),
-                                updatedAt: formatDisplayDate(row.updatedAt)
-                            }));
-                            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(teachers)); } catch (e) {}
-                            refreshAllViews();
-                            if (manualTrigger) {
-                                showToast(`Data terkini berjaya dimuatkan dari Google Sheets (${teachers.length} rekod).`, "success");
+                return new Promise((resolve) => {
+                    google.script.run
+                        .withSuccessHandler(function (data) {
+                            if (Array.isArray(data) && data.length > 0) {
+                                const beforeCount = data.length;
+                                teachers = deduplicateTeachersList(data);
+                                try { localStorage.setItem(STORAGE_KEY, JSON.stringify(teachers)); } catch (e) {}
+                                if (teachers.length < beforeCount) {
+                                    syncToGoogleSheetsIfConfigured();
+                                }
+                                refreshAllViews();
+                                if (manualTrigger) {
+                                    showToast(`Data terkini berjaya dimuatkan dari Google Sheets (${teachers.length} rekod unik).`, "success");
+                                }
+                            } else if (teachers.length > 0) {
+                                syncToGoogleSheetsIfConfigured();
+                            } else if (manualTrigger) {
+                                showToast("Tiada rekod ditemui dalam tab DataGuru di Google Sheets.", "info");
                             }
-                        } else if (teachers.length > 0) {
-                            syncToGoogleSheetsIfConfigured();
-                        } else if (manualTrigger) {
-                            showToast("Tiada rekod ditemui dalam tab DataGuru di Google Sheets.", "info");
-                        }
-                    })
-                    .withFailureHandler(function (err) {
-                        console.warn("Gagal baca Google Sheets:", err);
-                        if (manualTrigger) showToast("Gagal menyambung ke Google Sheets.", "error");
-                    })
-                    .getTeachersFromSheet();
-                return;
+                            resolve();
+                        })
+                        .withFailureHandler(function (err) {
+                            console.warn("Gagal baca Google Sheets:", err);
+                            if (manualTrigger) showToast("Gagal menyambung ke Google Sheets.", "error");
+                            resolve();
+                        })
+                        .getTeachersFromSheet();
+                });
             }
             if (!googleScriptUrl) return;
             try {
                 const separator = googleScriptUrl.includes('?') ? '&' : '?';
-                const res = await fetch(`${googleScriptUrl}${separator}action=getData`);
+                const res = await fetch(`${googleScriptUrl}${separator}action=getData&_t=${Date.now()}`);
                 const data = await res.json();
                 if (Array.isArray(data) && data.length > 0) {
-                    teachers = data.map(row => ({
-                        ...row,
-                        ic: String(row.ic || '').replace(/[^0-9]/g, ''),
-                        telefon: String(row.telefon || ''),
-                        updatedAt: formatDisplayDate(row.updatedAt)
-                    }));
+                    const beforeCount = data.length;
+                    teachers = deduplicateTeachersList(data);
                     localStorage.setItem(STORAGE_KEY, JSON.stringify(teachers));
+                    if (teachers.length < beforeCount) {
+                        syncToGoogleSheetsIfConfigured();
+                    }
                     refreshAllViews();
                     if (manualTrigger) {
-                        showToast(`Data berjaya disegerakkan dari Google Sheets (${teachers.length} rekod).`, "success");
+                        showToast(`Data berjaya disegerakkan dari Google Sheets (${teachers.length} rekod unik).`, "success");
                     }
                 }
             } catch (err) {
@@ -2417,6 +2417,30 @@ function doPost(e) {
             updateCloudSyncBadge();
             syncToGoogleSheetsIfConfigured();
             showToast("Pautan Google Sheets PPD disimpan & data semasa sedang disegerakkan!", "success");
+        }
+
+        function saveAssetUrl(type) {
+            const inputId = type === 'logo' ? 'url-ppd-logo' : 'url-ppd-sign';
+            const rawUrl = (document.getElementById(inputId)?.value || '').trim();
+            if (!rawUrl) {
+                showToast("Sila masukkan pautan URL gambar yang sah.", "error");
+                return;
+            }
+            let finalUrl = rawUrl;
+            const driveMatch = rawUrl.match(/\/d\/([a-zA-Z0-9_-]+)/) || rawUrl.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+            if (driveMatch && driveMatch[1]) {
+                finalUrl = `https://lh3.googleusercontent.com/d/${driveMatch[1]}=w1000`;
+            }
+            if (type === 'logo') {
+                customLogoDataUrl = finalUrl;
+                try { localStorage.setItem(LOGO_STORAGE_KEY, finalUrl); } catch (e) {}
+                showToast("Pautan Logo PPD Bentong berjaya dikemas kini!", "success");
+            } else {
+                customSignDataUrl = finalUrl;
+                try { localStorage.setItem(SIGN_STORAGE_KEY, finalUrl); } catch (e) {}
+                showToast("Pautan Tandatangan PPD Bentong berjaya dikemas kini!", "success");
+            }
+            renderOfficialAssets();
         }
 
         function copyAppsScriptCode() {
@@ -2967,10 +2991,12 @@ function doPost(e) {
         }
 
         // Pendaftaran Guru / Pegawai Baharu Masuk Daerah
-        function handleNewTeacherRegister(event) {
+        async function handleNewTeacherRegister(event) {
             event.preventDefault();
-            const info = getSimulatedDateInfo();
+            const submitBtn = document.getElementById('btn-new-teacher-submit');
+            if (submitBtn && submitBtn.disabled) return;
 
+            const info = getSimulatedDateInfo();
             const nama = document.getElementById('new-nama').value.trim().toUpperCase();
             const gdrive = document.getElementById('new-gdrive').value.trim();
             const ic = document.getElementById('new-ic').value.trim().replace(/[^0-9]/g, '');
@@ -2982,180 +3008,54 @@ function doPost(e) {
             const opsyen = document.getElementById('new-opsyen').value.trim();
             const jawatan = document.getElementById('new-jawatan').value;
 
-            const exists = teachers.some(t =>
-                t.ic.replace(/[^0-9]/g, '') === ic || t.delima.toLowerCase() === delima
-            );
-
-            if (exists) {
-                showToast("No. Kad Pengenalan atau Email DELIMa ini telah wujud dalam rekod. Sila gunakan tab Kemas Kini Data (1hb & 16hb).", "error");
-                return;
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin mr-1.5"></i> Menyemak & Menghantar...`;
             }
 
-            const newRecord = {
-                id: "T" + String(Date.now()).slice(-5),
-                nama,
-                gdrive,
-                ic,
-                telefon,
-                delima,
-                sekolah,
-                kategori,
-                gred,
-                opsyen,
-                jawatan,
-                status: "Menunggu Pengesahan PPD",
-                updatedAt: info.formattedDate
-            };
+            try {
+                // Muat turun data terkini dahulu supaya tidak menimpa pendaftaran guru lain atau berganda
+                await fetchFromGoogleSheetsIfConfigured(false);
 
-            teachers.unshift(newRecord);
-            saveTeachersData();
-            event.target.reset();
-            showToast("Pendaftaran baharu berjaya dihantar! Rekod menunggu pengesahan Pentadbir PPD Bentong.", "success");
-        }
+                const exists = teachers.some(t =>
+                    t.ic.replace(/[^0-9]/g, '') === ic || t.delima.toLowerCase() === delima
+                );
 
-        function getCategoryBadgeHtml(kategori) {
-            if (kategori === 'GPI') {
-                return '<span class="px-2 py-0.5 rounded-md text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">GPI</span>';
-            } else if (kategori === 'GBA') {
-                return '<span class="px-2 py-0.5 rounded-md text-xs font-bold bg-sky-100 text-sky-800 border border-sky-200">GBA</span>';
-            } else {
-                return '<span class="px-2 py-0.5 rounded-md text-xs font-bold bg-purple-100 text-purple-800 border border-purple-200">Tahfiz</span>';
+                if (exists) {
+                    showToast("No. Kad Pengenalan atau Email DELIMa ini sudah pun berdaftar! Anda tidak perlu mendaftar lagi.", "error");
+                    return;
+                }
+
+                const newRecord = {
+                    id: "T" + String(Date.now()).slice(-6),
+                    nama,
+                    gdrive,
+                    ic,
+                    telefon,
+                    delima,
+                    sekolah,
+                    kategori,
+                    gred,
+                    opsyen,
+                    jawatan,
+                    status: "Menunggu Pengesahan PPD",
+                    updatedAt: info.formattedDate
+                };
+
+                teachers.unshift(newRecord);
+                await saveTeachersData();
+                event.target.reset();
+                showToast("Pendaftaran baharu berjaya dihantar! Rekod menunggu pengesahan Pentadbir PPD Bentong.", "success");
+            } finally {
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = `<i class="fa-solid fa-paper-plane mr-1.5"></i> Hantar Pendaftaran Baharu`;
+                }
             }
-        }
-
-        // Kemas Kini Semua Paparan Admin & Rumusan Statistik
-        function updateKPICards() {
-            const activeTeachers = teachers.filter(t => t.status === 'Sah / Aktif');
-            const gpiActive = activeTeachers.filter(t => t.kategori === 'GPI');
-            const gbaActive = activeTeachers.filter(t => t.kategori === 'GBA');
-            const tahfizActive = activeTeachers.filter(t => t.kategori === 'Tahfiz');
-            const uniqueSchools = new Set(activeTeachers.map(t => t.sekolah)).size;
-            const pendingOnlyCount = teachers.filter(t => t.status === 'Menunggu Pengesahan PPD').length;
-            const exitPendingCount = teachers.filter(t => String(t.status || '').startsWith('Mohon Padam')).length;
-            const pendingCount = pendingOnlyCount + exitPendingCount;
-
-            const elTotal = document.getElementById('kpi-total');
-            const elGpi = document.getElementById('kpi-gpi');
-            const elGba = document.getElementById('kpi-gba');
-            const elTahfiz = document.getElementById('kpi-tahfiz');
-            const elSchools = document.getElementById('kpi-schools');
-            const elPending = document.getElementById('kpi-pending');
-            const elPrintDate = document.getElementById('print-generated-date');
-
-            if (elTotal) elTotal.textContent = activeTeachers.length;
-            if (elGpi) elGpi.textContent = gpiActive.length;
-            if (elGba) elGba.textContent = gbaActive.length;
-            if (elTahfiz) elTahfiz.textContent = tahfizActive.length;
-            if (elSchools) elSchools.textContent = uniqueSchools;
-            if (elPending) elPending.textContent = pendingCount;
-            if (elPrintDate) elPrintDate.textContent = getSimulatedDateInfo().formattedDate;
-
-            // --- RUMUSAN STATISTIK TERPERINCI ---
-            const countLP = (list) => {
-                const l = list.filter(t => getGenderFromIC(t.ic) === 'Lelaki').length;
-                const p = list.filter(t => getGenderFromIC(t.ic) === 'Perempuan').length;
-                return { l, p, total: list.length };
-            };
-
-            const activeLP = countLP(activeTeachers);
-            const gpiLP = countLP(gpiActive);
-            const gbaLP = countLP(gbaActive);
-            const tahfizLP = countLP(tahfizActive);
-
-            // Pecahan Sekolah Rendah, SK, SJK, SJKC, SJKT, SM, PPD (Aktif)
-            const skList = activeTeachers.filter(t => getSchoolKategori(t.sekolah) === 'SK');
-            const sjkcList = activeTeachers.filter(t => getSchoolKategori(t.sekolah) === 'SJKC');
-            const sjktList = activeTeachers.filter(t => getSchoolKategori(t.sekolah) === 'SJKT');
-            const sjkTotal = sjkcList.length + sjktList.length;
-            const srTotal = skList.length + sjkTotal;
-
-            const smList = activeTeachers.filter(t => getSchoolKategori(t.sekolah) === 'SM');
-            const smLP = countLP(smList);
-            const ppdList = activeTeachers.filter(t => getSchoolKategori(t.sekolah) === 'PPD');
-            const ppdLP = countLP(ppdList);
-
-            // Pecahan Bersara & Bertukar Keluar (Merangkumi Mohon Padam + Arkib)
-            const exitRecords = teachers.filter(t => {
-                const st = String(t.status || '');
-                return st.startsWith('Mohon Padam') || st.startsWith('Arkib');
-            });
-            const bersaraList = exitRecords.filter(t => String(t.status || '').toLowerCase().includes('bersara'));
-            const keluarList = exitRecords.filter(t => String(t.status || '').toLowerCase().includes('bertukar keluar'));
-            const exitOtherList = exitRecords.filter(t => {
-                const st = String(t.status || '').toLowerCase();
-                return !st.includes('bersara') && !st.includes('bertukar keluar');
-            });
-
-            const bersaraLP = countLP(bersaraList);
-            const keluarLP = countLP(keluarList);
-
-            const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
-
-            setTxt('stat-grand-total', teachers.length);
-            setTxt('stat-active-total-badge', activeTeachers.length);
-            setTxt('stat-active-lelaki', `${activeLP.l} orang`);
-            setTxt('stat-active-perempuan', `${activeLP.p} orang`);
-            setTxt('stat-cat-gpi-lp', `${gpiLP.total} (${gpiLP.l} L / ${gpiLP.p} P)`);
-            setTxt('stat-cat-gba-lp', `${gbaLP.total} (${gbaLP.l} L / ${gbaLP.p} P)`);
-            setTxt('stat-cat-tahfiz-lp', `${tahfizLP.total} (${tahfizLP.l} L / ${tahfizLP.p} P)`);
-
-            setTxt('stat-sr-total-badge', srTotal);
-            setTxt('stat-sr-total', `${srTotal} orang`);
-            setTxt('stat-sk-total', `${skList.length} orang`);
-            setTxt('stat-sjk-total', `${sjkTotal} orang`);
-            setTxt('stat-sjkc-total', `${sjkcList.length} orang`);
-            setTxt('stat-sjkt-total', `${sjktList.length} orang`);
-
-            setTxt('stat-sm-ppd-badge', smList.length + ppdList.length);
-            setTxt('stat-sm-total', `${smList.length} orang`);
-            setTxt('stat-sm-lp', `${smLP.l} L / ${smLP.p} P`);
-            setTxt('stat-ppd-total', `${ppdList.length} orang`);
-            setTxt('stat-ppd-lp', `${ppdLP.l} L / ${ppdLP.p} P`);
-            setTxt('stat-new-pending', `${pendingOnlyCount} orang`);
-
-            setTxt('stat-exit-all-badge', exitRecords.length);
-            setTxt('stat-bersara-total', `${bersaraLP.total} orang`);
-            setTxt('stat-bersara-lp', `${bersaraLP.l} L / ${bersaraLP.p} P`);
-            setTxt('stat-keluar-total', `${keluarLP.total} orang`);
-            setTxt('stat-keluar-lp', `${keluarLP.l} L / ${keluarLP.p} P`);
-            setTxt('stat-exit-other', `${exitOtherList.length} orang`);
-        }
-
-        function refreshAllViews() {
-            updateKPICards();
-            renderPendingApprovals();
-            renderExitRequests();
-            renderCharts();
-            renderDirectoryTable();
-            renderAttendanceEventSelector();
-            renderAttendanceChecklist();
-            renderCertRecipientList();
-            updateCertPreview();
-        }
-
-        function scrollToAttendanceSection() {
-            const el = document.getElementById('attendance-admin-section');
-            if (el) {
-                el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }
-        }
-
-        function scrollToESijilSection() {
-            const el = document.getElementById('esijil-admin-section');
-            if (el) {
-                el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }
-        }
-
-        function printAdminReport() {
-            document.body.classList.remove('printing-cert');
-            const attSheet = document.getElementById('attendance-print-sheet');
-            if (attSheet) attSheet.classList.add('hidden');
-            window.print();
         }
 
         // =========================================================
-        // FUNGSI MODUL REKOD KEHADIRAN KURSUS / BENGKEL / LIBAT URUS
+        // PENGURUSAN SESI KEHADIRAN KURSUS & BENGKEL
         // =========================================================
         function loadAttendanceEvents() {
             try {
@@ -3169,7 +3069,7 @@ function doPost(e) {
 
             if (!Array.isArray(attendanceEvents) || attendanceEvents.length === 0) {
                 attendanceEvents = [{
-                    id: 'EVT-' + Date.now(),
+                    id: 'EVT-DEFAULT-2026',
                     category: 'BENGKEL',
                     title: 'BENGKEL PEMANTAPAN PEDAGOGI & PENYELARASAN DATA GPI, GBA DAN TAHFIZ DAERAH BENTONG',
                     ref: 'PPDB.UPI.600-3/2/1',
@@ -3183,13 +3083,17 @@ function doPost(e) {
                 }];
                 saveAttendanceEvents();
             }
-            activeAttendanceEventId = attendanceEvents[0].id;
+            if (!activeAttendanceEventId || !attendanceEvents.some(e => e.id === activeAttendanceEventId)) {
+                activeAttendanceEventId = attendanceEvents[0].id;
+            }
         }
 
         function saveAttendanceEvents() {
             try {
                 localStorage.setItem(ATTENDANCE_STORAGE_KEY, JSON.stringify(attendanceEvents));
-            } catch (e) {}
+            } catch (e) {
+                console.warn("Gagal simpan sesi kehadiran:", e);
+            }
             if (isRunningInsideGoogleAppsScript()) {
                 google.script.run.saveAttendanceToSheet(attendanceEvents);
             } else if (googleScriptUrl) {
@@ -3203,35 +3107,39 @@ function doPost(e) {
         }
 
         function getActiveAttendanceEvent() {
-            return attendanceEvents.find(ev => ev.id === activeAttendanceEventId) || attendanceEvents[0];
+            if (!attendanceEvents.length) loadAttendanceEvents();
+            return attendanceEvents.find(e => e.id === activeAttendanceEventId) || attendanceEvents[0];
         }
 
         function renderAttendanceEventSelector() {
             const sel = document.getElementById('att-event-selector');
             if (!sel) return;
+            const activeEv = getActiveAttendanceEvent();
             sel.innerHTML = '';
+
             attendanceEvents.forEach(ev => {
-                const opt = document.createElement('option');
-                opt.value = ev.id;
                 const count = (ev.presentTeacherIds?.length || 0) + (ev.guests?.length || 0);
                 const statusTxt = ev.isOpen !== false ? 'DIBUKA' : 'DITUTUP';
+                const opt = document.createElement('option');
+                opt.value = ev.id;
                 opt.textContent = `[${statusTxt}] ${ev.title} (${ev.date}) — ${count} Hadir`;
                 sel.appendChild(opt);
             });
-            const active = getActiveAttendanceEvent();
-            if (active) {
-                sel.value = active.id;
-                document.getElementById('att-event-category').value = active.category || 'KURSUS';
-                document.getElementById('att-event-title').value = active.title || '';
-                document.getElementById('att-event-pin').value = active.pin || '';
-                document.getElementById('att-event-ref').value = active.ref || 'PPDB.UPI.600-3/2/1';
-                document.getElementById('att-event-date').value = active.date || '';
-                document.getElementById('att-event-time').value = active.time || '';
-                document.getElementById('att-event-venue').value = active.venue || '';
-                const isOpen = active.isOpen !== false;
-                document.getElementById('att-event-is-open').checked = isOpen;
+
+            if (activeEv) {
+                sel.value = activeEv.id;
+                document.getElementById('att-event-category').value = activeEv.category || 'KURSUS';
+                document.getElementById('att-event-title').value = activeEv.title || '';
+                document.getElementById('att-event-pin').value = activeEv.pin || '';
+                document.getElementById('att-event-ref').value = activeEv.ref || 'PPDB.UPI.600-3/2/1';
+                document.getElementById('att-event-date').value = activeEv.date || '';
+                document.getElementById('att-event-time').value = activeEv.time || '';
+                document.getElementById('att-event-venue').value = activeEv.venue || '';
+                document.getElementById('att-event-is-open').checked = activeEv.isOpen !== false;
+
                 const pill = document.getElementById('att-status-pill');
                 if (pill) {
+                    const isOpen = activeEv.isOpen !== false;
                     pill.textContent = isOpen ? 'DIBUKA' : 'DITUTUP';
                     pill.className = isOpen
                         ? 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800'
@@ -4060,6 +3968,123 @@ Pejabat Pendidikan Daerah Bentong`
             saveTeachersData();
             refreshAllViews();
             showToast(`Rekod ${teachers[idx].nama} telah disahkan dan dimasukkan ke statistik rasmi PPD Bentong.`, "success");
+        }
+
+        function getCategoryBadgeHtml(kategori) {
+            if (kategori === 'GPI') {
+                return `<span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">GPI</span>`;
+            } else if (kategori === 'GBA') {
+                return `<span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-sky-100 text-sky-800 border border-sky-200">GBA</span>`;
+            } else {
+                return `<span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-purple-100 text-purple-800 border border-purple-200">Tahfiz</span>`;
+            }
+        }
+
+        function renderDetailedStatistics() {
+            const active = teachers.filter(t => t.status === 'Sah / Aktif');
+            const pendingNew = teachers.filter(t => t.status === 'Menunggu Pengesahan PPD');
+            const pendingExit = teachers.filter(t => String(t.status || '').startsWith('Mohon Padam'));
+            const archivedExit = teachers.filter(t => String(t.status || '').startsWith('Arkib'));
+
+            // KPI Utama
+            const kpiTotal = document.getElementById('kpi-total');
+            if (kpiTotal) kpiTotal.textContent = active.length;
+            const kpiGpi = document.getElementById('kpi-gpi');
+            if (kpiGpi) kpiGpi.textContent = active.filter(t => t.kategori === 'GPI').length;
+            const kpiGba = document.getElementById('kpi-gba');
+            if (kpiGba) kpiGba.textContent = active.filter(t => t.kategori === 'GBA').length;
+            const kpiTahfiz = document.getElementById('kpi-tahfiz');
+            if (kpiTahfiz) kpiTahfiz.textContent = active.filter(t => t.kategori === 'Tahfiz').length;
+            const uniqueSchools = new Set(active.map(t => t.sekolah));
+            const kpiSchools = document.getElementById('kpi-schools');
+            if (kpiSchools) kpiSchools.textContent = uniqueSchools.size;
+            const kpiPending = document.getElementById('kpi-pending');
+            if (kpiPending) kpiPending.textContent = pendingNew.length + pendingExit.length;
+
+            // Rumusan Terperinci
+            const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+            setTxt('stat-grand-total', teachers.length);
+            setTxt('stat-active-total-badge', active.length);
+
+            const activeL = active.filter(t => getGenderFromIC(t.ic) === 'Lelaki');
+            const activeP = active.filter(t => getGenderFromIC(t.ic) === 'Perempuan');
+            setTxt('stat-active-lelaki', `${activeL.length} orang`);
+            setTxt('stat-active-perempuan', `${activeP.length} orang`);
+
+            const gpiList = active.filter(t => t.kategori === 'GPI');
+            const gbaList = active.filter(t => t.kategori === 'GBA');
+            const tahfizList = active.filter(t => t.kategori === 'Tahfiz');
+            setTxt('stat-cat-gpi-lp', `${gpiList.length} (${gpiList.filter(t => getGenderFromIC(t.ic) === 'Lelaki').length} L / ${gpiList.filter(t => getGenderFromIC(t.ic) === 'Perempuan').length} P)`);
+            setTxt('stat-cat-gba-lp', `${gbaList.length} (${gbaList.filter(t => getGenderFromIC(t.ic) === 'Lelaki').length} L / ${gbaList.filter(t => getGenderFromIC(t.ic) === 'Perempuan').length} P)`);
+            setTxt('stat-cat-tahfiz-lp', `${tahfizList.length} (${tahfizList.filter(t => getGenderFromIC(t.ic) === 'Lelaki').length} L / ${tahfizList.filter(t => getGenderFromIC(t.ic) === 'Perempuan').length} P)`);
+
+            // Sekolah Rendah & SJK
+            const skList = active.filter(t => getSchoolKategori(t.sekolah) === 'SK');
+            const sjkcList = active.filter(t => getSchoolKategori(t.sekolah) === 'SJKC');
+            const sjktList = active.filter(t => getSchoolKategori(t.sekolah) === 'SJKT');
+            const sjkAll = sjkcList.length + sjktList.length;
+            const srAll = skList.length + sjkAll;
+
+            setTxt('stat-sr-total-badge', srAll);
+            setTxt('stat-sr-total', `${srAll} orang`);
+            setTxt('stat-sk-total', `${skList.length} orang`);
+            setTxt('stat-sjk-total', `${sjkAll} orang`);
+            setTxt('stat-sjkc-total', `${sjkcList.length} orang`);
+            setTxt('stat-sjkt-total', `${sjktList.length} orang`);
+
+            // Sekolah Menengah & PPD
+            const smList = active.filter(t => getSchoolKategori(t.sekolah) === 'SM');
+            const ppdList = active.filter(t => getSchoolKategori(t.sekolah) === 'PPD');
+            setTxt('stat-sm-ppd-badge', smList.length + ppdList.length);
+            setTxt('stat-sm-total', `${smList.length} orang`);
+            setTxt('stat-sm-lp', `${smList.filter(t => getGenderFromIC(t.ic) === 'Lelaki').length} L / ${smList.filter(t => getGenderFromIC(t.ic) === 'Perempuan').length} P`);
+            setTxt('stat-ppd-total', `${ppdList.length} orang`);
+            setTxt('stat-ppd-lp', `${ppdList.filter(t => getGenderFromIC(t.ic) === 'Lelaki').length} L / ${ppdList.filter(t => getGenderFromIC(t.ic) === 'Perempuan').length} P`);
+            setTxt('stat-new-pending', `${pendingNew.length} orang`);
+
+            // Bersara & Bertukar Keluar Daerah
+            const allExitRecords = [...pendingExit, ...archivedExit];
+            const bersaraList = allExitRecords.filter(t => String(t.status || '').toLowerCase().includes('bersara'));
+            const keluarList = allExitRecords.filter(t => String(t.status || '').toLowerCase().includes('bertukar keluar'));
+            const otherExitList = allExitRecords.filter(t => {
+                const s = String(t.status || '').toLowerCase();
+                return !s.includes('bersara') && !s.includes('bertukar keluar');
+            });
+
+            setTxt('stat-exit-all-badge', allExitRecords.length);
+            setTxt('stat-bersara-total', `${bersaraList.length} orang`);
+            setTxt('stat-bersara-lp', `${bersaraList.filter(t => getGenderFromIC(t.ic) === 'Lelaki').length} L / ${bersaraList.filter(t => getGenderFromIC(t.ic) === 'Perempuan').length} P`);
+            setTxt('stat-keluar-total', `${keluarList.length} orang`);
+            setTxt('stat-keluar-lp', `${keluarList.filter(t => getGenderFromIC(t.ic) === 'Lelaki').length} L / ${keluarList.filter(t => getGenderFromIC(t.ic) === 'Perempuan').length} P`);
+            setTxt('stat-exit-other', `${otherExitList.length} orang`);
+        }
+
+        function refreshAllViews() {
+            renderDetailedStatistics();
+            renderPendingApprovals();
+            renderExitRequests();
+            renderDirectoryTable();
+            renderAttendanceEventSelector();
+            renderAttendanceChecklist();
+            renderCertRecipientList();
+            updateCertPreview();
+            if (isAdminAuthenticated) {
+                renderCharts();
+            }
+        }
+
+        function scrollToAttendanceSection() {
+            document.getElementById('attendance-admin-section')?.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function scrollToESijilSection() {
+            document.getElementById('esijil-admin-section')?.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function printAdminReport() {
+            document.getElementById('print-generated-date').textContent = getSimulatedDateInfo().formattedDate;
+            document.body.classList.remove('printing-cert');
+            window.print();
         }
 
         // Carta Visualisasi Chart.js
