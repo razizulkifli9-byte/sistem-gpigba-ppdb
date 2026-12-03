@@ -2241,7 +2241,24 @@ function doPost(e) {
             return typeof google !== 'undefined' && google.script && google.script.run;
         }
 
-        function syncToGoogleSheetsIfConfigured(allowEmpty = false) {
+        function mergeTeacherLists(remoteList, localList) {
+            const mergedMap = new Map();
+            (Array.isArray(remoteList) ? remoteList : []).forEach(r => {
+                if (!r || !r.nama) return;
+                const cleanIc = String(r.ic || '').replace(/[^0-9]/g, '');
+                const key = cleanIc || String(r.delima || r.id || '').toLowerCase();
+                if (key) mergedMap.set(key, { ...r, ic: cleanIc, updatedAt: formatDisplayDate(r.updatedAt) });
+            });
+            (Array.isArray(localList) ? localList : []).forEach(l => {
+                if (!l || !l.nama) return;
+                const cleanIc = String(l.ic || '').replace(/[^0-9]/g, '');
+                const key = cleanIc || String(l.delima || l.id || '').toLowerCase();
+                if (key) mergedMap.set(key, { ...l, ic: cleanIc, updatedAt: formatDisplayDate(l.updatedAt) });
+            });
+            return deduplicateTeachersList(Array.from(mergedMap.values()));
+        }
+
+        async function syncToGoogleSheetsIfConfigured(allowEmpty = false) {
             if (!Array.isArray(teachers) || (teachers.length === 0 && !allowEmpty)) {
                 return Promise.resolve();
             }
@@ -2261,6 +2278,22 @@ function doPost(e) {
                 });
             }
             if (!googleScriptUrl) return Promise.resolve();
+
+            // Baca & gabungkan rekod terkini dari Google Sheets dahulu supaya rekod guru lain tidak pernah tertindih
+            if (!allowEmpty) {
+                try {
+                    const separator = googleScriptUrl.includes('?') ? '&' : '?';
+                    const res = await fetch(`${googleScriptUrl}${separator}action=getData&_t=${Date.now()}`);
+                    const remoteData = await res.json();
+                    if (Array.isArray(remoteData) && remoteData.length > 0) {
+                        teachers = mergeTeacherLists(remoteData, teachers);
+                        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(teachers)); } catch (e) {}
+                    }
+                } catch (err) {
+                    console.warn("Amaran semakan awal sebelum segerak:", err);
+                }
+            }
+
             return fetch(googleScriptUrl, {
                 method: 'POST',
                 mode: 'no-cors',
