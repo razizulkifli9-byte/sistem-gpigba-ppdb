@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Wahah Digital GPI, GBA & Tahfiz - PPD Bentong</title>
+    <title>Anjung Maklumat GPI, GBA dan Tahfiz - PPD Bentong</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Chart.js untuk Carta Analisis -->
@@ -118,7 +118,7 @@
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
 
-    <!-- Bekas Khas Cetakan / Muat Turun PDF E-Sijil Rasmi -->
+    <!-- Bekas Khas Cetakan / Muat Turun PDF Sijil Dalam Talian Rasmi -->
     <div id="cert-print-container" class="hidden"></div>
 
     <!-- Pembalut Utama Aplikasi -->
@@ -127,11 +127,11 @@
     <!-- Notifikasi Toast -->
     <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm no-print"></div>
 
-    <!-- Bar Status Tarikh Sistem Rasmi (Automatik 1hb & 16hb) -->
+    <!-- Bar Kedudukan Tarikh Sistem Rasmi (Automatik 1hb & 16hb) -->
     <div class="bg-slate-900 text-slate-200 border-b border-slate-800 px-4 py-2 text-xs no-print">
         <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
             <div class="flex items-center gap-2 flex-wrap justify-center sm:justify-start">
-                <span class="font-bold text-amber-400"><i class="fa-solid fa-calendar-check mr-1"></i> Status Sistem:</span>
+                <span class="font-bold text-amber-400"><i class="fa-solid fa-calendar-check mr-1"></i> Kedudukan Sistem:</span>
                 <span id="sim-status-badge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
                     Menyemak tarikh...
                 </span>
@@ -159,19 +159,19 @@
                 <div>
                     <div class="text-xs font-semibold uppercase tracking-wider text-amber-300">Kementerian Pendidikan Malaysia • Unit Pendidikan Islam</div>
                     <h1 class="font-heading text-lg sm:text-2xl font-extrabold tracking-tight text-white">
-                        WAHAH DIGITAL GPI, GBA & TAHFIZ DAERAH BENTONG
+                        ANJUNG MAKLUMAT GPI, GBA DAN TAHFIZ DAERAH BENTONG
                     </h1>
-                    <p class="text-xs text-emerald-100/90 mt-0.5">Sistem Pemantauan Kedudukan, Keberadaan & Kemas Kini Data Guru Pendidikan Islam, Bahasa Arab & Tahfiz</p>
+                    <p class="text-xs text-emerald-100/90 mt-0.5">Sistem Pemantauan Kedudukan, Keberadaan & Kemas Kini Maklumat Guru Pendidikan Islam, Bahasa Arab & Tahfiz</p>
                 </div>
             </div>
 
             <!-- Penukar Mod Utama -->
             <div class="flex items-center bg-slate-900/40 p-1.5 rounded-xl border border-white/15 backdrop-blur-xs">
                 <button id="tab-mode-teacher" onclick="switchMainMode('teacher')" class="flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-brand-700 text-white shadow-xs transition">
-                    <i class="fa-solid fa-user-pen"></i> Portal Guru (Kendiri)
+                    <i class="fa-solid fa-user-pen"></i> Laman Guru (Kendiri)
                 </button>
                 <button id="tab-mode-admin" onclick="requestAdminAccess()" class="flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-200 hover:text-white transition">
-                    <i class="fa-solid fa-lock" id="admin-lock-icon"></i> Mod Admin PPD
+                    <i class="fa-solid fa-lock" id="admin-lock-icon"></i> Ruang Pentadbir PPD
                 </button>
             </div>
         </div>
@@ -199,40 +199,40 @@
     <main class="flex-grow max-w-7xl w-full mx-auto px-4 py-6">
 
         <!-- ========================================================= -->
-        <!-- PAPARAN 1: MOD ADMIN PPD BENTONG                          -->
+        <!-- PAPARAN 1: RUANG PENTADBIR PPD BENTONG                    -->
         <!-- ========================================================= -->
         <section id="view-admin" class="hidden space-y-6">
 
-            <!-- Bar Tindakan Pantas Admin -->
+            <!-- Bar Tindakan Pantas Pentadbir -->
             <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-white p-4 rounded-2xl shadow-xs border border-slate-200 no-print">
                 <div>
                     <div class="flex items-center gap-2">
-                        <h2 class="font-heading font-bold text-slate-800 text-base">Ringkasan Eksekutif & Kawalan Data PPD</h2>
-                        <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800"><i class="fa-solid fa-shield-check mr-1"></i>Sesi Admin Sah</span>
+                        <h2 class="font-heading font-bold text-slate-800 text-base">Ringkasan Eksekutif & Kawalan Maklumat PPD</h2>
+                        <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800"><i class="fa-solid fa-shield-check mr-1"></i>Sesi Pentadbir Sah</span>
                     </div>
                     <p class="text-xs text-slate-500">Paparan masa nyata bilangan guru aktif mengikut sekolah/PPD, jantina, gred SSPA, bersara & bertukar keluar.</p>
                 </div>
                 <div class="flex flex-wrap items-center gap-2">
                     <button onclick="openCloudSetupModal()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-sky-50 hover:bg-sky-100 text-sky-900 border border-sky-300 transition flex items-center gap-1.5">
-                        <i class="fa-solid fa-cloud-arrow-up text-sky-600"></i> Sambung Google Sheets & Import Pukal
+                        <i class="fa-solid fa-cloud-arrow-up text-sky-600"></i> Sambung Google Sheets & Muat Naik Pukal
                     </button>
                     <button onclick="fetchFromGoogleSheetsIfConfigured(true)" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-indigo-50 hover:bg-indigo-100 text-indigo-900 border border-indigo-300 transition flex items-center gap-1.5">
-                        <i class="fa-solid fa-arrows-rotate text-indigo-600"></i> Muat Semula Data Sheets
+                        <i class="fa-solid fa-arrows-rotate text-indigo-600"></i> Muat Semula Maklumat Sheets
                     </button>
                     <button onclick="scrollToAttendanceSection()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-teal-50 hover:bg-teal-100 text-teal-900 border border-teal-300 transition flex items-center gap-1.5">
                         <i class="fa-solid fa-clipboard-user text-teal-600"></i> Urus Kehadiran Kursus
                     </button>
                     <button onclick="scrollToESijilSection()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 transition flex items-center gap-1.5">
-                        <i class="fa-solid fa-award text-amber-600"></i> Penjana E-Sijil PPD
+                        <i class="fa-solid fa-award text-amber-600"></i> Penjana Sijil Dalam Talian PPD
                     </button>
                     <button onclick="exportToCSV()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-50 hover:bg-emerald-100 text-brand-800 border border-emerald-200 transition flex items-center gap-1.5">
-                        <i class="fa-solid fa-file-excel"></i> Eksport Excel (CSV)
+                        <i class="fa-solid fa-file-excel"></i> Muat Turun Excel (CSV)
                     </button>
                     <button onclick="printAdminReport()" class="px-4 py-2 rounded-xl text-xs font-bold bg-brand-700 hover:bg-brand-800 text-white shadow-xs transition flex items-center gap-1.5">
                         <i class="fa-solid fa-print"></i> Cetak Laporan
                     </button>
-                    <button onclick="lockAdminSession()" title="Kunci Semula Mod Admin" class="px-3 py-2 rounded-xl text-xs font-bold bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 transition flex items-center gap-1.5">
-                        <i class="fa-solid fa-lock"></i> Kunci Admin
+                    <button onclick="lockAdminSession()" title="Kunci Semula Ruang Pentadbir" class="px-3 py-2 rounded-xl text-xs font-bold bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-lock"></i> Kunci Pentadbir
                     </button>
                 </div>
             </div>
@@ -705,7 +705,7 @@
                         <div class="flex items-center gap-2 bg-white px-3 py-2 rounded-xl border border-teal-300 shrink-0">
                             <label class="inline-flex items-center gap-2 cursor-pointer text-xs font-extrabold text-teal-950">
                                 <input type="checkbox" id="att-event-is-open" onchange="saveCurrentAttendanceMeta()" class="w-4 h-4 rounded text-teal-700 focus:ring-teal-600">
-                                <span>Buka Check-In Guru di Portal</span>
+                                <span>Buka Daftar Hadir Guru di Laman Guru</span>
                             </label>
                             <span id="att-status-pill" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">DIBUKA</span>
                         </div>
@@ -772,13 +772,13 @@
 
                     <div class="flex flex-wrap items-center gap-2">
                         <button type="button" onclick="exportAttendanceCSV()" class="px-3 py-2 rounded-xl text-xs font-bold bg-emerald-50 hover:bg-emerald-100 text-brand-800 border border-emerald-200 transition flex items-center gap-1.5">
-                            <i class="fa-solid fa-file-excel"></i> Eksport CSV Kehadiran
+                            <i class="fa-solid fa-file-excel"></i> Muat Turun CSV Kehadiran
                         </button>
                         <button type="button" onclick="printAttendanceReport()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-900 text-white transition flex items-center gap-1.5">
                             <i class="fa-solid fa-print"></i> Cetak Laporan Kehadiran
                         </button>
                         <button type="button" onclick="pushAttendeesToESijil()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-500 hover:bg-amber-600 text-slate-950 shadow-xs transition flex items-center gap-1.5">
-                            <i class="fa-solid fa-award"></i> Terus Jana E-Sijil (<span id="att-btn-cert-count">0</span>)
+                            <i class="fa-solid fa-award"></i> Terus Jana Sijil Dalam Talian (<span id="att-btn-cert-count">0</span>)
                         </button>
                     </div>
                 </div>
@@ -880,7 +880,7 @@
             </div>
 
             <!-- ========================================================= -->
-            <!-- MODUL PENJANA E-SIJIL RASMI PPD BENTONG (INDIVIDU & RAMAI) -->
+            <!-- MODUL PENJANA SIJIL DALAM TALIAN RASMI PPD BENTONG         -->
             <!-- ========================================================= -->
             <div id="esijil-admin-section" class="bg-white rounded-2xl p-6 shadow-xs border border-amber-200 space-y-6 no-print">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-200">
@@ -890,12 +890,12 @@
                         </div>
                         <div>
                             <div class="text-[11px] font-bold uppercase tracking-wider text-amber-700">Sistem Pengiktirafan & Penghargaan Digital</div>
-                            <h3 class="font-heading font-bold text-slate-900 text-lg">Penjana E-Sijil Rasmi Pejabat Pendidikan Daerah Bentong (Format Menegak A4)</h3>
-                            <p class="text-xs text-slate-500 mt-0.5">Jana sijil format <strong>Menegak (Portrait)</strong> secara <strong>Individu</strong> atau <strong>Ramai (Pukal)</strong> dengan nombor siri automatik dan tandatangan rasmi PPD Bentong.</p>
+                            <h3 class="font-heading font-bold text-slate-900 text-lg">Penjana Sijil Dalam Talian Rasmi Pejabat Pendidikan Daerah Bentong (Format Menegak A4)</h3>
+                            <p class="text-xs text-slate-500 mt-0.5">Jana sijil format <strong>Menegak</strong> secara <strong>Individu</strong> atau <strong>Ramai (Pukal)</strong> dengan nombor siri automatik dan tandatangan rasmi PPD Bentong.</p>
                         </div>
                     </div>
                     <span class="self-start sm:self-center px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-brand-800 border border-emerald-200">
-                        <i class="fa-solid fa-file-lines mr-1"></i> Format Menegak (A4 Portrait)
+                        <i class="fa-solid fa-file-lines mr-1"></i> Format Menegak (A4)
                     </span>
                 </div>
 
@@ -1026,22 +1026,22 @@
                                 <input type="text" id="cert-role" oninput="updateCertPreview()" value="ATAS SUMBANGAN DAN KOMITMEN CEMERLANG SEBAGAI PESERTA / AJK PELAKSANA DALAM" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl bg-white outline-none focus:ring-2 focus:ring-brand-600">
                             </div>
 
-                            <!-- Butang Tindakan E-Sijil -->
+                            <!-- Butang Tindakan Sijil Dalam Talian -->
                             <div class="pt-2 flex flex-col sm:flex-row gap-2.5">
                                 <button type="button" onclick="printGeneratedCertificates()" class="flex-1 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-brand-700 hover:bg-brand-800 text-white shadow-xs transition flex items-center justify-center gap-2">
                                     <i class="fa-solid fa-file-pdf"></i> Jana & Cetak / Simpan PDF (<span id="btn-cert-count">1</span> Sijil)
                                 </button>
                                 <button type="button" onclick="sendCertificatesViaDelima()" class="flex-1 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-sky-700 hover:bg-sky-800 text-white shadow-xs transition flex items-center justify-center gap-2">
-                                    <i class="fa-solid fa-envelope-open-text"></i> Hantar ke Email DELIMa
+                                    <i class="fa-solid fa-envelope-open-text"></i> Hantar ke E-mel DELIMa
                                 </button>
                             </div>
                         </div>
                     </div>
 
-                    <!-- KANAN: Pratonton Langsung E-Sijil Menegak PPD Bentong (5 Kolum) -->
+                    <!-- KANAN: Pratonton Langsung Sijil Dalam Talian Menegak PPD Bentong (5 Kolum) -->
                     <div class="lg:col-span-5 flex flex-col">
                         <div class="flex items-center justify-between mb-2">
-                            <span class="text-xs font-bold text-slate-700"><i class="fa-solid fa-eye text-brand-700 mr-1"></i> Pratonton E-Sijil Menegak (A4)</span>
+                            <span class="text-xs font-bold text-slate-700"><i class="fa-solid fa-eye text-brand-700 mr-1"></i> Pratonton Sijil Dalam Talian Menegak (A4)</span>
                             <select id="cert-preview-selector" onchange="updateCertPreview()" class="text-xs border border-slate-300 rounded-lg px-2 py-1 bg-white max-w-[200px] truncate"></select>
                         </div>
 
@@ -2120,13 +2120,13 @@ function doPost(e) {
                     customLogoDataUrl = rawDataUrl;
                     try { localStorage.setItem(LOGO_STORAGE_KEY, rawDataUrl); } catch (err) {}
                     renderOfficialAssets();
-                    showToast("Gambar Logo PPD Bentong berjaya dipasang di kepala papan pemuka & E-Sijil!", "success");
+                    showToast("Gambar Logo PPD Bentong berjaya dipasang di kepala anjung maklumat & Sijil Dalam Talian!", "success");
                 } else {
                     trimSignatureWhitespace(rawDataUrl, function (trimmedUrl) {
                         customSignDataUrl = trimmedUrl;
                         try { localStorage.setItem(SIGN_STORAGE_KEY, trimmedUrl); } catch (err) {}
                         renderOfficialAssets();
-                        showToast("Gambar tandatangan PPD berjaya dipotong ruang kosong & dipasang pada E-Sijil!", "success");
+                        showToast("Gambar tandatangan PPD berjaya dipotong ruang kosong & dipasang pada Sijil Dalam Talian!", "success");
                     });
                 }
             };
@@ -2363,8 +2363,19 @@ function doPost(e) {
         function requestAdminAccess() {
             if (isAdminAuthenticated) {
                 switchMainMode('admin');
-                return;
+                showToast("Pengesahan berjaya. Selamat datang ke Ruang Pentadbir PPD Bentong.", "success");
+            } else {
+                document.getElementById('admin-pwd-error').classList.remove('hidden');
             }
+        }
+
+        function lockAdminSession() {
+            isAdminAuthenticated = false;
+            const lockIcon = document.getElementById('admin-lock-icon');
+            if (lockIcon) lockIcon.className = "fa-solid fa-lock";
+            switchMainMode('teacher');
+            showToast("Ruang Pentadbir PPD telah dikunci semula.", "info");
+        }
             document.getElementById('admin-pwd-error').classList.add('hidden');
             document.getElementById('admin-pwd-input').value = '';
             document.getElementById('admin-password-modal').classList.remove('hidden');
@@ -3559,11 +3570,11 @@ function doPost(e) {
             renderCertRecipientList();
             updateCertPreview();
             scrollToESijilSection();
-            showToast(`${combined.length} peserta hadir telah dipindahkan ke Penjana E-Sijil PPD! Klik 'Jana & Cetak / Simpan PDF' untuk memuat turun sijil.`, "success");
+            showToast(`${combined.length} peserta hadir telah dipindahkan ke Penjana Sijil Dalam Talian PPD! Klik 'Jana & Cetak / Simpan PDF' untuk memuat turun sijil.`, "success");
         }
 
         // =========================================================
-        // FUNGSI PENJANA E-SIJIL RASMI PPD BENTONG
+        // FUNGSI PENJANA SIJIL DALAM TALIAN RASMI PPD BENTONG
         // =========================================================
         function renderCertRecipientList() {
             const container = document.getElementById('cert-recipient-list');
@@ -3836,7 +3847,7 @@ function doPost(e) {
             const certVenue = document.getElementById('cert-venue').value;
             const certRef = document.getElementById('cert-ref').value;
 
-            const subject = encodeURIComponent(`[E-SIJIL PPD BENTONG] ${certType} - ${program}`);
+            const subject = encodeURIComponent(`[SIJIL DALAM TALIAN PPD BENTONG] ${certType} - ${program}`);
 
             if (selectedList.length === 1) {
                 const t = selectedList[0];
@@ -3854,7 +3865,7 @@ Tarikh : ${certDate}
 Tempat : ${certVenue}
 No. Rujukan : ${certRef}
 
-(Sila lampirkan fail PDF E-Sijil yang telah dijana daripada Dashboard GPI, GBA & Tahfiz PPD Bentong sebelum menghantar emel ini).
+(Sila lampirkan fail PDF Sijil Dalam Talian yang telah dijana daripada Anjung Maklumat GPI, GBA dan Tahfiz Daerah Bentong sebelum menghantar e-mel ini).
 
 Sekian, terima kasih.
 
@@ -3869,7 +3880,7 @@ Pejabat Pendidikan Daerah Bentong`
                 );
 
                 window.open(`mailto:${t.delima}?subject=${subject}&body=${body}`, '_blank');
-                showToast(`Membuka draf Email DELIMa untuk ${t.nama} (${t.delima}).`, "success");
+                showToast(`Membuka draf E-mel DELIMa untuk ${t.nama} (${t.delima}).`, "success");
             } else {
                 const bccEmails = selectedList.map(t => t.delima).join(',');
                 const body = encodeURIComponent(
@@ -3884,7 +3895,7 @@ Tarikh : ${certDate}
 Tempat : ${certVenue}
 No. Rujukan : ${certRef}
 
-(Sila lampirkan fail PDF E-Sijil pukal yang telah dijana daripada Dashboard GPI, GBA & Tahfiz PPD Bentong).
+(Sila lampirkan fail PDF Sijil Dalam Talian pukal yang telah dijana daripada Anjung Maklumat GPI, GBA dan Tahfiz Daerah Bentong).
 
 Sekian, terima kasih.
 
@@ -3894,7 +3905,7 @@ Pejabat Pendidikan Daerah Bentong`
                 );
 
                 window.open(`mailto:?bcc=${encodeURIComponent(bccEmails)}&subject=${subject}&body=${body}`, '_blank');
-                showToast(`Membuka draf Email DELIMa pukal (BCC) kepada ${selectedList.length} orang penerima.`, "success");
+                showToast(`Membuka draf E-mel DELIMa pukal kepada ${selectedList.length} orang penerima.`, "success");
             }
         }
 
