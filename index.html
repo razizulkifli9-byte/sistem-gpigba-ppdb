@@ -2681,6 +2681,10 @@ function doPost(e) {
                 tabAdmin.className = "flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-brand-700 text-white shadow-xs transition";
                 tabTeacher.className = "flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-200 hover:text-white transition";
                 refreshAllViews();
+                if (teachers.length === 0) {
+                    showToast("Sedang menarik rekod terkini daripada Google Sheets PPD Bentong...", "info");
+                    fetchFromGoogleSheetsIfConfigured(true);
+                }
             } else {
                 adminView.classList.add('hidden');
                 teacherView.classList.remove('hidden');
@@ -4490,10 +4494,14 @@ Pejabat Pendidikan Daerah Bentong`
         }
 
         // Eksport CSV (Excel)
-        function exportToCSV() {
+        async function exportToCSV() {
+            if (teachers.length === 0) {
+                showToast("Sedang menyemak pangkalan data Google Sheets...", "info");
+                await fetchFromGoogleSheetsIfConfigured(false);
+            }
             const filtered = getFilteredTeachers();
             if (filtered.length === 0) {
-                showToast("Tiada data untuk dieksport.", "error");
+                showToast("Tiada data untuk dieksport. Klik 'Muat Semula Maklumat Sheets' terlebih dahulu.", "error");
                 return;
             }
 
