@@ -2084,7 +2084,13 @@ function doPost(e) {
                 const heightClass = slot.getAttribute('data-height') || 'h-14';
                 slot.className = `ppd-logo-slot flex items-center justify-center ${heightClass}`;
                 if (customLogoDataUrl) {
-                    slot.innerHTML = `<img src="${customLogoDataUrl}" alt="Logo Rasmi PPD Bentong" class="h-full w-auto object-contain">`;
+                    const img = document.createElement('img');
+                    img.src = customLogoDataUrl;
+                    img.alt = 'Logo Rasmi PPD Bentong';
+                    img.className = 'h-full w-auto object-contain';
+                    img.onerror = function () { slot.innerHTML = DEFAULT_LOGO_SVG; };
+                    slot.innerHTML = '';
+                    slot.appendChild(img);
                 } else {
                     slot.innerHTML = DEFAULT_LOGO_SVG;
                 }
@@ -2363,19 +2369,8 @@ function doPost(e) {
         function requestAdminAccess() {
             if (isAdminAuthenticated) {
                 switchMainMode('admin');
-                showToast("Pengesahan berjaya. Selamat datang ke Ruang Pentadbir PPD Bentong.", "success");
-            } else {
-                document.getElementById('admin-pwd-error').classList.remove('hidden');
+                return;
             }
-        }
-
-        function lockAdminSession() {
-            isAdminAuthenticated = false;
-            const lockIcon = document.getElementById('admin-lock-icon');
-            if (lockIcon) lockIcon.className = "fa-solid fa-lock";
-            switchMainMode('teacher');
-            showToast("Ruang Pentadbir PPD telah dikunci semula.", "info");
-        }
             document.getElementById('admin-pwd-error').classList.add('hidden');
             document.getElementById('admin-pwd-input').value = '';
             document.getElementById('admin-password-modal').classList.remove('hidden');
@@ -2413,7 +2408,7 @@ function doPost(e) {
                 const lockIcon = document.getElementById('admin-lock-icon');
                 if (lockIcon) lockIcon.className = "fa-solid fa-chart-pie";
                 switchMainMode('admin');
-                showToast("Pengesahan berjaya. Selamat datang ke Mod Admin PPD Bentong.", "success");
+                showToast("Pengesahan berjaya. Selamat datang ke Ruang Pentadbir PPD Bentong.", "success");
             } else {
                 document.getElementById('admin-pwd-error').classList.remove('hidden');
             }
@@ -2424,7 +2419,7 @@ function doPost(e) {
             const lockIcon = document.getElementById('admin-lock-icon');
             if (lockIcon) lockIcon.className = "fa-solid fa-lock";
             switchMainMode('teacher');
-            showToast("Mod Admin PPD telah dikunci semula.", "info");
+            showToast("Ruang Pentadbir PPD telah dikunci semula.", "info");
         }
 
         // Modal Tetapan Google Sheets & Import Pukal
