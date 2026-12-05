@@ -1037,7 +1037,7 @@
                                     </button>
                                 </div>
                                 <div class="flex flex-col sm:flex-row gap-2">
-                                    <button type="button" onclick="publishCertificatesToPortalOnly()" class="flex-1 px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 transition flex items-center justify-center gap-1.5">
+                                    <button type="button" id="btn-publish-cert-portal" onclick="publishCertificatesToPortalOnly()" class="flex-1 px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 transition flex items-center justify-center gap-1.5">
                                         <i class="fa-solid fa-cloud-arrow-up text-amber-700"></i> Terbitkan ke Tab Semakan Sijil Laman Guru
                                     </button>
                                     <button type="button" onclick="shareCertificateViaWhatsApp()" class="flex-1 px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white transition flex items-center justify-center gap-1.5">
@@ -1169,7 +1169,7 @@
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div>
                                 <label class="block text-xs font-bold text-slate-700 mb-1">2. No. Kad Pengenalan (Tanpa Sengkang) <span class="text-rose-500">*</span></label>
-                                <input type="text" id="checkin-ic" required placeholder="Contoh: 850412065431" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-teal-600 outline-none">
+                                <input type="text" id="checkin-ic" required inputmode="numeric" placeholder="Contoh: 850412065431" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-teal-600 outline-none">
                             </div>
                             <div id="checkin-pin-wrapper" class="hidden">
                                 <label class="block text-xs font-bold text-slate-700 mb-1">3. Kod PIN Kehadiran (Diberikan Urusetia) <span class="text-rose-500">*</span></label>
@@ -1193,7 +1193,7 @@
                             </div>
                             <div>
                                 <label class="block text-xs font-bold text-slate-700 mb-1">No. Kad Pengenalan <span class="text-rose-500">*</span></label>
-                                <input type="text" id="guest-checkin-ic" required placeholder="Contoh: 820510065123" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-teal-600 outline-none">
+                                <input type="text" id="guest-checkin-ic" required inputmode="numeric" placeholder="Contoh: 820510065123" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-teal-600 outline-none">
                             </div>
                             <div>
                                 <label class="block text-xs font-bold text-slate-700 mb-1">Sekolah / Agensi / Jabatan <span class="text-rose-500">*</span></label>
@@ -1241,9 +1241,9 @@
                 <form onsubmit="handleTeacherCertSearch(event)" class="bg-amber-50/70 p-4 rounded-2xl border border-amber-200 flex flex-col sm:flex-row gap-3 items-end">
                     <div class="flex-1 w-full">
                         <label class="block text-xs font-bold text-amber-950 mb-1">Masukkan No. Kad Pengenalan Anda (Tanpa Sengkang) <span class="text-rose-500">*</span></label>
-                        <input type="text" id="search-cert-ic" required placeholder="Contoh: 850412065431" class="w-full px-3.5 py-2.5 text-sm border border-amber-300 rounded-xl bg-white focus:ring-2 focus:ring-amber-600 outline-none">
+                        <input type="text" id="search-cert-ic" required inputmode="numeric" autocomplete="off" placeholder="Contoh: 850412065431" class="w-full px-3.5 py-2.5 text-sm border border-amber-300 rounded-xl bg-white focus:ring-2 focus:ring-amber-600 outline-none">
                     </div>
-                    <button type="submit" class="w-full sm:w-auto px-6 py-2.5 rounded-xl text-sm font-bold bg-amber-600 hover:bg-amber-700 text-white shadow-xs transition shrink-0">
+                    <button type="submit" id="btn-search-cert-submit" class="w-full sm:w-auto px-6 py-2.5 rounded-xl text-sm font-bold bg-amber-600 hover:bg-amber-700 text-white shadow-xs transition shrink-0">
                         <i class="fa-solid fa-magnifying-glass mr-1.5"></i> Semak Sijil Saya
                     </button>
                 </form>
@@ -1278,7 +1278,7 @@
                             </div>
                             <div>
                                 <label class="block text-xs font-bold text-slate-700 mb-1">No. Kad Pengenalan (Tanpa Sengkang) <span class="text-rose-500">*</span></label>
-                                <input type="text" id="login-ic" required placeholder="contoh: 850412065431" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-brand-600 outline-none">
+                                <input type="text" id="login-ic" required inputmode="numeric" placeholder="contoh: 850412065431" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-brand-600 outline-none">
                             </div>
                         </div>
 
@@ -1508,7 +1508,7 @@
                         <!-- 3. No Kad Pengenalan -->
                         <div>
                             <label class="block text-xs font-bold text-slate-700 mb-1">3. No. Kad Pengenalan (Tanpa Sengkang) <span class="text-rose-500">*</span></label>
-                            <input type="text" id="new-ic" required placeholder="Contoh: 940512065123" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-brand-600 outline-none">
+                            <input type="text" id="new-ic" required inputmode="numeric" placeholder="Contoh: 940512065123" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-brand-600 outline-none">
                         </div>
 
                         <!-- 4. No Telefon -->
@@ -1688,8 +1688,17 @@
                                 <i class="fa-solid fa-copy mr-1"></i> Salin Kod Code.gs
                             </button>
                             <textarea id="apps-script-code-box" readonly rows="11" class="w-full p-2.5 font-mono text-[10.5px] bg-slate-900 text-emerald-300 rounded-xl border border-slate-700 outline-none">function doGet(e) {
-  if (e && e.parameter && e.parameter.action === 'getData') {
+  var action = (e && e.parameter && e.parameter.action) ? e.parameter.action : '';
+  if (action === 'getData') {
     return ContentService.createTextOutput(JSON.stringify(getTeachersFromSheet()))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+  if (action === 'getCertificates') {
+    return ContentService.createTextOutput(JSON.stringify(getIssuedCertificatesFromSheet()))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+  if (action === 'getAttendance') {
+    return ContentService.createTextOutput(JSON.stringify(getAttendanceFromSheet()))
       .setMimeType(ContentService.MimeType.JSON);
   }
   return HtmlService.createHtmlOutputFromFile('index')
@@ -2275,6 +2284,7 @@ function sendCertificatesEmailBatch(payload) {
             if (scaleLabel) scaleLabel.textContent = customSignScale + '%';
             renderOfficialAssets();
         }
+
         // Pengurusan Simpanan Data Tempatan (LocalStorage) & Penyahgandaan Automatik
         function deduplicateTeachersList(list) {
             if (!Array.isArray(list)) return [];
@@ -2294,7 +2304,6 @@ function sendCertificatesEmailBatch(payload) {
                     mapByIc.set(key, item);
                 } else {
                     const existing = mapByIc.get(key);
-                    // Utamakan rekod yang sudah disahkan ('Sah / Aktif') atau status terkini
                     const existingActive = existing.status === 'Sah / Aktif';
                     const newActive = item.status === 'Sah / Aktif';
                     if (newActive && !existingActive) {
@@ -2373,7 +2382,6 @@ function sendCertificatesEmailBatch(payload) {
             }
             if (!googleScriptUrl) return Promise.resolve();
 
-            // Baca & gabungkan rekod terkini dari Google Sheets dahulu supaya rekod guru lain tidak pernah tertindih
             if (!allowEmpty) {
                 try {
                     const separator = googleScriptUrl.includes('?') ? '&' : '?';
@@ -2447,6 +2455,92 @@ function sendCertificatesEmailBatch(payload) {
             } catch (err) {
                 console.warn("Tidak dapat memuat turun dari Google Sheets:", err);
             }
+        }
+
+        // =========================================================
+        // PENYEGERAKAN REKOD SIJIL & KEHADIRAN DARI GOOGLE SHEETS
+        // (MEMASTIKAN TELEFON PINTAR & SEMUA PERANTI DAPAT BACA REKOD)
+        // =========================================================
+        function mergeCertificatesLists(remoteCerts, localCerts) {
+            const map = new Map();
+            const addCert = (c) => {
+                if (!c || !c.ic) return;
+                const cleanIc = String(c.ic || '').replace(/[^0-9]/g, '');
+                if (!cleanIc) return;
+                const key = `${cleanIc}__${String(c.program || '').trim()}__${String(c.type || '').trim()}`;
+                map.set(key, { ...c, ic: cleanIc });
+            };
+            (Array.isArray(remoteCerts) ? remoteCerts : []).forEach(addCert);
+            (Array.isArray(localCerts) ? localCerts : []).forEach(addCert);
+            return Array.from(map.values());
+        }
+
+        async function fetchIssuedCertificatesFromCloud() {
+            if (isRunningInsideGoogleAppsScript()) {
+                return new Promise((resolve) => {
+                    google.script.run
+                        .withSuccessHandler(function (certs) {
+                            if (Array.isArray(certs) && certs.length > 0) {
+                                issuedCertificates = mergeCertificatesLists(certs, issuedCertificates);
+                                try { localStorage.setItem(ISSUED_CERTS_STORAGE_KEY, JSON.stringify(issuedCertificates)); } catch (e) {}
+                            }
+                            resolve(issuedCertificates);
+                        })
+                        .withFailureHandler(function () {
+                            resolve(issuedCertificates);
+                        })
+                        .getIssuedCertificatesFromSheet();
+                });
+            }
+            if (!googleScriptUrl) return issuedCertificates;
+            try {
+                const separator = googleScriptUrl.includes('?') ? '&' : '?';
+                const res = await fetch(`${googleScriptUrl}${separator}action=getCertificates&_t=${Date.now()}`);
+                const certs = await res.json();
+                if (Array.isArray(certs)) {
+                    issuedCertificates = mergeCertificatesLists(certs, issuedCertificates);
+                    try { localStorage.setItem(ISSUED_CERTS_STORAGE_KEY, JSON.stringify(issuedCertificates)); } catch (e) {}
+                }
+            } catch (err) {
+                console.warn("Gagal memuat turun rekod sijil dari Google Sheets:", err);
+            }
+            return issuedCertificates;
+        }
+
+        async function fetchAttendanceEventsFromCloud() {
+            if (isRunningInsideGoogleAppsScript()) {
+                return new Promise((resolve) => {
+                    google.script.run
+                        .withSuccessHandler(function (evs) {
+                            if (Array.isArray(evs) && evs.length > 0) {
+                                attendanceEvents = evs;
+                                activeAttendanceEventId = attendanceEvents[0].id;
+                                try { localStorage.setItem(ATTENDANCE_STORAGE_KEY, JSON.stringify(attendanceEvents)); } catch (e) {}
+                                renderTeacherAttendancePortal();
+                                refreshAllViews();
+                            }
+                            resolve(attendanceEvents);
+                        })
+                        .withFailureHandler(function () { resolve(attendanceEvents); })
+                        .getAttendanceFromSheet();
+                });
+            }
+            if (!googleScriptUrl) return attendanceEvents;
+            try {
+                const separator = googleScriptUrl.includes('?') ? '&' : '?';
+                const res = await fetch(`${googleScriptUrl}${separator}action=getAttendance&_t=${Date.now()}`);
+                const evs = await res.json();
+                if (Array.isArray(evs) && evs.length > 0) {
+                    attendanceEvents = evs;
+                    activeAttendanceEventId = attendanceEvents[0].id;
+                    try { localStorage.setItem(ATTENDANCE_STORAGE_KEY, JSON.stringify(attendanceEvents)); } catch (e) {}
+                    renderTeacherAttendancePortal();
+                    refreshAllViews();
+                }
+            } catch (err) {
+                console.warn("Gagal memuat turun sesi kehadiran dari Google Sheets:", err);
+            }
+            return attendanceEvents;
         }
 
         // Kawalan Kata Laluan Mod Admin PPD
@@ -2812,6 +2906,7 @@ function sendCertificatesEmailBatch(payload) {
             } else if (sub === 'cert') {
                 if (certBox) certBox.classList.remove('hidden');
                 if (btnCert) btnCert.className = "flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-amber-600 text-white shadow-xs transition";
+                fetchIssuedCertificatesFromCloud();
             } else if (sub === 'update') {
                 updateBox.classList.remove('hidden');
                 btnUpdate.className = "flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-brand-700 text-white shadow-xs transition";
@@ -3152,7 +3247,6 @@ function sendCertificatesEmailBatch(payload) {
             }
 
             try {
-                // Muat turun data terkini dahulu supaya tidak menimpa pendaftaran guru lain atau berganda
                 await fetchFromGoogleSheetsIfConfigured(false);
 
                 const exists = teachers.some(t =>
@@ -3899,7 +3993,7 @@ function sendCertificatesEmailBatch(payload) {
             `;
         }
 
-        function printGeneratedCertificates() {
+        async function printGeneratedCertificates() {
             const selectedList = [
                 ...teachers.filter(t => selectedCertTeacherIds.has(t.id)),
                 ...customCertRecipients
@@ -3917,7 +4011,7 @@ function sendCertificatesEmailBatch(payload) {
                 venue: document.getElementById('cert-venue').value
             };
 
-            recordIssuedCertificatesBatch(selectedList, details);
+            await recordIssuedCertificatesBatch(selectedList, details);
 
             const printContainer = document.getElementById('cert-print-container');
             printContainer.innerHTML = selectedList.map((t, idx) => buildSingleCertificateHTML(t, details, getFormattedCertRef(idx))).join('');
@@ -3941,14 +4035,44 @@ function sendCertificatesEmailBatch(payload) {
             }
         }
 
-        function saveIssuedCertificates() {
+        async function saveIssuedCertificates() {
+            // Muat turun sijil sedia ada dari Google Sheets dahulu supaya rekod sijil terdahulu tidak tertindih
+            try {
+                if (isRunningInsideGoogleAppsScript()) {
+                    await new Promise((resolve) => {
+                        google.script.run
+                            .withSuccessHandler(function (remoteCerts) {
+                                if (Array.isArray(remoteCerts) && remoteCerts.length > 0) {
+                                    issuedCertificates = mergeCertificatesLists(remoteCerts, issuedCertificates);
+                                }
+                                resolve();
+                            })
+                            .withFailureHandler(function () { resolve(); })
+                            .getIssuedCertificatesFromSheet();
+                    });
+                } else if (googleScriptUrl) {
+                    const separator = googleScriptUrl.includes('?') ? '&' : '?';
+                    const res = await fetch(`${googleScriptUrl}${separator}action=getCertificates&_t=${Date.now()}`);
+                    const remoteCerts = await res.json();
+                    if (Array.isArray(remoteCerts) && remoteCerts.length > 0) {
+                        issuedCertificates = mergeCertificatesLists(remoteCerts, issuedCertificates);
+                    }
+                }
+            } catch (e) {}
+
             try {
                 localStorage.setItem(ISSUED_CERTS_STORAGE_KEY, JSON.stringify(issuedCertificates));
             } catch (e) {}
+
             if (isRunningInsideGoogleAppsScript()) {
-                google.script.run.saveIssuedCertificatesToSheet(issuedCertificates);
+                return new Promise((resolve) => {
+                    google.script.run
+                        .withSuccessHandler(function () { resolve(); })
+                        .withFailureHandler(function () { resolve(); })
+                        .saveIssuedCertificatesToSheet(issuedCertificates);
+                });
             } else if (googleScriptUrl) {
-                fetch(googleScriptUrl, {
+                return fetch(googleScriptUrl, {
                     method: 'POST',
                     mode: 'no-cors',
                     headers: { 'Content-Type': 'application/json' },
@@ -3957,7 +4081,7 @@ function sendCertificatesEmailBatch(payload) {
             }
         }
 
-        function recordIssuedCertificatesBatch(recipientList, details) {
+        async function recordIssuedCertificatesBatch(recipientList, details) {
             if (!Array.isArray(issuedCertificates)) loadIssuedCertificates();
             const generatedBatch = [];
 
@@ -3985,7 +4109,6 @@ function sendCertificatesEmailBatch(payload) {
                     issuedAt: getSimulatedDateInfo().formattedDate
                 };
 
-                // Elak rekod bertindih untuk No. KP & Program yang sama
                 const existIdx = issuedCertificates.findIndex(c => c.ic === certObj.ic && c.program === certObj.program && c.type === certObj.type);
                 if (existIdx !== -1) {
                     issuedCertificates[existIdx] = certObj;
@@ -3995,11 +4118,11 @@ function sendCertificatesEmailBatch(payload) {
                 generatedBatch.push(certObj);
             });
 
-            saveIssuedCertificates();
+            await saveIssuedCertificates();
             return generatedBatch;
         }
 
-        function publishCertificatesToPortalOnly() {
+        async function publishCertificatesToPortalOnly() {
             const selectedList = [
                 ...teachers.filter(t => selectedCertTeacherIds.has(t.id)),
                 ...customCertRecipients
@@ -4008,15 +4131,27 @@ function sendCertificatesEmailBatch(payload) {
                 showToast("Sila pilih sekurang-kurangnya seorang penerima sijil.", "error");
                 return;
             }
-            const details = {
-                type: document.getElementById('cert-type').value,
-                role: document.getElementById('cert-role').value,
-                program: document.getElementById('cert-program').value,
-                date: document.getElementById('cert-date').value,
-                venue: document.getElementById('cert-venue').value
-            };
-            recordIssuedCertificatesBatch(selectedList, details);
-            showToast(`${selectedList.length} Sijil Dalam Talian berjaya diterbitkan! Guru kini boleh terus muat turun PDF sendiri di tab 'Semak & Muat Turun Sijil Saya'.`, "success");
+            const btn = document.getElementById('btn-publish-cert-portal');
+            if (btn) {
+                btn.disabled = true;
+                btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin text-amber-700"></i> Sedang Menerbitkan ke Google Sheets...`;
+            }
+            try {
+                const details = {
+                    type: document.getElementById('cert-type').value,
+                    role: document.getElementById('cert-role').value,
+                    program: document.getElementById('cert-program').value,
+                    date: document.getElementById('cert-date').value,
+                    venue: document.getElementById('cert-venue').value
+                };
+                await recordIssuedCertificatesBatch(selectedList, details);
+                showToast(`${selectedList.length} Sijil Dalam Talian berjaya diterbitkan ke Google Sheets! Guru kini boleh terus muat turun PDF di telefon atau laptop.`, "success");
+            } finally {
+                if (btn) {
+                    btn.disabled = false;
+                    btn.innerHTML = `<i class="fa-solid fa-cloud-arrow-up text-amber-700"></i> Terbitkan ke Tab Semakan Sijil Laman Guru`;
+                }
+            }
         }
 
         async function autoSendCertificatesViaAppsScript() {
@@ -4043,7 +4178,7 @@ function sendCertificatesEmailBatch(payload) {
                 venue: document.getElementById('cert-venue').value
             };
 
-            const batch = recordIssuedCertificatesBatch(selectedList, details);
+            const batch = await recordIssuedCertificatesBatch(selectedList, details);
             const withEmail = batch.filter(c => c.delima && c.delima.includes('@'));
 
             try {
@@ -4093,7 +4228,7 @@ function sendCertificatesEmailBatch(payload) {
             return digits;
         }
 
-        function shareCertificateViaWhatsApp() {
+        async function shareCertificateViaWhatsApp() {
             const selectedList = [
                 ...teachers.filter(t => selectedCertTeacherIds.has(t.id)),
                 ...customCertRecipients
@@ -4111,10 +4246,9 @@ function sendCertificatesEmailBatch(payload) {
                 venue: document.getElementById('cert-venue').value
             };
 
-            const batch = recordIssuedCertificatesBatch(selectedList, details);
+            const batch = await recordIssuedCertificatesBatch(selectedList, details);
             const portalUrl = window.location.href.split('#')[0];
 
-            // Utamakan penerima yang dipilih pada kotak pratonton atau penerima pertama
             const previewId = document.getElementById('cert-preview-selector')?.value;
             const targetTeacher = selectedList.find(t => t.id === previewId) || selectedList[0];
             const targetCert = batch.find(c => c.ic === String(targetTeacher.ic || '').replace(/[^0-9]/g, '')) || batch[0];
@@ -4141,13 +4275,47 @@ Sekian, terima kasih.
             showToast(`Membuka WhatsApp untuk ${targetCert.nama}. Semua ${batch.length} sijil juga telah sedia dimuat turun oleh guru!`, "success");
         }
 
-        function handleTeacherCertSearch(event) {
+        async function handleTeacherCertSearch(event) {
             event.preventDefault();
-            const icInput = document.getElementById('search-cert-ic').value.trim().replace(/[^0-9]/g, '');
+            const icInput = document.getElementById('search-cert-ic').value.trim().replace(/\D/g, '');
             const resultsBox = document.getElementById('teacher-cert-results-box');
+            const submitBtn = document.getElementById('btn-search-cert-submit');
             if (!resultsBox) return;
 
-            const matchedCerts = (issuedCertificates || []).filter(c => String(c.ic || '').replace(/[^0-9]/g, '') === icInput);
+            if (!icInput) {
+                showToast("Sila masukkan No. Kad Pengenalan anda.", "error");
+                return;
+            }
+
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin mr-1.5"></i> Menyemak...`;
+            }
+
+            resultsBox.innerHTML = `
+                <div class="p-5 rounded-2xl bg-amber-50/60 border border-amber-200 text-center space-y-1.5">
+                    <i class="fa-solid fa-spinner fa-spin text-2xl text-amber-600"></i>
+                    <div class="font-bold text-amber-950 text-sm">Sedang Menyemak Rekod Sijil Dalam Talian dari Pangkalan Data PPD...</div>
+                    <p class="text-xs text-amber-800">Sila tunggu sebentar sementara sistem memuat turun rekod terkini.</p>
+                </div>
+            `;
+
+            try {
+                await fetchIssuedCertificatesFromCloud();
+            } finally {
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = `<i class="fa-solid fa-magnifying-glass mr-1.5"></i> Semak Sijil Saya`;
+                }
+            }
+
+            // Padanan fleksibel untuk No. KP (termasuk jika sifar di hadapan terpotong dalam Google Sheets)
+            const icNoLeadingZero = icInput.replace(/^0+/, '');
+            const matchedCerts = (issuedCertificates || []).filter(c => {
+                const certIc = String(c.ic || '').replace(/\D/g, '');
+                if (!certIc) return false;
+                return certIc === icInput || (icNoLeadingZero && certIc.replace(/^0+/, '') === icNoLeadingZero);
+            });
 
             if (matchedCerts.length === 0) {
                 resultsBox.innerHTML = `
@@ -4219,88 +4387,6 @@ Sekian, terima kasih.
 `Semakan & muat turun rasmi di: ${portalUrl}`
             );
             window.open(`https://wa.me/?text=${msg}`, '_blank');
-        }
-
-        function sendCertificatesViaDelima() {
-            autoSendCertificatesViaAppsScript();
-        }
-
-        function sendCertificatesViaDelima() {
-            const selectedList = [
-                ...teachers.filter(t => selectedCertTeacherIds.has(t.id)),
-                ...customCertRecipients.filter(g => g.delima)
-            ];
-            if (selectedList.length === 0) {
-                showToast("Sila pilih sekurang-kurangnya seorang penerima untuk penghantaran Email DELIMa.", "error");
-                return;
-            }
-
-            const certType = document.getElementById('cert-type').value;
-            const program = document.getElementById('cert-program').value;
-            const certDate = document.getElementById('cert-date').value;
-            const certVenue = document.getElementById('cert-venue').value;
-            const certRef = document.getElementById('cert-ref').value;
-
-            const subject = encodeURIComponent(`[SIJIL DALAM TALIAN PPD BENTONG] ${certType} - ${program}`);
-
-            if (selectedList.length === 1) {
-                const t = selectedList[0];
-                const body = encodeURIComponent(
-`Assalamualaikum w.b.t. dan Salam Sejahtera,
-
-Tuan/Puan ${t.nama} (${t.sekolah}),
-
-Dengan segala hormatnya perkara di atas adalah dirujuk.
-
-Sukacita dimaklumkan bahawa pihak Unit Pendidikan Islam, Pejabat Pendidikan Daerah Bentong menganugerahkan ${certType} kepada tuan/puan bagi program berikut:
-
-Program : ${program}
-Tarikh : ${certDate}
-Tempat : ${certVenue}
-No. Rujukan : ${certRef}
-
-(Sila lampirkan fail PDF Sijil Dalam Talian yang telah dijana daripada Anjung Maklumat GPI, GBA dan Tahfiz Daerah Bentong sebelum menghantar e-mel ini).
-
-Sekian, terima kasih.
-
-"MALAYSIA MADANI"
-"BERKHIDMAT UNTUK NEGARA"
-
-Saya yang menjalankan amanah,
-
-HANIFAH BIN VEERANKUTTY, SMP
-Pegawai Pendidikan Daerah Bentong
-Pejabat Pendidikan Daerah Bentong`
-                );
-
-                window.open(`mailto:${t.delima}?subject=${subject}&body=${body}`, '_blank');
-                showToast(`Membuka draf E-mel DELIMa untuk ${t.nama} (${t.delima}).`, "success");
-            } else {
-                const bccEmails = selectedList.map(t => t.delima).join(',');
-                const body = encodeURIComponent(
-`Assalamualaikum w.b.t. dan Salam Sejahtera,
-
-Para Pegawai, Guru Pendidikan Islam (GPI), Guru Bahasa Arab (GBA) dan Guru Tahfiz Daerah Bentong yang dihormati,
-
-Sukacita dimaklumkan bahawa pihak Unit Pendidikan Islam, Pejabat Pendidikan Daerah Bentong menganugerahkan ${certType} kepada tuan/puan bagi program berikut:
-
-Program : ${program}
-Tarikh : ${certDate}
-Tempat : ${certVenue}
-No. Rujukan : ${certRef}
-
-(Sila lampirkan fail PDF Sijil Dalam Talian pukal yang telah dijana daripada Anjung Maklumat GPI, GBA dan Tahfiz Daerah Bentong).
-
-Sekian, terima kasih.
-
-HANIFAH BIN VEERANKUTTY, SMP
-Pegawai Pendidikan Daerah Bentong
-Pejabat Pendidikan Daerah Bentong`
-                );
-
-                window.open(`mailto:?bcc=${encodeURIComponent(bccEmails)}&subject=${subject}&body=${body}`, '_blank');
-                showToast(`Membuka draf E-mel DELIMa pukal kepada ${selectedList.length} orang penerima.`, "success");
-            }
         }
 
         function renderPendingApprovals() {
@@ -4424,7 +4510,6 @@ Pejabat Pendidikan Daerah Bentong`
             const pendingExit = teachers.filter(t => String(t.status || '').startsWith('Mohon Padam'));
             const archivedExit = teachers.filter(t => String(t.status || '').startsWith('Arkib'));
 
-            // KPI Utama
             const kpiTotal = document.getElementById('kpi-total');
             if (kpiTotal) kpiTotal.textContent = active.length;
             const kpiGpi = document.getElementById('kpi-gpi');
@@ -4439,7 +4524,6 @@ Pejabat Pendidikan Daerah Bentong`
             const kpiPending = document.getElementById('kpi-pending');
             if (kpiPending) kpiPending.textContent = pendingNew.length + pendingExit.length;
 
-            // Rumusan Terperinci
             const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
             setTxt('stat-grand-total', teachers.length);
             setTxt('stat-active-total-badge', active.length);
@@ -4456,7 +4540,6 @@ Pejabat Pendidikan Daerah Bentong`
             setTxt('stat-cat-gba-lp', `${gbaList.length} (${gbaList.filter(t => getGenderFromIC(t.ic) === 'Lelaki').length} L / ${gbaList.filter(t => getGenderFromIC(t.ic) === 'Perempuan').length} P)`);
             setTxt('stat-cat-tahfiz-lp', `${tahfizList.length} (${tahfizList.filter(t => getGenderFromIC(t.ic) === 'Lelaki').length} L / ${tahfizList.filter(t => getGenderFromIC(t.ic) === 'Perempuan').length} P)`);
 
-            // Sekolah Rendah & SJK
             const skList = active.filter(t => getSchoolKategori(t.sekolah) === 'SK');
             const sjkcList = active.filter(t => getSchoolKategori(t.sekolah) === 'SJKC');
             const sjktList = active.filter(t => getSchoolKategori(t.sekolah) === 'SJKT');
@@ -4470,7 +4553,6 @@ Pejabat Pendidikan Daerah Bentong`
             setTxt('stat-sjkc-total', `${sjkcList.length} orang`);
             setTxt('stat-sjkt-total', `${sjktList.length} orang`);
 
-            // Sekolah Menengah & PPD
             const smList = active.filter(t => getSchoolKategori(t.sekolah) === 'SM');
             const ppdList = active.filter(t => getSchoolKategori(t.sekolah) === 'PPD');
             setTxt('stat-sm-ppd-badge', smList.length + ppdList.length);
@@ -4480,7 +4562,6 @@ Pejabat Pendidikan Daerah Bentong`
             setTxt('stat-ppd-lp', `${ppdList.filter(t => getGenderFromIC(t.ic) === 'Lelaki').length} L / ${ppdList.filter(t => getGenderFromIC(t.ic) === 'Perempuan').length} P`);
             setTxt('stat-new-pending', `${pendingNew.length} orang`);
 
-            // Bersara & Bertukar Keluar Daerah
             const allExitRecords = [...pendingExit, ...archivedExit];
             const bersaraList = allExitRecords.filter(t => String(t.status || '').toLowerCase().includes('bersara'));
             const keluarList = allExitRecords.filter(t => String(t.status || '').toLowerCase().includes('bertukar keluar'));
@@ -4534,7 +4615,6 @@ Pejabat Pendidikan Daerah Bentong`
                 if (chart) chart.destroy();
             });
 
-            // 1. Carta Pai: GPI vs GBA vs Tahfiz
             const gpiCount = activeTeachers.filter(t => t.kategori === 'GPI').length;
             const gbaCount = activeTeachers.filter(t => t.kategori === 'GBA').length;
             const tahfizCount = activeTeachers.filter(t => t.kategori === 'Tahfiz').length;
@@ -4559,7 +4639,6 @@ Pejabat Pendidikan Daerah Bentong`
                 }
             });
 
-            // 2. Carta Pecahan Gred Jawatan (SSPA)
             const gredOrder = ['DG5', 'DG6', 'DG7', 'DG8', 'DG9', 'DG10', 'DG12', 'DG13', 'DG14'];
             const activeGreds = gredOrder.filter(g => activeTeachers.some(t => t.gred === g));
             const gredCounts = activeGreds.map(g => activeTeachers.filter(t => t.gred === g).length);
@@ -4601,7 +4680,6 @@ Pejabat Pendidikan Daerah Bentong`
                 });
             }
 
-            // 3. Carta Bar: Taburan Mengikut Sekolah / PPD
             const schoolMap = {};
             activeTeachers.forEach(t => {
                 if (!schoolMap[t.sekolah]) schoolMap[t.sekolah] = { gpi: 0, gba: 0, tahfiz: 0 };
@@ -4649,7 +4727,6 @@ Pejabat Pendidikan Daerah Bentong`
                 }
             });
 
-            // 4. Carta Bar Mendatar: Pecahan Jawatan di PPD & Sekolah
             const jawatanOrder = [
                 'Pegawai Pendidikan Daerah',
                 'Timbalan Pegawai Pendidikan Daerah',
@@ -4978,23 +5055,8 @@ Pejabat Pendidikan Daerah Bentong`
             switchMainMode('teacher');
             switchTeacherSubTab('attendance');
             fetchFromGoogleSheetsIfConfigured();
-            if (isRunningInsideGoogleAppsScript()) {
-                google.script.run.withSuccessHandler(function(evs) {
-                    if (Array.isArray(evs) && evs.length > 0) {
-                        attendanceEvents = evs;
-                        activeAttendanceEventId = attendanceEvents[0].id;
-                        localStorage.setItem(ATTENDANCE_STORAGE_KEY, JSON.stringify(attendanceEvents));
-                        renderTeacherAttendancePortal();
-                        refreshAllViews();
-                    }
-                }).getAttendanceFromSheet();
-                google.script.run.withSuccessHandler(function(certs) {
-                    if (Array.isArray(certs) && certs.length > 0) {
-                        issuedCertificates = certs;
-                        localStorage.setItem(ISSUED_CERTS_STORAGE_KEY, JSON.stringify(issuedCertificates));
-                    }
-                }).getIssuedCertificatesFromSheet();
-            }
+            fetchIssuedCertificatesFromCloud();
+            fetchAttendanceEventsFromCloud();
         };
     </script>
 </body>
