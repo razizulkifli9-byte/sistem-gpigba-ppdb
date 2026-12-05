@@ -94,6 +94,9 @@
             .border {
                 border-color: #cbd5e1 !important;
             }
+            #anjung-landing-screen {
+                display: none !important;
+            }
             table {
                 width: 100% !important;
                 border-collapse: collapse !important;
@@ -114,9 +117,142 @@
                 print-color-adjust: exact !important;
             }
         }
+        @keyframes pulseRing {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.75); }
+            70% { transform: scale(1.05); box-shadow: 0 0 0 12px rgba(251, 191, 36, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(251, 191, 36, 0); }
+        }
+        .hotspot-pulse {
+            animation: pulseRing 2.2s infinite;
+        }
     </style>
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
+
+    <!-- ========================================================= -->
+    <!-- MUKA HADAPAN INTERAKTIF "ANJUNG RUMAH" PPD BENTONG         -->
+    <!-- ========================================================= -->
+    <div id="anjung-landing-screen" class="fixed inset-0 z-50 bg-emerald-950 flex flex-col justify-between overflow-y-auto transition-all duration-700 no-print">
+        <!-- Latar Belakang Gambar Pemandangan Anjung Rumah -->
+        <div class="relative w-full min-h-screen flex flex-col justify-between">
+            <img id="anjung-hero-img"
+                 src="https://lh3.googleusercontent.com/d/16UE6BE6I6wlDTDdn71QRu4vJSztB5o8n=w1600"
+                 onerror="this.onerror=null; this.src='https://placehold.co/1600x900/064e3b/fef3c7?text=ANJUNG+MAKLUMAT+GPI%2C+GBA+DAN+TAHFIZ+DAERAH+BENTONG';"
+                 alt="Pemandangan Anjung Rumah Kampung Melayu"
+                 class="absolute inset-0 w-full h-full object-cover object-center select-none">
+
+            <!-- Lapisan Kegelapan Lembut di Atas & Bawah Supaya Tajuk & Logo Jelas -->
+            <div class="absolute inset-0 bg-gradient-to-b from-slate-950/80 via-slate-950/20 to-slate-950/85 pointer-events-none"></div>
+
+            <!-- Bahagian Atas: Logo PPD Bentong & Tajuk Utama -->
+            <div class="relative z-20 max-w-5xl mx-auto w-full px-4 pt-5 sm:pt-7 text-center flex flex-col items-center">
+                <div class="bg-white/95 backdrop-blur-xs px-4 py-2 rounded-2xl shadow-lg border-2 border-amber-400/80 inline-flex items-center justify-center mb-3">
+                    <img src="https://lh3.googleusercontent.com/d/1sc4P8Nnx-A5D2SRq4iNbakvk4O4WGF3a=w1000"
+                         onerror="this.style.display='none'"
+                         alt="Logo Rasmi PPD Bentong"
+                         class="h-12 sm:h-16 w-auto object-contain">
+                </div>
+                <div class="text-[11px] sm:text-xs font-bold uppercase tracking-widest text-amber-300 drop-shadow">
+                    Kementerian Pendidikan Malaysia • Pejabat Pendidikan Daerah Bentong
+                </div>
+                <h1 class="font-heading text-xl sm:text-3xl md:text-4xl font-extrabold text-white tracking-tight drop-shadow-md mt-1 leading-tight">
+                    ANJUNG MAKLUMAT GPI, GBA DAN TAHFIZ DAERAH BENTONG
+                </h1>
+                <p class="text-xs sm:text-sm text-emerald-100/95 max-w-2xl mt-1.5 drop-shadow">
+                    Arahkan tetikus (atau sentuh ikon) pada pemandangan laman untuk menghayati falsafah pendidikan, dan <strong>klik pada Anjung Rumah</strong> untuk melangkah masuk.
+                </p>
+            </div>
+
+            <!-- Bahagian Tengah: Kawasan Interaktif Gambar & Titik Panas (Hotspots) -->
+            <div class="relative z-20 flex-grow w-full max-w-6xl mx-auto my-2 min-h-[340px] sm:min-h-[430px]">
+
+                <!-- 1. ANJUNG RUMAH (PINTU MASUK UTAMA - KLIK UNTUK MASUK) -->
+                <div class="group absolute left-[43%] top-[36%] -translate-x-1/2 -translate-y-1/2 z-30">
+                    <button type="button" onclick="enterAnjungDashboard()"
+                            class="hotspot-pulse flex items-center gap-2 px-3.5 py-2 rounded-full bg-amber-400 hover:bg-amber-300 text-slate-950 font-heading font-extrabold text-xs sm:text-sm shadow-xl border-2 border-white transition transform hover:scale-105 cursor-pointer">
+                        <i class="fa-solid fa-door-open text-emerald-900"></i>
+                        <span>Anjung Rumah (Klik Masuk)</span>
+                    </button>
+                    <div class="hidden group-hover:block w-64 sm:w-72 p-3.5 rounded-2xl bg-slate-900/95 text-white border border-amber-400/70 shadow-2xl text-left text-xs mt-2 mx-auto backdrop-blur-xs">
+                        <div class="font-heading font-bold text-amber-300 text-sm mb-1"><i class="fa-solid fa-house-chimney mr-1.5"></i>Anjung Rumah (Gerbang Utama)</div>
+                        <p class="text-slate-200 leading-relaxed">Ruang pertemuan rasmi, penyelarasan maklumat dan muafakat Guru Pendidikan Islam, Bahasa Arab serta Tahfiz Daerah Bentong. <strong>Klik di sini untuk masuk.</strong></p>
+                    </div>
+                </div>
+
+                <!-- 2. POHON RENDANG & LANGIT CERAH -->
+                <div class="group absolute left-[22%] top-[16%] -translate-x-1/2 -translate-y-1/2">
+                    <button type="button" onclick="toggleLandingHotspotTip('tip-langit')"
+                            class="w-9 h-9 rounded-full bg-sky-600/90 hover:bg-sky-500 text-white border-2 border-white shadow-lg flex items-center justify-center text-xs transition transform hover:scale-110">
+                        <i class="fa-solid fa-tree"></i>
+                    </button>
+                    <div id="tip-langit" class="landing-tip hidden group-hover:block w-60 p-3 rounded-xl bg-slate-900/95 text-white border border-sky-400/60 shadow-xl text-left text-xs mt-2">
+                        <div class="font-bold text-sky-300 mb-0.5"><i class="fa-solid fa-cloud-sun mr-1"></i>Pohon Rendang & Langit Cerah</div>
+                        <p class="text-slate-200 leading-relaxed"><strong>Naungan & Wawasan:</strong> Hala tuju pendidikan Islam yang menaungi dan memayungi seluruh warga sekolah di bawah PPD Bentong.</p>
+                    </div>
+                </div>
+
+                <!-- 3. PERIGI / TELAGA ILMU -->
+                <div class="group absolute left-[20%] top-[53%] -translate-x-1/2 -translate-y-1/2">
+                    <button type="button" onclick="toggleLandingHotspotTip('tip-perigi')"
+                            class="w-9 h-9 rounded-full bg-teal-600/90 hover:bg-teal-500 text-white border-2 border-white shadow-lg flex items-center justify-center text-xs transition transform hover:scale-110">
+                        <i class="fa-solid fa-droplet"></i>
+                    </button>
+                    <div id="tip-perigi" class="landing-tip hidden group-hover:block w-60 p-3 rounded-xl bg-slate-900/95 text-white border border-teal-400/60 shadow-xl text-left text-xs mt-2">
+                        <div class="font-bold text-teal-300 mb-0.5"><i class="fa-solid fa-water mr-1"></i>Telaga Ilmu</div>
+                        <p class="text-slate-200 leading-relaxed"><strong>Sumber Ilmu Wahyu:</strong> Mata air ilmu al-Quran, syariah dan bahasa Arab yang jernih dan tidak pernah kering mengalir.</p>
+                    </div>
+                </div>
+
+                <!-- 4. KEBUN SAYUR & PETANI -->
+                <div class="group absolute left-[34%] top-[73%] -translate-x-1/2 -translate-y-1/2">
+                    <button type="button" onclick="toggleLandingHotspotTip('tip-kebun')"
+                            class="w-9 h-9 rounded-full bg-emerald-600/90 hover:bg-emerald-500 text-white border-2 border-white shadow-lg flex items-center justify-center text-xs transition transform hover:scale-110">
+                        <i class="fa-solid fa-seedling"></i>
+                    </button>
+                    <div id="tip-kebun" class="landing-tip hidden group-hover:block w-60 p-3 rounded-xl bg-slate-900/95 text-white border border-emerald-400/60 shadow-xl text-left text-xs mt-2">
+                        <div class="font-bold text-emerald-300 mb-0.5"><i class="fa-solid fa-seedling mr-1"></i>Kebun Sayur & Petani</div>
+                        <p class="text-slate-200 leading-relaxed"><strong>Usaha & Istiqamah:</strong> Simbolik kegigihan para murabbi menyemai benih ilmu dan akhlak mulia di bumi Bentong.</p>
+                    </div>
+                </div>
+
+                <!-- 5. SAWAH PADI & EKOSISTEM -->
+                <div class="group absolute right-[16%] top-[44%] translate-x-1/2 -translate-y-1/2">
+                    <button type="button" onclick="toggleLandingHotspotTip('tip-sawah')"
+                            class="w-9 h-9 rounded-full bg-lime-600/90 hover:bg-lime-500 text-white border-2 border-white shadow-lg flex items-center justify-center text-xs transition transform hover:scale-110">
+                        <i class="fa-solid fa-wheat-awn"></i>
+                    </button>
+                    <div id="tip-sawah" class="landing-tip hidden group-hover:block right-0 w-60 p-3 rounded-xl bg-slate-900/95 text-white border border-lime-400/60 shadow-xl text-left text-xs mt-2">
+                        <div class="font-bold text-lime-300 mb-0.5"><i class="fa-solid fa-wheat-awn mr-1"></i>Sawah Padi Terbentang</div>
+                        <p class="text-slate-200 leading-relaxed"><strong>Keberkatan & Kerendahan Hati:</strong> Mengikut resmi padi, semakin berisi semakin tunduk dalam menabur bakti mendidik anak bangsa.</p>
+                    </div>
+                </div>
+
+                <!-- 6. HALAMAN & PINTU PAGAR -->
+                <div class="group absolute right-[24%] bottom-[12%] translate-x-1/2">
+                    <button type="button" onclick="toggleLandingHotspotTip('tip-halaman')"
+                            class="w-9 h-9 rounded-full bg-amber-600/90 hover:bg-amber-500 text-white border-2 border-white shadow-lg flex items-center justify-center text-xs transition transform hover:scale-110">
+                        <i class="fa-solid fa-archway"></i>
+                    </button>
+                    <div id="tip-halaman" class="landing-tip hidden group-hover:block right-0 w-60 p-3 rounded-xl bg-slate-900/95 text-white border border-amber-400/60 shadow-xl text-left text-xs mb-2">
+                        <div class="font-bold text-amber-300 mb-0.5"><i class="fa-solid fa-archway mr-1"></i>Halaman & Gerbang Pagar</div>
+                        <p class="text-slate-200 leading-relaxed"><strong>Adab & Keterbukaan:</strong> Halaman luas yang mengalu-alukan keharmonian hubungan antara PPD, sekolah dan komuniti.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bahagian Bawah: Panduan Pantas & Butang Masuk -->
+            <div class="relative z-20 max-w-4xl mx-auto w-full px-4 pb-6 text-center flex flex-col sm:flex-row items-center justify-between gap-3">
+                <div class="text-xs text-slate-200 bg-slate-900/75 px-4 py-2 rounded-full border border-white/15 backdrop-blur-xs">
+                    <i class="fa-solid fa-circle-info text-amber-400 mr-1.5"></i> Sentuh mana-mana ikon pada gambar untuk baca falsafah • Klik <strong>Anjung Rumah</strong> untuk masuk
+                </div>
+                <button type="button" onclick="enterAnjungDashboard()"
+                        class="px-6 py-2.5 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white font-heading font-bold text-xs sm:text-sm shadow-lg border border-emerald-300/60 transition flex items-center gap-2 cursor-pointer">
+                    <span>Masuk ke Anjung Maklumat</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+    </div>
 
     <!-- Bekas Khas Cetakan / Muat Turun PDF Sijil Dalam Talian Rasmi -->
     <div id="cert-print-container" class="hidden"></div>
@@ -167,6 +303,9 @@
 
             <!-- Penukar Mod Utama -->
             <div class="flex items-center bg-slate-900/40 p-1.5 rounded-xl border border-white/15 backdrop-blur-xs">
+                <button onclick="showAnjungLanding()" title="Kembali ke Pintu Gerbang Anjung Rumah" class="flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold text-amber-300 hover:text-white transition">
+                    <i class="fa-solid fa-house-chimney"></i> <span>Kembali ke Pintu Gerbang</span>
+                </button>
                 <button id="tab-mode-teacher" onclick="switchMainMode('teacher')" class="flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-brand-700 text-white shadow-xs transition">
                     <i class="fa-solid fa-user-pen"></i> Laman Guru (Kendiri)
                 </button>
@@ -2136,7 +2275,7 @@ function sendCertificatesEmailBatch(payload) {
         let chartInstances = {};
 
         // Pautan Kekal Google Drive Rasmi PPD Bentong (Logo & Tandatangan PPD)
-        const DEFAULT_DRIVE_LOGO_URL = "https://lh3.googleusercontent.com/d/1mW7RQX4Kx-XVrs4KuSv4ZeFobC5-QcdK=w1000";
+        const DEFAULT_DRIVE_LOGO_URL = "https://lh3.googleusercontent.com/d/1sc4P8Nnx-A5D2SRq4iNbakvk4O4WGF3a=w1000";
         const DEFAULT_DRIVE_SIGN_URL = "https://lh3.googleusercontent.com/d/175eBfOWb8V5zO_HHSkaZ8YsWpxzd9wka=w1000";
 
         let customLogoDataUrl = DEFAULT_DRIVE_LOGO_URL;
@@ -5081,6 +5220,35 @@ Pejabat Pendidikan Daerah Bentong`
                 toast.style.opacity = '0';
                 setTimeout(() => toast.remove(), 300);
             }, 4000);
+        }
+
+        // Kawalan Muka Hadapan Interaktif "Anjung Rumah"
+        function enterAnjungDashboard() {
+            const landing = document.getElementById('anjung-landing-screen');
+            if (!landing) return;
+            landing.classList.add('opacity-0', 'pointer-events-none', 'scale-105');
+            setTimeout(() => {
+                landing.classList.add('hidden');
+            }, 650);
+        }
+
+        function showAnjungLanding() {
+            const landing = document.getElementById('anjung-landing-screen');
+            if (!landing) return;
+            landing.classList.remove('hidden');
+            requestAnimationFrame(() => {
+                landing.classList.remove('opacity-0', 'pointer-events-none', 'scale-105');
+            });
+        }
+
+        function toggleLandingHotspotTip(tipId) {
+            const target = document.getElementById(tipId);
+            if (!target) return;
+            const isCurrentlyHidden = target.classList.contains('hidden');
+            document.querySelectorAll('.landing-tip').forEach(el => el.classList.add('hidden'));
+            if (isCurrentlyHidden) {
+                target.classList.remove('hidden');
+            }
         }
 
         // Mula Aplikasi Selepas Halaman Dimuatkan
