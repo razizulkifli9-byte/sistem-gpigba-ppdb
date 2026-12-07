@@ -364,6 +364,9 @@
                     <button onclick="scrollToESijilSection()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 transition flex items-center gap-1.5">
                         <i class="fa-solid fa-award text-amber-600"></i> Penjana Sijil Dalam Talian PPD
                     </button>
+                    <button onclick="openSmartReportModal()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-purple-700 hover:bg-purple-800 text-white shadow-xs transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-wand-magic-sparkles text-amber-300"></i> Penjana Laporan & Pembentangan Pintar
+                    </button>
                     <button onclick="exportToCSV()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-50 hover:bg-emerald-100 text-brand-800 border border-emerald-200 transition flex items-center gap-1.5">
                         <i class="fa-solid fa-file-excel"></i> Muat Turun Excel (CSV)
                     </button>
@@ -547,28 +550,28 @@
                     <div class="bg-rose-50/60 border border-rose-200 rounded-xl p-3.5 space-y-2">
                         <div class="font-heading font-bold text-rose-950 text-xs uppercase tracking-wide flex items-center justify-between">
                             <span><i class="fa-solid fa-user-minus text-rose-700 mr-1.5"></i>Bersara & Keluar Daerah</span>
+                    <!-- Kad 4: Bersara, Keluar Daerah, Berhenti Kerja & Meninggal Dunia -->
+                    <div class="bg-rose-50/60 border border-rose-200 rounded-xl p-3.5 space-y-2">
+                        <div class="font-heading font-bold text-rose-950 text-xs uppercase tracking-wide flex items-center justify-between">
+                            <span><i class="fa-solid fa-user-minus text-rose-700 mr-1.5"></i>Keluar Perkhidmatan / Daerah</span>
                             <span id="stat-exit-all-badge" class="px-2 py-0.5 rounded-full bg-rose-700 text-white font-extrabold">0</span>
                         </div>
                         <div class="divide-y divide-rose-200/70">
                             <div class="py-1.5 flex justify-between">
-                                <span class="text-slate-800 font-bold">Jumlah Guru Bersara</span>
+                                <span class="text-slate-800 font-bold">Bersara <span id="stat-bersara-lp" class="font-normal text-[10px] text-slate-500">(0 L / 0 P)</span></span>
                                 <strong id="stat-bersara-total" class="text-rose-900">0</strong>
                             </div>
-                            <div class="py-1.5 flex justify-between pl-2">
-                                <span class="text-slate-700">• Bersara (Lelaki / Perempuan)</span>
-                                <strong id="stat-bersara-lp" class="text-slate-900">0 L / 0 P</strong>
-                            </div>
                             <div class="py-1.5 flex justify-between">
-                                <span class="text-slate-800 font-bold">Jumlah Bertukar Keluar Daerah</span>
+                                <span class="text-slate-800 font-bold">Bertukar Keluar Daerah <span id="stat-keluar-lp" class="font-normal text-[10px] text-slate-500">(0 L / 0 P)</span></span>
                                 <strong id="stat-keluar-total" class="text-rose-900">0</strong>
                             </div>
-                            <div class="py-1.5 flex justify-between pl-2">
-                                <span class="text-slate-700">• Keluar Daerah (L / P)</span>
-                                <strong id="stat-keluar-lp" class="text-slate-900">0 L / 0 P</strong>
+                            <div class="py-1.5 flex justify-between">
+                                <span class="text-slate-800 font-bold">Berhenti Kerja / Tamat Kontrak <span id="stat-berhenti-lp" class="font-normal text-[10px] text-slate-500">(0 L / 0 P)</span></span>
+                                <strong id="stat-berhenti-total" class="text-rose-900">0</strong>
                             </div>
                             <div class="py-1.5 flex justify-between">
-                                <span class="text-slate-700">Tamat Kontrak / Lain-lain</span>
-                                <strong id="stat-exit-other" class="text-slate-900">0</strong>
+                                <span class="text-slate-800 font-bold">Meninggal Dunia <span id="stat-meninggal-lp" class="font-normal text-[10px] text-slate-500">(0 L / 0 P)</span></span>
+                                <strong id="stat-meninggal-total" class="text-rose-900">0</strong>
                             </div>
                         </div>
                     </div>
@@ -1556,8 +1559,7 @@
                             </button>
                         </div>
                     </form>
-
-                    <!-- Zon Permohonan Padam Data / Bersara / Bertukar Keluar Daerah Bentong (Buka Setiap Hari) -->
+                    <!-- Zon Permohonan Padam Data / Bersara / Bertukar Keluar / Berhenti / Meninggal Dunia (Buka Setiap Hari) -->
                     <div class="pt-5 border-t border-rose-200">
                         <div class="bg-rose-50/70 p-4 rounded-2xl border border-rose-200 space-y-3">
                             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
@@ -1566,38 +1568,39 @@
                                         <i class="fa-solid fa-user-slash"></i>
                                     </div>
                                     <div>
-                                        <h4 class="font-heading font-bold text-rose-950 text-sm">Permohonan Keluar Pangkalan Data (Bersara / Bertukar Keluar Daerah Bentong)</h4>
-                                        <p class="text-xs text-rose-800">Boleh dihantar <strong>pada bila-bila masa</strong> tanpa perlu menunggu 1hb atau 16hb. Rekod anda akan dikeluarkan daripada statistik aktif Daerah Bentong untuk pengesahan pemadaman oleh Pentadbir PPD.</p>
+                                        <h4 class="font-heading font-bold text-rose-950 text-sm">Lapor Keluar Perkhidmatan / Daerah (Bersara, Bertukar Keluar, Berhenti Kerja / Meninggal Dunia)</h4>
+                                        <p class="text-xs text-rose-800">Boleh dihantar <strong>pada bila-bila masa</strong> tanpa perlu menunggu 1hb atau 16hb. Rekod akan dikeluarkan daripada statistik aktif Daerah Bentong untuk pengesahan Pentadbir PPD.</p>
                                     </div>
                                 </div>
                                 <button type="button" onclick="toggleSelfExitForm()" class="self-start sm:self-center px-3.5 py-2 rounded-xl text-xs font-bold bg-rose-600 hover:bg-rose-700 text-white shrink-0 transition">
-                                    <i class="fa-solid fa-right-from-bracket mr-1"></i> Lapor Bersara / Bertukar Keluar
+                                    <i class="fa-solid fa-right-from-bracket mr-1"></i> Lapor Status Keluar
                                 </button>
                             </div>
 
                             <form id="self-exit-form" onsubmit="handleTeacherSelfExit(event)" class="hidden pt-3 border-t border-rose-200/80 space-y-3 text-xs">
                                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                                     <div>
-                                        <label class="block font-bold text-rose-950 mb-1">Sebab Keluar Daerah <span class="text-rose-600">*</span></label>
+                                        <label class="block font-bold text-rose-950 mb-1">Kategori / Sebab <span class="text-rose-600">*</span></label>
                                         <select id="exit-reason" required class="w-full px-3 py-2 border border-rose-300 rounded-xl bg-white outline-none focus:ring-2 focus:ring-rose-600">
                                             <option value="Bersara Wajib / Pilihan">Bersara Wajib / Pilihan</option>
                                             <option value="Bertukar Keluar Daerah / Negeri">Bertukar Keluar Daerah / Negeri</option>
-                                            <option value="Tamat Kontrak / Meletak Jawatan">Tamat Kontrak / Meletak Jawatan</option>
+                                            <option value="Berhenti Kerja / Meletak Jawatan / Tamat Kontrak">Berhenti Kerja / Meletak Jawatan / Tamat Kontrak</option>
+                                            <option value="Meninggal Dunia">Meninggal Dunia</option>
                                         </select>
                                     </div>
                                     <div>
-                                        <label class="block font-bold text-rose-950 mb-1">Tarikh Kuat Kuasa <span class="text-rose-600">*</span></label>
+                                        <label class="block font-bold text-rose-950 mb-1">Tarikh Kuat Kuasa / Kejadian <span class="text-rose-600">*</span></label>
                                         <input type="date" id="exit-effective-date" required class="w-full px-3 py-2 border border-rose-300 rounded-xl bg-white outline-none focus:ring-2 focus:ring-rose-600">
                                     </div>
                                     <div>
-                                        <label class="block font-bold text-rose-950 mb-1">Catatan / PPD / Negeri Baharu</label>
+                                        <label class="block font-bold text-rose-950 mb-1">Catatan Tambahan</label>
                                         <input type="text" id="exit-notes" placeholder="Contoh: Bertukar ke PPD Temerloh / Bersara Wajib" class="w-full px-3 py-2 border border-rose-300 rounded-xl bg-white outline-none focus:ring-2 focus:ring-rose-600">
                                     </div>
                                 </div>
                                 <div class="flex items-center justify-end gap-2">
                                     <button type="button" onclick="toggleSelfExitForm()" class="px-3.5 py-2 rounded-xl font-semibold text-slate-600 hover:bg-rose-100">Batal</button>
                                     <button type="submit" class="px-4 py-2 rounded-xl font-bold bg-rose-700 hover:bg-rose-800 text-white shadow-xs transition">
-                                        <i class="fa-solid fa-trash-can-arrow-up mr-1"></i> Sahkan & Hantar Permohonan Padam Data
+                                        <i class="fa-solid fa-paper-plane mr-1"></i> Sahkan & Hantar Laporan
                                     </button>
                                 </div>
                             </form>
@@ -2128,9 +2131,11 @@ function sendCertificatesEmailBatch(payload) {
                         <select id="adm-status" required class="w-full px-3 py-2 border border-slate-300 rounded-xl bg-white">
                             <option value="Sah / Aktif">Sah / Aktif</option>
                             <option value="Menunggu Pengesahan PPD">Menunggu Pengesahan PPD</option>
-                            <option value="Mohon Padam (Bersara / Bertukar Keluar)">Mohon Padam (Bersara / Bertukar Keluar)</option>
+                            <option value="Mohon Padam (Bersara / Bertukar Keluar)">Mohon Padam (Laporan Keluar / Bersara)</option>
                             <option value="Arkib - Bersara">Arkib - Bersara</option>
                             <option value="Arkib - Bertukar Keluar Daerah">Arkib - Bertukar Keluar Daerah</option>
+                            <option value="Arkib - Berhenti Kerja">Arkib - Berhenti Kerja / Tamat Kontrak</option>
+                            <option value="Arkib - Meninggal Dunia">Arkib - Meninggal Dunia</option>
                         </select>
                     </div>
                 </div>
@@ -2139,6 +2144,207 @@ function sendCertificatesEmailBatch(payload) {
                     <button type="submit" class="px-4 py-2 text-sm font-bold bg-brand-700 hover:bg-brand-800 text-white rounded-xl">Simpan Rekod</button>
                 </div>
             </form>
+        </div>
+    </div>
+
+    <!-- MODAL PENGESAHAN KESELAMATAN SEBELUM TOLAK / PADAM REKOD -->
+    <div id="confirm-delete-modal" class="hidden fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-xs flex items-center justify-center p-4 no-print">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-rose-200 space-y-4">
+            <div class="flex items-start gap-3">
+                <div class="w-11 h-11 rounded-2xl bg-rose-100 text-rose-700 flex items-center justify-center text-xl shrink-0">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                </div>
+                <div>
+                    <h3 id="confirm-delete-title" class="font-heading font-bold text-slate-900 text-base">Pengesahan Tolak / Padam Rekod</h3>
+                    <p id="confirm-delete-message" class="text-xs text-slate-600 mt-1 leading-relaxed">Adakah anda pasti mahu menolak pendaftaran ini?</p>
+                </div>
+            </div>
+            <div class="bg-rose-50/80 border border-rose-200 rounded-xl p-3 text-xs text-rose-950 font-semibold">
+                <div id="confirm-delete-target-name">-</div>
+                <div id="confirm-delete-target-meta" class="text-[11px] font-normal text-rose-800 mt-0.5">-</div>
+            </div>
+            <div class="flex items-center justify-end gap-2 pt-2">
+                <button type="button" onclick="closeConfirmDeleteModal()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
+                    Batal
+                </button>
+                <button type="button" id="btn-confirm-delete-proceed" onclick="executeConfirmedDelete()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-rose-600 hover:bg-rose-700 text-white shadow-xs transition">
+                    <i class="fa-solid fa-trash-can mr-1"></i> Ya, Sahkan Tolak Rekod
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL PUSAT PENJANA LAPORAN & PEMBENTANGAN PINTAR PPD -->
+    <div id="smart-report-modal" class="hidden fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 no-print">
+        <div class="bg-white rounded-2xl max-w-5xl w-full p-5 sm:p-6 shadow-2xl border border-purple-200 max-h-[92vh] overflow-y-auto space-y-5">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-200">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-2xl bg-purple-700 text-white flex items-center justify-center text-lg shrink-0">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-heading font-bold text-slate-900 text-base sm:text-lg">Pusat Penjana Laporan & Pembentangan Pintar PPD Bentong</h3>
+                        <p class="text-xs text-slate-500">Pilih data mengikut keperluan anda dan jana fail Microsoft Word, Excel, PDF, atau Slaid Pembentangan PowerPoint.</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeSmartReportModal()" class="text-slate-400 hover:text-slate-700 text-xl">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Tab Pilihan Mod Pengeluaran -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                <button type="button" id="rep-tab-table" onclick="switchSmartReportTab('table')" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-purple-700 text-white shadow-xs transition flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-table-columns"></i> 1. Jadual Pilihan Medan (Word / Excel / PDF)
+                </button>
+                <button type="button" id="rep-tab-exec" onclick="switchSmartReportTab('exec')" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-chart-pie"></i> 2. Laporan Bergraf & Ulasan (Word / PDF)
+                </button>
+                <button type="button" id="rep-tab-slide" onclick="switchSmartReportTab('slide')" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-person-chalkboard"></i> 3. Slaid Pembentangan (PowerPoint / Skrin Penuh)
+                </button>
+            </div>
+
+            <!-- Tetapan Tajuk Laporan & Tapisan Kumpulan Data (Dikongsi) -->
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                <div class="sm:col-span-2">
+                    <label class="block font-bold text-slate-700 mb-1">Tajuk Laporan / Pembentangan Rasmi</label>
+                    <input type="text" id="smart-rep-title" value="LAPORAN KEDUDUKAN GURU PENDIDIKAN ISLAM, BAHASA ARAB & TAHFIZ DAERAH BENTONG" class="w-full px-3 py-2 border border-slate-300 rounded-xl bg-white font-semibold outline-none focus:ring-2 focus:ring-purple-600">
+                </div>
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1">Kumpulan Rekod Disertakan</label>
+                    <select id="smart-rep-scope" onchange="refreshSmartReportNarrative()" class="w-full px-3 py-2 border border-slate-300 rounded-xl bg-white font-semibold outline-none focus:ring-2 focus:ring-purple-600">
+                        <option value="active">Semua Guru & Pegawai Aktif Sahaja</option>
+                        <option value="GPI">GPI Aktif Sahaja</option>
+                        <option value="GBA">GBA Aktif Sahaja</option>
+                        <option value="Tahfiz">Tahfiz Aktif Sahaja</option>
+                        <option value="exit">Senarai Bersara / Keluar / Berhenti / Meninggal Dunia</option>
+                        <option value="all">Semua Rekod (Aktif & Arkib)</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- BAHAGIAN 1: PEMILIHAN MEDAN JADUAL (CHECKBOXES) -->
+            <div id="smart-panel-table" class="space-y-4">
+                <div class="bg-purple-50/60 p-4 rounded-2xl border border-purple-200 space-y-3">
+                    <div class="flex items-center justify-between flex-wrap gap-2">
+                        <span class="text-xs font-bold text-purple-950"><i class="fa-solid fa-list-check mr-1.5 text-purple-700"></i>Tandakan Maklumat / Lajur Yang Ingin Dikeluarkan Sahaja:</span>
+                        <div class="flex gap-1.5">
+                            <button type="button" onclick="toggleAllReportFields(true)" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-purple-700 text-white">Pilih Semua</button>
+                            <button type="button" onclick="setMinimalReportFields()" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white border border-purple-300 text-purple-900">Nama & Sekolah Sahaja</button>
+                        </div>
+                    </div>
+                    <div id="smart-fields-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2 text-xs">
+                        <label class="flex items-center gap-2 bg-white p-2.5 rounded-xl border border-slate-200 cursor-pointer"><input type="checkbox" value="nama" checked class="rep-field-cb accent-purple-700"> <span class="font-semibold">Nama Penuh</span></label>
+                        <label class="flex items-center gap-2 bg-white p-2.5 rounded-xl border border-slate-200 cursor-pointer"><input type="checkbox" value="sekolah" checked class="rep-field-cb accent-purple-700"> <span class="font-semibold">Sekolah / Tempat Bertugas</span></label>
+                        <label class="flex items-center gap-2 bg-white p-2.5 rounded-xl border border-slate-200 cursor-pointer"><input type="checkbox" value="kod" class="rep-field-cb accent-purple-700"> <span class="font-semibold">Kod Sekolah / PPD</span></label>
+                        <label class="flex items-center gap-2 bg-white p-2.5 rounded-xl border border-slate-200 cursor-pointer"><input type="checkbox" value="ic" class="rep-field-cb accent-purple-700"> <span class="font-semibold">No. Kad Pengenalan</span></label>
+                        <label class="flex items-center gap-2 bg-white p-2.5 rounded-xl border border-slate-200 cursor-pointer"><input type="checkbox" value="jantina" class="rep-field-cb accent-purple-700"> <span class="font-semibold">Jantina</span></label>
+                        <label class="flex items-center gap-2 bg-white p-2.5 rounded-xl border border-slate-200 cursor-pointer"><input type="checkbox" value="telefon" class="rep-field-cb accent-purple-700"> <span class="font-semibold">No. Telefon</span></label>
+                        <label class="flex items-center gap-2 bg-white p-2.5 rounded-xl border border-slate-200 cursor-pointer"><input type="checkbox" value="delima" class="rep-field-cb accent-purple-700"> <span class="font-semibold">Email DELIMa</span></label>
+                        <label class="flex items-center gap-2 bg-white p-2.5 rounded-xl border border-slate-200 cursor-pointer"><input type="checkbox" value="kategori" class="rep-field-cb accent-purple-700"> <span class="font-semibold">Kategori (GPI/GBA/Tahfiz)</span></label>
+                        <label class="flex items-center gap-2 bg-white p-2.5 rounded-xl border border-slate-200 cursor-pointer"><input type="checkbox" value="gred" class="rep-field-cb accent-purple-700"> <span class="font-semibold">Gred SSPA</span></label>
+                        <label class="flex items-center gap-2 bg-white p-2.5 rounded-xl border border-slate-200 cursor-pointer"><input type="checkbox" value="opsyen" class="rep-field-cb accent-purple-700"> <span class="font-semibold">Opsyen Ikhtisas</span></label>
+                        <label class="flex items-center gap-2 bg-white p-2.5 rounded-xl border border-slate-200 cursor-pointer"><input type="checkbox" value="jawatan" class="rep-field-cb accent-purple-700"> <span class="font-semibold">Jawatan</span></label>
+                        <label class="flex items-center gap-2 bg-white p-2.5 rounded-xl border border-slate-200 cursor-pointer"><input type="checkbox" value="status" class="rep-field-cb accent-purple-700"> <span class="font-semibold">Status Rekod</span></label>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <button type="button" onclick="downloadCustomWordReport(false)" class="px-4 py-3 rounded-xl text-xs sm:text-sm font-bold bg-blue-700 hover:bg-blue-800 text-white shadow-xs transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-file-word text-base"></i> Muat Turun MS Word (.doc)
+                    </button>
+                    <button type="button" onclick="downloadCustomExcelReport()" class="px-4 py-3 rounded-xl text-xs sm:text-sm font-bold bg-emerald-700 hover:bg-emerald-800 text-white shadow-xs transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-file-excel text-base"></i> Muat Turun MS Excel (.csv)
+                    </button>
+                    <button type="button" onclick="printCustomPDFReport(false)" class="px-4 py-3 rounded-xl text-xs sm:text-sm font-bold bg-rose-700 hover:bg-rose-800 text-white shadow-xs transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-file-pdf text-base"></i> Cetak / Simpan PDF (Hardcopy)
+                    </button>
+                </div>
+            </div>
+
+            <!-- BAHAGIAN 2: LAPORAN EKSEKUTIF BERGRAF & ULASAN NARATIF -->
+            <div id="smart-panel-exec" class="hidden space-y-4">
+                <div class="bg-amber-50/70 p-4 rounded-2xl border border-amber-200 space-y-3 text-xs">
+                    <div class="font-bold text-amber-950">Komponen Visual & Statistik Untuk Digabungkan Dalam Laporan:</div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
+                        <label class="flex items-center gap-2 bg-white p-2.5 rounded-xl border border-amber-200 cursor-pointer"><input type="checkbox" id="exec-inc-kpi" checked class="accent-amber-700"> <span class="font-semibold">Jadual Ringkasan Angka & Statistik</span></label>
+                        <label class="flex items-center gap-2 bg-white p-2.5 rounded-xl border border-amber-200 cursor-pointer"><input type="checkbox" id="exec-inc-chart-kat" checked class="accent-amber-700"> <span class="font-semibold">Graf Pecahan GPI / GBA / Tahfiz</span></label>
+                        <label class="flex items-center gap-2 bg-white p-2.5 rounded-xl border border-amber-200 cursor-pointer"><input type="checkbox" id="exec-inc-chart-gred" checked class="accent-amber-700"> <span class="font-semibold">Graf Taburan Gred SSPA</span></label>
+                        <label class="flex items-center gap-2 bg-white p-2.5 rounded-xl border border-amber-200 cursor-pointer"><input type="checkbox" id="exec-inc-table" checked class="accent-amber-700"> <span class="font-semibold">Lampiran Senarai Guru (Medan Pilihan)</span></label>
+                    </div>
+                    <div>
+                        <div class="flex items-center justify-between mb-1">
+                            <label class="font-bold text-slate-800">Teks Penerangan & Ulasan Eksekutif (Dijana Automatik — Boleh Disunting):</label>
+                            <button type="button" onclick="refreshSmartReportNarrative()" class="text-[11px] font-bold text-purple-700 hover:underline"><i class="fa-solid fa-rotate mr-1"></i>Jana Semula Teks Automatik</button>
+                        </div>
+                        <textarea id="smart-rep-narrative" rows="5" class="w-full p-3 border border-slate-300 rounded-xl bg-white text-xs leading-relaxed outline-none focus:ring-2 focus:ring-purple-600"></textarea>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <button type="button" onclick="downloadCustomWordReport(true)" class="px-4 py-3 rounded-xl text-xs sm:text-sm font-bold bg-blue-700 hover:bg-blue-800 text-white shadow-xs transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-file-word text-base"></i> Muat Turun Laporan Bergraf MS Word (.doc)
+                    </button>
+                    <button type="button" onclick="printCustomPDFReport(true)" class="px-4 py-3 rounded-xl text-xs sm:text-sm font-bold bg-rose-700 hover:bg-rose-800 text-white shadow-xs transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-file-pdf text-base"></i> Cetak / Simpan PDF Bergraf (Hardcopy)
+                    </button>
+                </div>
+            </div>
+
+            <!-- BAHAGIAN 3: SLAID PEMBENTANGAN EKSEKUTIF (POWERPOINT & SKRIN PENUH) -->
+            <div id="smart-panel-slide" class="hidden space-y-4">
+                <div class="bg-indigo-50/70 p-4 rounded-2xl border border-indigo-200 space-y-3 text-xs">
+                    <div class="font-bold text-indigo-950 text-sm"><i class="fa-solid fa-display mr-1.5 text-indigo-700"></i>Dek Slaid Pembentangan Rasmi PPD Bentong (5 Slaid Automatik)</div>
+                    <p class="text-indigo-900 leading-relaxed">
+                        Sistem menyusun <strong>5 slaid pembentangan lengkap</strong> berlogo rasmi PPD Bentong (Muka Hadapan, Ringkasan Eksekutif & Jantina, Graf Kategori GPI/GBA/Tahfiz, Graf Gred SSPA, dan Kedudukan Bersara / Keluar / Berhenti / Meninggal Dunia) beserta teks penerangan bagi setiap slaid.
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block font-bold text-slate-700 mb-1">Nama Pembentang</label>
+                            <input type="text" id="slide-presenter-name" value="UNIT PENDIDIKAN ISLAM, PPD BENTONG" class="w-full px-3 py-2 border border-slate-300 rounded-xl bg-white outline-none">
+                        </div>
+                        <div>
+                            <label class="block font-bold text-slate-700 mb-1">Mesyuarat / Majlis Pembentangan</label>
+                            <input type="text" id="slide-event-name" value="MESYUARAT PENYELARASAN PENGURUSAN PENDIDIKAN ISLAM DAERAH BENTONG" class="w-full px-3 py-2 border border-slate-300 rounded-xl bg-white outline-none">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <button type="button" onclick="downloadPowerPointSlides()" class="px-4 py-3 rounded-xl text-xs sm:text-sm font-bold bg-orange-600 hover:bg-orange-700 text-white shadow-xs transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-file-powerpoint text-base"></i> Muat Turun Slaid PowerPoint (.ppt)
+                    </button>
+                    <button type="button" onclick="launchFullscreenPresentation()" class="px-4 py-3 rounded-xl text-xs sm:text-sm font-bold bg-indigo-700 hover:bg-indigo-800 text-white shadow-xs transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-expand text-base"></i> Bentang Terus Skrin Penuh (Slide Show)
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MOD PAPARAN SLAID PEMBENTANGAN SKRIN PENUH -->
+    <div id="fullscreen-slide-overlay" class="hidden fixed inset-0 z-50 bg-slate-950 text-white flex flex-col justify-between p-4 sm:p-8 no-print">
+        <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+            <div class="flex items-center gap-3">
+                <span class="px-3 py-1 rounded-full bg-amber-500 text-slate-950 font-extrabold text-xs">MOD PEMBENTANGAN PPD BENTONG</span>
+                <span id="fs-slide-counter" class="text-xs font-bold text-slate-300">Slaid 1 / 5</span>
+            </div>
+            <button type="button" onclick="closeFullscreenPresentation()" class="px-4 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold">
+                <i class="fa-solid fa-xmark mr-1"></i> Tutup Pembentangan
+            </button>
+        </div>
+
+        <div id="fs-slide-stage" class="flex-grow flex items-center justify-center my-4 overflow-y-auto"></div>
+
+        <div class="flex items-center justify-between border-t border-slate-800 pt-3">
+            <button type="button" onclick="navigateFullscreenSlide(-1)" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs sm:text-sm font-bold">
+                <i class="fa-solid fa-arrow-left mr-1.5"></i> Slaid Sebelumnya
+            </button>
+            <div class="text-xs text-slate-400 hidden sm:block">Gunakan butang anak panah kiri/kanan pada papan kekunci untuk menukar slaid</div>
+            <button type="button" onclick="navigateFullscreenSlide(1)" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-xs sm:text-sm font-bold">
+                Slaid Seterusnya <i class="fa-solid fa-arrow-right ml-1.5"></i>
+            </button>
         </div>
     </div>
 
@@ -4586,7 +4792,7 @@ Pejabat Pendidikan Daerah Bentong`
                             <button onclick="approveTeacher('${t.id}')" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">
                                 <i class="fa-solid fa-check mr-1"></i> Sahkan
                             </button>
-                            <button onclick="deleteTeacherRecord('${t.id}')" class="px-2.5 py-1 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-700 text-xs font-bold transition">
+                            <button onclick="confirmDeleteTeacherRecord('${t.id}', 'reject')" class="px-2.5 py-1 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-700 text-xs font-bold transition">
                                 Tolak
                             </button>
                         </td>
@@ -4623,10 +4829,10 @@ Pejabat Pendidikan Daerah Bentong`
                         </td>
                         <td class="py-2.5 px-3 text-xs text-slate-600">${formatDisplayDate(t.updatedAt)}</td>
                         <td class="py-2.5 px-3 text-right space-x-1">
-                            <button onclick="archiveTeacherExit('${t.id}')" class="px-2.5 py-1 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold transition" title="Simpan dalam statistik Bersara / Keluar Daerah">
+                            <button onclick="archiveTeacherExit('${t.id}')" class="px-2.5 py-1 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold transition" title="Simpan dalam statistik Bersara / Keluar / Berhenti / Meninggal Dunia">
                                 <i class="fa-solid fa-box-archive mr-1"></i> Sahkan & Arkib Statistik
                             </button>
-                            <button onclick="deleteTeacherRecord('${t.id}')" class="px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition">
+                            <button onclick="confirmDeleteTeacherRecord('${t.id}', 'delete')" class="px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition">
                                 <i class="fa-solid fa-trash-can mr-1"></i> Padam Kekal
                             </button>
                             <button onclick="approveTeacher('${t.id}')" class="px-2.5 py-1 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold transition">
@@ -4646,21 +4852,14 @@ Pejabat Pendidikan Daerah Bentong`
                 teachers[idx].status = 'Arkib - Bersara';
             } else if (st.includes('bertukar keluar')) {
                 teachers[idx].status = 'Arkib - Bertukar Keluar Daerah';
+            } else if (st.includes('meninggal')) {
+                teachers[idx].status = 'Arkib - Meninggal Dunia';
             } else {
-                teachers[idx].status = 'Arkib - Tamat Perkhidmatan';
+                teachers[idx].status = 'Arkib - Berhenti Kerja';
             }
             saveSingleTeacherSafely(teachers[idx]);
             refreshAllViews();
             showToast(`Rekod ${teachers[idx].nama} telah disahkan & disimpan dalam statistik arkib daerah.`, "success");
-        }
-
-        function approveTeacher(id) {
-            const idx = teachers.findIndex(t => t.id === id);
-            if (idx === -1) return;
-            teachers[idx].status = 'Sah / Aktif';
-            saveSingleTeacherSafely(teachers[idx]);
-            refreshAllViews();
-            showToast(`Rekod ${teachers[idx].nama} telah disahkan dan dimasukkan ke statistik rasmi PPD Bentong.`, "success");
         }
 
         function getCategoryBadgeHtml(kategori) {
@@ -4731,25 +4930,25 @@ Pejabat Pendidikan Daerah Bentong`
             setTxt('stat-sm-ppd-badge', smList.length + ppdList.length);
             setTxt('stat-sm-total', `${smList.length} orang`);
             setTxt('stat-sm-lp', `${smList.filter(t => getGenderFromIC(t.ic) === 'Lelaki').length} L / ${smList.filter(t => getGenderFromIC(t.ic) === 'Perempuan').length} P`);
-            setTxt('stat-ppd-total', `${ppdList.length} orang`);
-            setTxt('stat-ppd-lp', `${ppdList.filter(t => getGenderFromIC(t.ic) === 'Lelaki').length} L / ${ppdList.filter(t => getGenderFromIC(t.ic) === 'Perempuan').length} P`);
-            setTxt('stat-new-pending', `${pendingNew.length} orang`);
-
-            // Bersara & Bertukar Keluar Daerah
+            // Bersara, Bertukar Keluar Daerah, Berhenti Kerja & Meninggal Dunia
             const allExitRecords = [...pendingExit, ...archivedExit];
             const bersaraList = allExitRecords.filter(t => String(t.status || '').toLowerCase().includes('bersara'));
             const keluarList = allExitRecords.filter(t => String(t.status || '').toLowerCase().includes('bertukar keluar'));
-            const otherExitList = allExitRecords.filter(t => {
+            const meninggalList = allExitRecords.filter(t => String(t.status || '').toLowerCase().includes('meninggal'));
+            const berhentiList = allExitRecords.filter(t => {
                 const s = String(t.status || '').toLowerCase();
-                return !s.includes('bersara') && !s.includes('bertukar keluar');
+                return !s.includes('bersara') && !s.includes('bertukar keluar') && !s.includes('meninggal');
             });
 
             setTxt('stat-exit-all-badge', allExitRecords.length);
             setTxt('stat-bersara-total', `${bersaraList.length} orang`);
-            setTxt('stat-bersara-lp', `${bersaraList.filter(t => getGenderFromIC(t.ic) === 'Lelaki').length} L / ${bersaraList.filter(t => getGenderFromIC(t.ic) === 'Perempuan').length} P`);
+            setTxt('stat-bersara-lp', `(${bersaraList.filter(t => getGenderFromIC(t.ic) === 'Lelaki').length} L / ${bersaraList.filter(t => getGenderFromIC(t.ic) === 'Perempuan').length} P)`);
             setTxt('stat-keluar-total', `${keluarList.length} orang`);
-            setTxt('stat-keluar-lp', `${keluarList.filter(t => getGenderFromIC(t.ic) === 'Lelaki').length} L / ${keluarList.filter(t => getGenderFromIC(t.ic) === 'Perempuan').length} P`);
-            setTxt('stat-exit-other', `${otherExitList.length} orang`);
+            setTxt('stat-keluar-lp', `(${keluarList.filter(t => getGenderFromIC(t.ic) === 'Lelaki').length} L / ${keluarList.filter(t => getGenderFromIC(t.ic) === 'Perempuan').length} P)`);
+            setTxt('stat-berhenti-total', `${berhentiList.length} orang`);
+            setTxt('stat-berhenti-lp', `(${berhentiList.filter(t => getGenderFromIC(t.ic) === 'Lelaki').length} L / ${berhentiList.filter(t => getGenderFromIC(t.ic) === 'Perempuan').length} P)`);
+            setTxt('stat-meninggal-total', `${meninggalList.length} orang`);
+            setTxt('stat-meninggal-lp', `(${meninggalList.filter(t => getGenderFromIC(t.ic) === 'Lelaki').length} L / ${meninggalList.filter(t => getGenderFromIC(t.ic) === 'Perempuan').length} P)`);
         }
 
         function refreshAllViews() {
@@ -5070,7 +5269,7 @@ Pejabat Pendidikan Daerah Bentong`
                                 <button onclick="openAdminEditModal('${t.id}')" title="Sunting Rekod (Admin PPD)" class="p-1.5 rounded-lg text-slate-600 hover:bg-brand-50 hover:text-brand-700 transition">
                                     <i class="fa-solid fa-pen-to-square"></i>
                                 </button>
-                                <button onclick="deleteTeacherRecord('${t.id}')" title="Padam Rekod" class="p-1.5 rounded-lg text-slate-500 hover:bg-rose-50 hover:text-rose-600 transition">
+                                <button onclick="confirmDeleteTeacherRecord('${t.id}', 'delete')" title="Padam Rekod" class="p-1.5 rounded-lg text-slate-500 hover:bg-rose-50 hover:text-rose-600 transition">
                                     <i class="fa-solid fa-trash-can"></i>
                                 </button>
                             </div>
@@ -5079,26 +5278,499 @@ Pejabat Pendidikan Daerah Bentong`
                 `;
             });
         }
+        let pendingDeleteTeacherId = null;
 
-        // Modal Suntingan Admin PPD
-        function openAdminEditModal(id) {
+        function confirmDeleteTeacherRecord(id, mode = 'reject') {
             const t = teachers.find(item => item.id === id);
             if (!t) return;
+            pendingDeleteTeacherId = id;
 
-            document.getElementById('adm-id').value = t.id;
-            document.getElementById('adm-nama').value = t.nama;
-            document.getElementById('adm-gdrive').value = t.gdrive;
-            document.getElementById('adm-ic').value = t.ic;
-            document.getElementById('adm-telefon').value = t.telefon;
-            document.getElementById('adm-delima').value = t.delima;
-            document.getElementById('adm-sekolah').value = t.sekolah;
-            document.getElementById('adm-kategori').value = t.kategori;
-            document.getElementById('adm-gred').value = t.gred;
-            document.getElementById('adm-opsyen').value = t.opsyen;
-            document.getElementById('adm-jawatan').value = t.jawatan;
-            document.getElementById('adm-status').value = String(t.status || '').startsWith('Mohon Padam') ? 'Mohon Padam (Bersara / Bertukar Keluar)' : t.status;
+            const titleEl = document.getElementById('confirm-delete-title');
+            const msgEl = document.getElementById('confirm-delete-message');
+            const btnEl = document.getElementById('btn-confirm-delete-proceed');
 
-            document.getElementById('admin-edit-modal').classList.remove('hidden');
+            if (mode === 'reject') {
+                titleEl.textContent = "Pengesahan Tolak Pendaftaran Baharu";
+                msgEl.textContent = "Adakah anda pasti mahu menolak pendaftaran ini? Rekod ini akan dipadamkan daripada senarai.";
+                btnEl.innerHTML = `<i class="fa-solid fa-xmark mr-1"></i> Ya, Sahkan Tolak Pendaftaran`;
+            } else {
+                titleEl.textContent = "Pengesahan Pemadaman Rekod";
+                msgEl.textContent = "Adakah anda pasti mahu memadamkan rekod ini secara kekal daripada pangkalan data? (Jika guru bersara, keluar daerah, berhenti atau meninggal dunia, sila gunakan 'Arkib Statistik' supaya statistik tidak hilang).";
+                btnEl.innerHTML = `<i class="fa-solid fa-trash-can mr-1"></i> Ya, Sahkan Padam Rekod`;
+            }
+
+            document.getElementById('confirm-delete-target-name').textContent = `${t.nama} (${t.ic})`;
+            document.getElementById('confirm-delete-target-meta').textContent = `${getSchoolKod(t.sekolah)} - ${t.sekolah} • ${t.kategori} • ${t.jawatan}`;
+            document.getElementById('confirm-delete-modal').classList.remove('hidden');
+        }
+
+        function closeConfirmDeleteModal() {
+            pendingDeleteTeacherId = null;
+            document.getElementById('confirm-delete-modal').classList.add('hidden');
+        }
+
+        function executeConfirmedDelete() {
+            if (!pendingDeleteTeacherId) return;
+            const targetId = pendingDeleteTeacherId;
+            closeConfirmDeleteModal();
+            deleteTeacherRecord(targetId);
+        }
+
+        function deleteTeacherRecord(id) {
+            const idx = teachers.findIndex(t => t.id === id);
+            if (idx === -1) return;
+            const removedName = teachers[idx].nama;
+            const removedIc = teachers[idx].ic;
+            teachers.splice(idx, 1);
+            deleteSingleTeacherSafely(removedIc);
+            refreshAllViews();
+            showToast(`Rekod ${removedName} telah dipadamkan daripada senarai.`, "info");
+        }
+
+        // =========================================================
+        // PUSAT PENJANA LAPORAN & PEMBENTANGAN PINTAR PPD
+        // =========================================================
+        let currentSlideDeck = [];
+        let currentSlideIndex = 0;
+
+        function openSmartReportModal() {
+            refreshSmartReportNarrative();
+            switchSmartReportTab('table');
+            document.getElementById('smart-report-modal').classList.remove('hidden');
+        }
+
+        function closeSmartReportModal() {
+            document.getElementById('smart-report-modal').classList.add('hidden');
+        }
+
+        function switchSmartReportTab(tab) {
+            const panels = ['table', 'exec', 'slide'];
+            panels.forEach(p => {
+                document.getElementById(`smart-panel-${p}`).classList.toggle('hidden', p !== tab);
+                const btn = document.getElementById(`rep-tab-${p}`);
+                btn.className = (p === tab)
+                    ? "px-4 py-2.5 rounded-xl text-xs font-bold bg-purple-700 text-white shadow-xs transition flex items-center justify-center gap-2"
+                    : "px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition flex items-center justify-center gap-2";
+            });
+            if (tab === 'exec') refreshSmartReportNarrative();
+        }
+
+        function toggleAllReportFields(checked) {
+            document.querySelectorAll('.rep-field-cb').forEach(cb => cb.checked = checked);
+        }
+
+        function setMinimalReportFields() {
+            document.querySelectorAll('.rep-field-cb').forEach(cb => {
+                cb.checked = (cb.value === 'nama' || cb.value === 'sekolah');
+            });
+        }
+
+        function getSelectedReportFields() {
+            const labelsMap = {
+                nama: 'Nama Penuh',
+                sekolah: 'Sekolah / Tempat Bertugas',
+                kod: 'Kod Sekolah / PPD',
+                ic: 'No. Kad Pengenalan',
+                jantina: 'Jantina',
+                telefon: 'No. Telefon',
+                delima: 'Email DELIMa',
+                kategori: 'Kategori',
+                gred: 'Gred SSPA',
+                opsyen: 'Opsyen Ikhtisas',
+                jawatan: 'Jawatan',
+                status: 'Status Rekod'
+            };
+            const selected = [];
+            document.querySelectorAll('.rep-field-cb:checked').forEach(cb => {
+                selected.push({ key: cb.value, label: labelsMap[cb.value] || cb.value });
+            });
+            return selected.length > 0 ? selected : [{ key: 'nama', label: 'Nama Penuh' }, { key: 'sekolah', label: 'Sekolah / Tempat Bertugas' }];
+        }
+
+        function getSmartReportDataset() {
+            const scope = document.getElementById('smart-rep-scope')?.value || 'active';
+            if (scope === 'active') return teachers.filter(t => t.status === 'Sah / Aktif');
+            if (scope === 'GPI') return teachers.filter(t => t.status === 'Sah / Aktif' && t.kategori === 'GPI');
+            if (scope === 'GBA') return teachers.filter(t => t.status === 'Sah / Aktif' && t.kategori === 'GBA');
+            if (scope === 'Tahfiz') return teachers.filter(t => t.status === 'Sah / Aktif' && t.kategori === 'Tahfiz');
+            if (scope === 'exit') return teachers.filter(t => String(t.status || '').startsWith('Mohon Padam') || String(t.status || '').startsWith('Arkib'));
+            return [...teachers];
+        }
+
+        function getTeacherFieldValue(t, key) {
+            if (key === 'kod') return getSchoolKod(t.sekolah);
+            if (key === 'jantina') return getGenderFromIC(t.ic);
+            return t[key] || '-';
+        }
+
+        function refreshSmartReportNarrative() {
+            const active = teachers.filter(t => t.status === 'Sah / Aktif');
+            const gpi = active.filter(t => t.kategori === 'GPI');
+            const gba = active.filter(t => t.kategori === 'GBA');
+            const tahfiz = active.filter(t => t.kategori === 'Tahfiz');
+            const lelaki = active.filter(t => getGenderFromIC(t.ic) === 'Lelaki').length;
+            const perempuan = active.filter(t => getGenderFromIC(t.ic) === 'Perempuan').length;
+            const sk = active.filter(t => getSchoolKategori(t.sekolah) === 'SK').length;
+            const sjk = active.filter(t => ['SJKC', 'SJKT'].includes(getSchoolKategori(t.sekolah))).length;
+            const sm = active.filter(t => getSchoolKategori(t.sekolah) === 'SM').length;
+            const ppd = active.filter(t => getSchoolKategori(t.sekolah) === 'PPD').length;
+
+            const allExit = teachers.filter(t => String(t.status || '').startsWith('Mohon Padam') || String(t.status || '').startsWith('Arkib'));
+            const bersara = allExit.filter(t => String(t.status || '').toLowerCase().includes('bersara')).length;
+            const keluar = allExit.filter(t => String(t.status || '').toLowerCase().includes('bertukar keluar')).length;
+            const meninggal = allExit.filter(t => String(t.status || '').toLowerCase().includes('meninggal')).length;
+            const berhenti = allExit.length - bersara - keluar - meninggal;
+
+            const dateStr = getSimulatedDateInfo().formattedDate;
+            const text =
+`Sehingga ${dateStr}, jumlah keseluruhan Guru Pendidikan Islam (GPI), Guru Bahasa Arab (GBA) dan Guru Tahfiz yang berkhidmat secara aktif di Daerah Bentong adalah seramai ${active.length} orang, yang terdiri daripada ${lelaki} orang lelaki dan ${perempuan} orang perempuan.\n\n` +
+`Pecahan mengikut kategori perkhidmatan menunjukkan seramai ${gpi.length} orang GPI, ${gba.length} orang GBA, dan ${tahfiz.length} orang Guru Tahfiz. Dari segi penempatan institusi, seramai ${sk} orang bertugas di Sekolah Kebangsaan (SK), ${sjk} orang di Sekolah Jenis Kebangsaan (SJKC/SJKT), ${sm} orang di Sekolah Menengah (SM/KV/SMAP), serta ${ppd} orang pegawai di Pejabat Pendidikan Daerah Bentong.\n\n` +
+`Bagi rekod pergerakan keluar perkhidmatan dan daerah pula, direkodkan seramai ${bersara} orang telah bersara, ${keluar} orang bertukar keluar daerah/negeri, ${berhenti} orang berhenti kerja/tamat kontrak, dan ${meninggal} orang telah meninggal dunia.`;
+
+            const box = document.getElementById('smart-rep-narrative');
+            if (box) box.value = text;
+        }
+
+        function downloadCustomExcelReport() {
+            const list = getSmartReportDataset();
+            const fields = getSelectedReportFields();
+            if (list.length === 0) {
+                showToast("Tiada rekod dalam kumpulan pilihan semasa.", "error");
+                return;
+            }
+            const headers = ['Bil', ...fields.map(f => f.label)];
+            const rows = list.map((t, idx) => [
+                idx + 1,
+                ...fields.map(f => {
+                    const val = String(getTeacherFieldValue(t, f.key)).replace(/"/g, '""');
+                    return (f.key === 'ic' || f.key === 'telefon') ? `"\t${val}"` : `"${val}"`;
+                })
+            ]);
+            const csvContent = "\uFEFF" + [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Laporan_Tersuai_PPD_Bentong_${getSimulatedDateInfo().formattedDate.replace(/\//g, '-')}.csv`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast(`Fail Excel (.csv) dengan ${fields.length} lajur pilihan berjaya dimuat turun!`, "success");
+        }
+
+        function buildCustomPrintableHTML(includeExecutiveCharts) {
+            const title = (document.getElementById('smart-rep-title')?.value || 'LAPORAN PPD BENTONG').toUpperCase();
+            const dateStr = getSimulatedDateInfo().formattedDate;
+            const list = getSmartReportDataset();
+            const fields = getSelectedReportFields();
+
+            let execSectionHtml = '';
+            if (includeExecutiveCharts) {
+                const incKpi = document.getElementById('exec-inc-kpi')?.checked;
+                const incKat = document.getElementById('exec-inc-chart-kat')?.checked;
+                const incGred = document.getElementById('exec-inc-chart-gred')?.checked;
+                const narrative = (document.getElementById('smart-rep-narrative')?.value || '').replace(/\n/g, '<br>');
+
+                const active = teachers.filter(t => t.status === 'Sah / Aktif');
+                const allExit = teachers.filter(t => String(t.status || '').startsWith('Mohon Padam') || String(t.status || '').startsWith('Arkib'));
+                const bersara = allExit.filter(t => String(t.status || '').toLowerCase().includes('bersara')).length;
+                const keluar = allExit.filter(t => String(t.status || '').toLowerCase().includes('bertukar keluar')).length;
+                const meninggal = allExit.filter(t => String(t.status || '').toLowerCase().includes('meninggal')).length;
+                const berhenti = allExit.length - bersara - keluar - meninggal;
+
+                let chartsHtml = '';
+                const katImg = (incKat && chartInstances.kategori) ? chartInstances.kategori.toBase64Image() : '';
+                const gredImg = (incGred && chartInstances.gred) ? chartInstances.gred.toBase64Image() : '';
+                if (katImg || gredImg) {
+                    chartsHtml = `<table style="width:100%;border-collapse:collapse;margin:14px 0;"><tr>` +
+                        (katImg ? `<td style="width:50%;text-align:center;border:1px solid #cbd5e1;padding:10px;"><div style="font-weight:bold;font-size:11pt;margin-bottom:6px;">Pecahan Kategori (GPI, GBA & Tahfiz)</div><img src="${katImg}" style="max-width:260px;height:auto;"></td>` : '') +
+                        (gredImg ? `<td style="width:50%;text-align:center;border:1px solid #cbd5e1;padding:10px;"><div style="font-weight:bold;font-size:11pt;margin-bottom:6px;">Taburan Gred SSPA</div><img src="${gredImg}" style="max-width:260px;height:auto;"></td>` : '') +
+                        `</tr></table>`;
+                }
+
+                const kpiTableHtml = incKpi ? `
+                    <table style="width:100%;border-collapse:collapse;margin:12px 0;font-size:10pt;">
+                        <tr style="background:#064e3b;color:#ffffff;">
+                            <th style="border:1px solid #94a3b8;padding:6px;">Jumlah Aktif</th>
+                            <th style="border:1px solid #94a3b8;padding:6px;">GPI</th>
+                            <th style="border:1px solid #94a3b8;padding:6px;">GBA</th>
+                            <th style="border:1px solid #94a3b8;padding:6px;">Tahfiz</th>
+                            <th style="border:1px solid #94a3b8;padding:6px;">Bersara</th>
+                            <th style="border:1px solid #94a3b8;padding:6px;">Keluar Daerah</th>
+                            <th style="border:1px solid #94a3b8;padding:6px;">Berhenti Kerja</th>
+                            <th style="border:1px solid #94a3b8;padding:6px;">Meninggal Dunia</th>
+                        </tr>
+                        <tr style="text-align:center;font-weight:bold;">
+                            <td style="border:1px solid #94a3b8;padding:6px;">${active.length}</td>
+                            <td style="border:1px solid #94a3b8;padding:6px;">${active.filter(t => t.kategori === 'GPI').length}</td>
+                            <td style="border:1px solid #94a3b8;padding:6px;">${active.filter(t => t.kategori === 'GBA').length}</td>
+                            <td style="border:1px solid #94a3b8;padding:6px;">${active.filter(t => t.kategori === 'Tahfiz').length}</td>
+                            <td style="border:1px solid #94a3b8;padding:6px;">${bersara}</td>
+                            <td style="border:1px solid #94a3b8;padding:6px;">${keluar}</td>
+                            <td style="border:1px solid #94a3b8;padding:6px;">${berhenti}</td>
+                            <td style="border:1px solid #94a3b8;padding:6px;">${meninggal}</td>
+                        </tr>
+                    </table>` : '';
+
+                execSectionHtml = `
+                    <div style="margin:14px 0;padding:12px;background:#f8fafc;border-left:4px solid #047857;font-size:11pt;line-height:1.6;text-align:justify;">
+                        <strong>RUMUSAN & ULASAN EKSEKUTIF:</strong><br><br>${narrative}
+                    </div>
+                    ${kpiTableHtml}
+                    ${chartsHtml}
+                `;
+            }
+
+            const includeTable = !includeExecutiveCharts || document.getElementById('exec-inc-table')?.checked;
+            let tableHtml = '';
+            if (includeTable) {
+                const ths = `<th style="border:1px solid #64748b;padding:6px;background:#e2e8f0;width:36px;">Bil</th>` +
+                    fields.map(f => `<th style="border:1px solid #64748b;padding:6px;background:#e2e8f0;text-align:left;">${f.label}</th>`).join('');
+                const trs = list.map((t, idx) => `
+                    <tr>
+                        <td style="border:1px solid #94a3b8;padding:5px;text-align:center;">${idx + 1}</td>
+                        ${fields.map(f => `<td style="border:1px solid #94a3b8;padding:5px;">${getTeacherFieldValue(t, f.key)}</td>`).join('')}
+                    </tr>
+                `).join('');
+                tableHtml = `
+                    <h4 style="margin:16px 0 6px 0;font-size:11pt;">SENARAI REKOD (${list.length} ORANG)</h4>
+                    <table style="width:100%;border-collapse:collapse;font-size:9.5pt;">
+                        <thead><tr>${ths}</tr></thead>
+                        <tbody>${trs}</tbody>
+                    </table>
+                `;
+            }
+
+            return `
+                <div style="font-family:Arial,sans-serif;color:#0f172a;padding:10px;">
+                    <div style="border-bottom:2px solid #064e3b;padding-bottom:8px;margin-bottom:12px;">
+                        <div style="font-size:10pt;font-weight:bold;color:#047857;">KEMENTERIAN PENDIDIKAN MALAYSIA • UNIT PENDIDIKAN ISLAM, PPD BENTONG</div>
+                        <h2 style="margin:4px 0;font-size:14pt;">${title}</h2>
+                        <div style="font-size:9.5pt;color:#475569;">Tarikh Dijana: ${dateStr}</div>
+                    </div>
+                    ${execSectionHtml}
+                    ${tableHtml}
+                    <div style="margin-top:36px;font-size:10pt;">
+                        <p>Disediakan oleh:</p><br><br>
+                        <p><strong>Unit Pendidikan Islam</strong><br>Pejabat Pendidikan Daerah Bentong</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        function downloadCustomWordReport(includeExecutiveCharts) {
+            const innerHtml = buildCustomPrintableHTML(includeExecutiveCharts);
+            const wordDoc = `
+                <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+                <head><meta charset='utf-8'><title>Laporan PPD Bentong</title></head>
+                <body>${innerHtml}</body>
+                </html>
+            `;
+            const blob = new Blob(['\ufeff', wordDoc], { type: 'application/msword' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Laporan_PPD_Bentong_${getSimulatedDateInfo().formattedDate.replace(/\//g, '-')}.doc`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast("Dokumen Microsoft Word (.doc) berjaya dijana dan dimuat turun!", "success");
+        }
+
+        function printCustomPDFReport(includeExecutiveCharts) {
+            const htmlContent = buildCustomPrintableHTML(includeExecutiveCharts);
+            const printContainer = document.getElementById('cert-print-container');
+            printContainer.innerHTML = `<div style="padding:12mm;">${htmlContent}</div>`;
+            closeSmartReportModal();
+            document.body.classList.add('printing-cert');
+            window.print();
+            setTimeout(() => {
+                document.body.classList.remove('printing-cert');
+            }, 500);
+        }
+
+        function generateExecutiveSlidesData() {
+            const title = (document.getElementById('smart-rep-title')?.value || 'KEDUDUKAN GPI, GBA & TAHFIZ DAERAH BENTONG').toUpperCase();
+            const presenter = (document.getElementById('slide-presenter-name')?.value || 'UNIT PENDIDIKAN ISLAM, PPD BENTONG').toUpperCase();
+            const eventName = (document.getElementById('slide-event-name')?.value || 'PEMBENTANGAN RASMI PPD BENTONG').toUpperCase();
+            const dateStr = getSimulatedDateInfo().formattedDate;
+
+            const active = teachers.filter(t => t.status === 'Sah / Aktif');
+            const gpi = active.filter(t => t.kategori === 'GPI').length;
+            const gba = active.filter(t => t.kategori === 'GBA').length;
+            const tahfiz = active.filter(t => t.kategori === 'Tahfiz').length;
+            const lelaki = active.filter(t => getGenderFromIC(t.ic) === 'Lelaki').length;
+            const perempuan = active.filter(t => getGenderFromIC(t.ic) === 'Perempuan').length;
+
+            const sk = active.filter(t => getSchoolKategori(t.sekolah) === 'SK').length;
+            const sjkc = active.filter(t => getSchoolKategori(t.sekolah) === 'SJKC').length;
+            const sjkt = active.filter(t => getSchoolKategori(t.sekolah) === 'SJKT').length;
+            const sm = active.filter(t => getSchoolKategori(t.sekolah) === 'SM').length;
+            const ppd = active.filter(t => getSchoolKategori(t.sekolah) === 'PPD').length;
+
+            const allExit = teachers.filter(t => String(t.status || '').startsWith('Mohon Padam') || String(t.status || '').startsWith('Arkib'));
+            const bersara = allExit.filter(t => String(t.status || '').toLowerCase().includes('bersara')).length;
+            const keluar = allExit.filter(t => String(t.status || '').toLowerCase().includes('bertukar keluar')).length;
+            const meninggal = allExit.filter(t => String(t.status || '').toLowerCase().includes('meninggal')).length;
+            const berhenti = allExit.length - bersara - keluar - meninggal;
+
+            const katChartImg = chartInstances.kategori ? chartInstances.kategori.toBase64Image() : '';
+            const gredChartImg = chartInstances.gred ? chartInstances.gred.toBase64Image() : '';
+
+            return [
+                {
+                    heading: title,
+                    subtitle: eventName,
+                    bodyHtml: `
+                        <div style="text-align:center;padding:30px 10px;">
+                            <div style="font-size:14px;color:#fbbf24;font-weight:bold;letter-spacing:2px;">KEMENTERIAN PENDIDIKAN MALAYSIA • PEJABAT PENDIDIKAN DAERAH BENTONG</div>
+                            <h1 style="font-size:28px;font-weight:800;margin:18px 0;line-height:1.3;">${title}</h1>
+                            <div style="font-size:15px;color:#a7f3d0;margin-top:20px;">Dibentangkan oleh: <strong>${presenter}</strong></div>
+                            <div style="font-size:13px;color:#cbd5e1;margin-top:6px;">Tarikh: ${dateStr}</div>
+                        </div>
+                    `
+                },
+                {
+                    heading: '1. RUMUSAN EKSEKUTIF & PECAHAN INSTITUSI',
+                    subtitle: 'Kedudukan Keseluruhan Guru & Pegawai Aktif Daerah Bentong',
+                    bodyHtml: `
+                        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:16px;text-align:center;">
+                            <div style="background:#065f46;padding:16px;border-radius:14px;">
+                                <div style="font-size:12px;color:#a7f3d0;">JUMLAH AKTIF</div>
+                                <div style="font-size:32px;font-weight:800;">${active.length}</div>
+                                <div style="font-size:12px;">${lelaki} Lelaki • ${perempuan} Perempuan</div>
+                            </div>
+                            <div style="background:#0369a1;padding:16px;border-radius:14px;">
+                                <div style="font-size:12px;color:#bae6fd;">SEKOLAH RENDAH (SK & SJK)</div>
+                                <div style="font-size:32px;font-weight:800;">${sk + sjkc + sjkt}</div>
+                                <div style="font-size:12px;">SK: ${sk} • SJKC: ${sjkc} • SJKT: ${sjkt}</div>
+                            </div>
+                            <div style="background:#4338ca;padding:16px;border-radius:14px;">
+                                <div style="font-size:12px;color:#c7d2fe;">MENENGAH & PPD</div>
+                                <div style="font-size:32px;font-weight:800;">${sm + ppd}</div>
+                                <div style="font-size:12px;">SM: ${sm} • Pegawai PPD: ${ppd}</div>
+                            </div>
+                        </div>
+                        <p style="font-size:14px;line-height:1.6;color:#e2e8f0;">
+                            <strong>Huraian:</strong> Seramai <strong>${active.length} orang</strong> guru dan pegawai sedang berkhidmat secara aktif merangkumi sekolah rendah, sekolah menengah dan Pejabat Pendidikan Daerah Bentong.
+                        </p>
+                    `
+                },
+                {
+                    heading: '2. ANALISIS KATEGORI (GPI, GBA & TAHFIZ)',
+                    subtitle: 'Pecahan Opsyen & Bidang Tugas Utama',
+                    bodyHtml: `
+                        <div style="display:flex;align-items:center;gap:24px;flex-wrap:wrap;">
+                            ${katChartImg ? `<div style="background:#fff;padding:12px;border-radius:16px;"><img src="${katChartImg}" style="width:270px;height:auto;"></div>` : ''}
+                            <div style="flex:1;font-size:15px;line-height:1.8;">
+                                <div>• <strong>Guru Pendidikan Islam (GPI):</strong> ${gpi} orang</div>
+                                <div>• <strong>Guru Bahasa Arab (GBA):</strong> ${gba} orang</div>
+                                <div>• <strong>Guru Tahfiz:</strong> ${tahfiz} orang</div>
+                                <p style="margin-top:14px;font-size:13.5px;color:#cbd5e1;">
+                                    Pengisian jawatan GPI, GBA dan Tahfiz diselaraskan secara berterusan bagi memastikan kelancaran pelaksanaan kurikulum Pendidikan Islam di semua sekolah daerah.
+                                </p>
+                            </div>
+                        </div>
+                    `
+                },
+                {
+                    heading: '3. TABURAN GRED PERKHIDMATAN (SSPA)',
+                    subtitle: 'Kedudukan Gred DG5 Hingga DG14',
+                    bodyHtml: `
+                        <div style="display:flex;align-items:center;gap:24px;flex-wrap:wrap;">
+                            ${gredChartImg ? `<div style="background:#fff;padding:12px;border-radius:16px;"><img src="${gredChartImg}" style="width:280px;height:auto;"></div>` : ''}
+                            <div style="flex:1;font-size:14px;line-height:1.7;">
+                                <p><strong>Penerangan Gred SSPA:</strong></p>
+                                <p>Taburan gred jawatan menunjukkan kepelbagaian tahap kekananan dan kepakaran guru serta pegawai di bawah seliaan Unit Pendidikan Islam PPD Bentong, dari gred lantikan baharu hingga gred kepimpinan kanan.</p>
+                            </div>
+                        </div>
+                    `
+                },
+                {
+                    heading: '4. REKOD PERGERAKAN KELUAR PERKHIDMATAN & DAERAH',
+                    subtitle: 'Pemantauan Bersara, Bertukar Keluar, Berhenti Kerja & Meninggal Dunia',
+                    bodyHtml: `
+                        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px;text-align:center;">
+                            <div style="background:#881337;padding:14px;border-radius:12px;"><div style="font-size:11px;">BERSARA</div><div style="font-size:28px;font-weight:800;">${bersara}</div></div>
+                            <div style="background:#9f1239;padding:14px;border-radius:12px;"><div style="font-size:11px;">KELUAR DAERAH</div><div style="font-size:28px;font-weight:800;">${keluar}</div></div>
+                            <div style="background:#be123c;padding:14px;border-radius:12px;"><div style="font-size:11px;">BERHENTI KERJA</div><div style="font-size:28px;font-weight:800;">${berhenti}</div></div>
+                            <div style="background:#4c0519;padding:14px;border-radius:12px;"><div style="font-size:11px;">MENINGGAL DUNIA</div><div style="font-size:28px;font-weight:800;">${meninggal}</div></div>
+                        </div>
+                        <p style="font-size:14px;line-height:1.6;color:#e2e8f0;">
+                            <strong>Rumusan Pengisian Semula:</strong> Sebanyak <strong>${allExit.length} pergerakan keluar</strong> telah direkodkan dan diarkibkan untuk rujukan unjuran keperluan guru baharu Daerah Bentong.
+                        </p>
+                    `
+                }
+            ];
+        }
+
+        function downloadPowerPointSlides() {
+            const slides = generateExecutiveSlidesData();
+            const pptHtml = `
+                <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:p='urn:schemas-microsoft-com:office:powerpoint' xmlns='http://www.w3.org/TR/REC-html40'>
+                <head><meta charset='utf-8'><title>Pembentangan PPD Bentong</title>
+                <style>
+                    body { font-family: Arial, sans-serif; }
+                    .slide { width: 960px; min-height: 540px; background: #064e3b; color: #ffffff; padding: 36px; margin-bottom: 24px; border: 4px solid #fbbf24; page-break-after: always; }
+                </style>
+                </head>
+                <body>
+                    ${slides.map((s, idx) => `
+                        <div class="slide">
+                            <div style="font-size:11px;color:#fbbf24;font-weight:bold;">SLAID ${idx + 1} / ${slides.length} • UNIT PENDIDIKAN ISLAM PPD BENTONG</div>
+                            <h2 style="margin:6px 0 2px 0;font-size:22px;color:#ffffff;">${s.heading}</h2>
+                            <div style="font-size:13px;color:#a7f3d0;margin-bottom:18px;border-bottom:1px solid #059669;padding-bottom:8px;">${s.subtitle}</div>
+                            ${s.bodyHtml}
+                        </div>
+                    `).join('')}
+                </body>
+                </html>
+            `;
+            const blob = new Blob(['\ufeff', pptHtml], { type: 'application/vnd.ms-powerpoint' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Slaid_Pembentangan_PPD_Bentong_${getSimulatedDateInfo().formattedDate.replace(/\//g, '-')}.ppt`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast("Fail Slaid Pembentangan PowerPoint (.ppt) berjaya dimuat turun!", "success");
+        }
+
+        function launchFullscreenPresentation() {
+            currentSlideDeck = generateExecutiveSlidesData();
+            currentSlideIndex = 0;
+            closeSmartReportModal();
+            document.getElementById('fullscreen-slide-overlay').classList.remove('hidden');
+            renderCurrentFullscreenSlide();
+        }
+
+        function closeFullscreenPresentation() {
+            document.getElementById('fullscreen-slide-overlay').classList.add('hidden');
+        }
+
+        function navigateFullscreenSlide(delta) {
+            if (!currentSlideDeck.length) return;
+            currentSlideIndex = (currentSlideIndex + delta + currentSlideDeck.length) % currentSlideDeck.length;
+            renderCurrentFullscreenSlide();
+        }
+
+        function renderCurrentFullscreenSlide() {
+            const s = currentSlideDeck[currentSlideIndex];
+            if (!s) return;
+            document.getElementById('fs-slide-counter').textContent = `Slaid ${currentSlideIndex + 1} / ${currentSlideDeck.length}`;
+            document.getElementById('fs-slide-stage').innerHTML = `
+                <div class="w-full max-w-4xl bg-gradient-to-br from-emerald-950 via-teal-950 to-slate-900 border-2 border-amber-400/70 rounded-3xl p-6 sm:p-10 shadow-2xl space-y-4">
+                    <div class="border-b border-emerald-700/60 pb-3">
+                        <h2 class="font-heading text-xl sm:text-2xl font-extrabold text-amber-300">${s.heading}</h2>
+                        <p class="text-xs sm:text-sm text-emerald-200 mt-0.5">${s.subtitle}</p>
+                    </div>
+                    <div>${s.bodyHtml}</div>
+                </div>
+            `;
         }
 
         function closeAdminModal() {
