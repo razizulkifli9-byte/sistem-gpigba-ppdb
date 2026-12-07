@@ -703,9 +703,28 @@
                         <h3 class="font-heading font-bold text-slate-800 text-base">Direktori Lengkap GPI, GBA & Tahfiz Daerah Bentong</h3>
                         <p id="directory-count-label" class="text-xs text-slate-500">Memaparkan semua rekod guru</p>
                     </div>
-                    <button onclick="resetDirectoryFilters()" class="self-start sm:self-auto text-xs font-bold text-brand-700 hover:text-brand-900 no-print">
-                        <i class="fa-solid fa-filter-circle-xmark mr-1"></i> Set Semula Tapisan
-                    </button>
+                    <div class="flex flex-wrap items-center gap-2 self-start sm:self-auto no-print">
+                        <div class="flex items-center gap-1.5 bg-slate-50 border border-slate-200 px-2.5 py-1.5 rounded-xl">
+                            <i class="fa-solid fa-arrow-down-a-z text-brand-700 text-xs"></i>
+                            <label for="sort-directory" class="text-xs font-bold text-slate-700">Susun:</label>
+                            <select id="sort-directory" onchange="renderDirectoryTable()" class="text-xs font-semibold text-slate-800 bg-transparent outline-none cursor-pointer">
+                                <option value="default">Susunan Asal (Terkini)</option>
+                                <option value="nama_asc">Nama Penuh (A – Z)</option>
+                                <option value="nama_desc">Nama Penuh (Z – A)</option>
+                                <option value="sekolah_asc">Sekolah / Tempat Bertugas (A – Z)</option>
+                                <option value="sekolah_desc">Sekolah / Tempat Bertugas (Z – A)</option>
+                                <option value="kod_asc">Kod Sekolah / PPD (A – Z)</option>
+                                <option value="gred_desc">Gred SSPA (Tinggi ke Rendah: DG14 – DG5)</option>
+                                <option value="gred_asc">Gred SSPA (Rendah ke Tinggi: DG5 – DG14)</option>
+                                <option value="kategori_asc">Kategori (GBA / GPI / Tahfiz)</option>
+                                <option value="jawatan_asc">Jawatan (A – Z)</option>
+                                <option value="status_asc">Status Rekod</option>
+                            </select>
+                        </div>
+                        <button onclick="resetDirectoryFilters()" class="text-xs font-bold text-brand-700 hover:text-brand-900 px-2.5 py-1.5 rounded-xl hover:bg-emerald-50 transition">
+                            <i class="fa-solid fa-filter-circle-xmark mr-1"></i> Set Semula
+                        </button>
+                    </div>
                 </div>
 
                 <!-- Kotak Carian & Penapis -->
@@ -774,15 +793,27 @@
                 <div class="overflow-x-auto rounded-xl border border-slate-200 print-table-wrapper">
                     <table class="w-full text-left border-collapse">
                         <thead>
-                            <tr class="bg-slate-100 text-slate-700 text-xs uppercase border-b border-slate-200">
+                            <tr class="bg-slate-100 text-slate-700 text-xs uppercase border-b border-slate-200 select-none">
                                 <th class="py-3 px-3 w-[5%]">Bil</th>
-                                <th class="py-3 px-3 w-[20%]">Nama Penuh & Email DELIMa</th>
-                                <th class="py-3 px-3 w-[12%]">No. KP & Jantina</th>
+                                <th onclick="toggleColumnSort('nama')" title="Klik untuk susun mengikut abjad Nama" class="py-3 px-3 w-[20%] cursor-pointer hover:bg-slate-200/80 transition">
+                                    Nama Penuh & Email DELIMa <span id="sort-ind-nama" class="text-brand-700 ml-1"></span>
+                                </th>
+                                <th onclick="toggleColumnSort('ic')" title="Klik untuk susun mengikut No. KP" class="py-3 px-3 w-[12%] cursor-pointer hover:bg-slate-200/80 transition">
+                                    No. KP & Jantina <span id="sort-ind-ic" class="text-brand-700 ml-1"></span>
+                                </th>
                                 <th class="py-3 px-3 w-[11%]">No. Telefon</th>
-                                <th class="py-3 px-3 w-[16%]">Kod & Sekolah / Tempat Bertugas</th>
-                                <th class="py-3 px-3 w-[15%]">Kategori / Gred / Opsyen</th>
-                                <th class="py-3 px-3 w-[12%]">Jawatan</th>
-                                <th class="py-3 px-3 w-[9%]">Status</th>
+                                <th onclick="toggleColumnSort('sekolah')" title="Klik untuk susun mengikut Sekolah" class="py-3 px-3 w-[16%] cursor-pointer hover:bg-slate-200/80 transition">
+                                    Kod & Sekolah / Tempat Bertugas <span id="sort-ind-sekolah" class="text-brand-700 ml-1"></span>
+                                </th>
+                                <th onclick="toggleColumnSort('gred')" title="Klik untuk susun mengikut Gred SSPA" class="py-3 px-3 w-[15%] cursor-pointer hover:bg-slate-200/80 transition">
+                                    Kategori / Gred / Opsyen <span id="sort-ind-gred" class="text-brand-700 ml-1"></span>
+                                </th>
+                                <th onclick="toggleColumnSort('jawatan')" title="Klik untuk susun mengikut Jawatan" class="py-3 px-3 w-[12%] cursor-pointer hover:bg-slate-200/80 transition">
+                                    Jawatan <span id="sort-ind-jawatan" class="text-brand-700 ml-1"></span>
+                                </th>
+                                <th onclick="toggleColumnSort('status')" title="Klik untuk susun mengikut Status" class="py-3 px-3 w-[9%] cursor-pointer hover:bg-slate-200/80 transition">
+                                    Status <span id="sort-ind-status" class="text-brand-700 ml-1"></span>
+                                </th>
                                 <th class="py-3 px-3 text-right no-print">Tindakan</th>
                             </tr>
                         </thead>
@@ -5154,14 +5185,100 @@ Pejabat Pendidikan Daerah Bentong`
         }
 
         // Jadual Direktori Guru & Penapisan
+        function getGredNumericRank(gredStr) {
+            const num = parseInt(String(gredStr || '').replace(/[^0-9]/g, ''), 10);
+            return isNaN(num) ? 0 : num;
+        }
+
+        function sortTeachersByOption(list, sortMode) {
+            if (!sortMode || sortMode === 'default') return list;
+            const copy = [...list];
+            copy.sort((a, b) => {
+                if (sortMode === 'nama_asc') return String(a.nama || '').localeCompare(String(b.nama || ''), 'ms');
+                if (sortMode === 'nama_desc') return String(b.nama || '').localeCompare(String(a.nama || ''), 'ms');
+                if (sortMode === 'sekolah_asc') {
+                    const cmp = String(a.sekolah || '').localeCompare(String(b.sekolah || ''), 'ms');
+                    return cmp !== 0 ? cmp : String(a.nama || '').localeCompare(String(b.nama || ''), 'ms');
+                }
+                if (sortMode === 'sekolah_desc') {
+                    const cmp = String(b.sekolah || '').localeCompare(String(a.sekolah || ''), 'ms');
+                    return cmp !== 0 ? cmp : String(a.nama || '').localeCompare(String(b.nama || ''), 'ms');
+                }
+                if (sortMode === 'kod_asc') {
+                    const cmp = getSchoolKod(a.sekolah).localeCompare(getSchoolKod(b.sekolah), 'ms');
+                    return cmp !== 0 ? cmp : String(a.nama || '').localeCompare(String(b.nama || ''), 'ms');
+                }
+                if (sortMode === 'gred_desc') {
+                    const diff = getGredNumericRank(b.gred) - getGredNumericRank(a.gred);
+                    return diff !== 0 ? diff : String(a.nama || '').localeCompare(String(b.nama || ''), 'ms');
+                }
+                if (sortMode === 'gred_asc') {
+                    const diff = getGredNumericRank(a.gred) - getGredNumericRank(b.gred);
+                    return diff !== 0 ? diff : String(a.nama || '').localeCompare(String(b.nama || ''), 'ms');
+                }
+                if (sortMode === 'kategori_asc') {
+                    const cmp = String(a.kategori || '').localeCompare(String(b.kategori || ''), 'ms');
+                    return cmp !== 0 ? cmp : String(a.nama || '').localeCompare(String(b.nama || ''), 'ms');
+                }
+                if (sortMode === 'jawatan_asc') {
+                    const cmp = String(a.jawatan || '').localeCompare(String(b.jawatan || ''), 'ms');
+                    return cmp !== 0 ? cmp : String(a.nama || '').localeCompare(String(b.nama || ''), 'ms');
+                }
+                if (sortMode === 'status_asc') {
+                    const cmp = String(a.status || '').localeCompare(String(b.status || ''), 'ms');
+                    return cmp !== 0 ? cmp : String(a.nama || '').localeCompare(String(b.nama || ''), 'ms');
+                }
+                if (sortMode === 'ic_asc') return String(a.ic || '').localeCompare(String(b.ic || ''));
+                if (sortMode === 'ic_desc') return String(b.ic || '').localeCompare(String(a.ic || ''));
+                return 0;
+            });
+            return copy;
+        }
+
+        function toggleColumnSort(colKey) {
+            const sortSelect = document.getElementById('sort-directory');
+            if (!sortSelect) return;
+            const current = sortSelect.value;
+            let next = `${colKey}_asc`;
+            if (colKey === 'gred') {
+                next = (current === 'gred_desc') ? 'gred_asc' : 'gred_desc';
+            } else if (current === `${colKey}_asc`) {
+                next = `${colKey}_desc`;
+            }
+            if (!Array.from(sortSelect.options).some(o => o.value === next)) {
+                const opt = document.createElement('option');
+                opt.value = next;
+                opt.textContent = `Susunan ${colKey.toUpperCase()}`;
+                sortSelect.appendChild(opt);
+            }
+            sortSelect.value = next;
+            renderDirectoryTable();
+        }
+
+        function updateSortColumnIndicators(sortMode) {
+            const cols = ['nama', 'ic', 'sekolah', 'gred', 'jawatan', 'status'];
+            cols.forEach(c => {
+                const el = document.getElementById(`sort-ind-${c}`);
+                if (!el) return;
+                if (sortMode === `${c}_asc` || (c === 'sekolah' && sortMode === 'kod_asc')) {
+                    el.textContent = '▲';
+                } else if (sortMode === `${c}_desc`) {
+                    el.textContent = '▼';
+                } else {
+                    el.textContent = '';
+                }
+            });
+        }
+
         function getFilteredTeachers() {
             const search = (document.getElementById('search-input')?.value || '').trim().toLowerCase();
             const fKategori = document.getElementById('filter-kategori')?.value || '';
             const fGred = document.getElementById('filter-gred')?.value || '';
             const fJawatan = document.getElementById('filter-jawatan')?.value || '';
             const fSekolah = document.getElementById('filter-sekolah')?.value || '';
+            const sortMode = document.getElementById('sort-directory')?.value || 'default';
 
-            return teachers.filter(t => {
+            const filtered = teachers.filter(t => {
                 const matchSearch = !search ||
                     t.nama.toLowerCase().includes(search) ||
                     t.ic.includes(search) ||
@@ -5178,6 +5295,9 @@ Pejabat Pendidikan Daerah Bentong`
 
                 return matchSearch && matchKat && matchGred && matchJaw && matchSek;
             });
+
+            updateSortColumnIndicators(sortMode);
+            return sortTeachersByOption(filtered, sortMode);
         }
 
         function resetDirectoryFilters() {
@@ -5186,6 +5306,8 @@ Pejabat Pendidikan Daerah Bentong`
             document.getElementById('filter-gred').value = '';
             document.getElementById('filter-jawatan').value = '';
             document.getElementById('filter-sekolah').value = '';
+            const sortEl = document.getElementById('sort-directory');
+            if (sortEl) sortEl.value = 'default';
             renderDirectoryTable();
         }
 
