@@ -367,6 +367,9 @@
                     <button onclick="openSmartReportModal()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-purple-700 hover:bg-purple-800 text-white shadow-xs transition flex items-center gap-1.5">
                         <i class="fa-solid fa-wand-magic-sparkles text-amber-300"></i> Penjana Laporan & Pembentangan Pintar
                     </button>
+                    <button onclick="openGMeetAdminModal()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white shadow-xs transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-video"></i> Bilik Google Meet (<span id="admin-gmeet-btn-status">TUTUP</span>)
+                    </button>
                     <button onclick="exportToCSV()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-50 hover:bg-emerald-100 text-brand-800 border border-emerald-200 transition flex items-center gap-1.5">
                         <i class="fa-solid fa-file-excel"></i> Muat Turun Excel (CSV)
                     </button>
@@ -1279,6 +1282,25 @@
         <!-- PAPARAN 2: PORTAL GURU (KEMAS KINI KENDIRI & GURU BAHARU)  -->
         <!-- ========================================================= -->
         <section id="view-teacher" class="max-w-4xl mx-auto space-y-6 no-print">
+
+            <!-- Bar Bilik Google Meet Rasmi PPD Bentong (Dikawal oleh Admin PPD) -->
+            <div id="teacher-gmeet-bar" class="bg-white rounded-2xl p-4 shadow-xs border border-slate-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <div id="teacher-gmeet-icon-box" class="w-10 h-10 rounded-xl bg-slate-100 text-slate-500 flex items-center justify-center text-lg shrink-0">
+                        <i class="fa-solid fa-video-slash"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="font-heading font-bold text-slate-900 text-sm">Bilik Google Meet Rasmi PPD Bentong</span>
+                            <span id="teacher-gmeet-status-badge" class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-slate-100 text-slate-600 border border-slate-300">BELUM DIAKTIFKAN</span>
+                        </div>
+                        <p id="teacher-gmeet-topic-text" class="text-xs text-slate-500 mt-0.5">Pautan Google Meet hanya akan diaktifkan semasa mesyuarat, taklimat atau bengkel dalam talian berlangsung.</p>
+                    </div>
+                </div>
+                <button type="button" id="btn-teacher-join-gmeet" onclick="joinOfficialGoogleMeet()" disabled class="w-full sm:w-auto px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-200 text-slate-500 cursor-not-allowed transition flex items-center justify-center gap-2 shrink-0">
+                    <i class="fa-solid fa-lock"></i> <span>Menunggu Pengaktifan PPD</span>
+                </button>
+            </div>
 
             <!-- Sub-Tab Pilihan Guru -->
             <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
@@ -2201,6 +2223,62 @@ function sendCertificatesEmailBatch(payload) {
         </div>
     </div>
 
+    <!-- MODAL KAWALAN BILIK GOOGLE MEET RASMI PPD BENTONG -->
+    <div id="gmeet-admin-modal" class="hidden fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-xs flex items-center justify-center p-4 no-print">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-blue-200 space-y-4">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-200">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-video"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-heading font-bold text-slate-900 text-base">Kawalan Bilik Google Meet PPD Bentong</h3>
+                        <p class="text-[11px] text-slate-500">Gunakan pautan tetap yang sama & kawal akses guru dari sini</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeGMeetAdminModal()" class="text-slate-400 hover:text-slate-700 text-lg">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form onsubmit="saveGMeetSettings(event)" class="space-y-4 text-xs">
+                <div class="bg-blue-50/70 p-3.5 rounded-xl border border-blue-200 flex items-center justify-between gap-3">
+                    <div>
+                        <div class="font-bold text-blue-950 text-sm">Status Akses Bilik Google Meet</div>
+                        <p class="text-[11px] text-blue-800">Apabila diaktifkan, butang Google Meet di Laman Guru terus dibuka untuk klik.</p>
+                    </div>
+                    <label class="inline-flex items-center gap-2 cursor-pointer bg-white px-3 py-2 rounded-xl border border-blue-300 shrink-0">
+                        <input type="checkbox" id="admin-gmeet-active-cb" class="w-4 h-4 rounded text-blue-600 focus:ring-blue-600">
+                        <span class="font-extrabold text-blue-950">AKTIFKAN</span>
+                    </label>
+                </div>
+
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1">Pautan Tetap Google Meet PPD Bentong <span class="text-rose-500">*</span></label>
+                    <input type="url" id="admin-gmeet-url-input" required placeholder="https://meet.google.com/xxx-yyyy-zzz" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl bg-white outline-none focus:ring-2 focus:ring-blue-600">
+                    <p class="text-[11px] text-slate-500 mt-1">Pautan ini kekal disimpan untuk semua mesyuarat/taklimat akan datang.</p>
+                </div>
+
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1">Tajuk Mesyuarat / Taklimat Semasa (Dipapar kepada Guru)</label>
+                    <input type="text" id="admin-gmeet-topic-input" placeholder="Contoh: Taklimat Penyelarasan Data GPI, GBA & Tahfiz Daerah Bentong" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl bg-white outline-none focus:ring-2 focus:ring-blue-600">
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200">
+                    <button type="button" onclick="joinOfficialGoogleMeet(true)" class="px-3.5 py-2 rounded-xl font-bold bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 transition">
+                        <i class="fa-solid fa-arrow-up-right-from-square mr-1"></i> Buka Bilik GM Sekarang (Host)
+                    </button>
+                    <div class="flex items-center gap-2">
+                        <button type="button" onclick="closeGMeetAdminModal()" class="px-4 py-2 font-semibold text-slate-600 hover:bg-slate-100 rounded-xl">Batal</button>
+                        <button type="submit" class="px-5 py-2 font-bold bg-blue-600 hover:bg-blue-700 text-white rounded-xl shadow-xs transition">
+                            <i class="fa-solid fa-floppy-disk mr-1"></i> Simpan Tetapan GM
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
     <!-- MODAL PUSAT PENJANA LAPORAN & PEMBENTANGAN PINTAR PPD -->
     <div id="smart-report-modal" class="hidden fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 no-print">
         <div class="bg-white rounded-2xl max-w-5xl w-full p-5 sm:p-6 shadow-2xl border border-purple-200 max-h-[92vh] overflow-y-auto space-y-5">
@@ -2401,6 +2479,7 @@ function sendCertificatesEmailBatch(payload) {
         const STORAGE_KEY = 'ppd_bentong_gpi_gba_sspa_v7_tahfiz';
         const ATTENDANCE_STORAGE_KEY = 'ppd_bentong_attendance_events_v1';
         const ISSUED_CERTS_STORAGE_KEY = 'ppd_bentong_issued_certs_v1';
+        const GMEET_STORAGE_KEY = 'ppd_bentong_gmeet_config_v1';
         const LOGO_STORAGE_KEY = 'ppd_bentong_custom_logo_v1';
         const SIGN_STORAGE_KEY = 'ppd_bentong_custom_sign_v1';
         const SIGN_SCALE_STORAGE_KEY = 'ppd_bentong_sign_scale_v1';
@@ -2414,6 +2493,11 @@ function sendCertificatesEmailBatch(payload) {
         let activeAttendanceEventId = null;
         let customCertRecipients = [];
         let issuedCertificates = [];
+        let gmeetConfig = {
+            url: 'https://meet.google.com/',
+            topic: 'Sesi Taklimat / Mesyuarat Dalam Talian Unit Pendidikan Islam PPD Bentong',
+            isActive: false
+        };
 
         // Senarai Rasmi Pejabat Pendidikan Daerah Bentong & 57 Sekolah Daerah Bentong
         const SEKOLAH_BENTONG_DATA = [
@@ -6059,12 +6143,144 @@ Pejabat Pendidikan Daerah Bentong`
         }
 
         // Mula Aplikasi Selepas Halaman Dimuatkan
+        function loadGMeetConfig() {
+            try {
+                const saved = localStorage.getItem(GMEET_STORAGE_KEY);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    gmeetConfig = { ...gmeetConfig, ...parsed };
+                }
+            } catch (e) {}
+            renderGMeetUI();
+            fetchGMeetConfigFromCloud();
+        }
+
+        async function fetchGMeetConfigFromCloud() {
+            if (isRunningInsideGoogleAppsScript()) return;
+            if (!googleScriptUrl) return;
+            try {
+                const separator = googleScriptUrl.includes('?') ? '&' : '?';
+                const res = await fetch(`${googleScriptUrl}${separator}action=getGMeet&_t=${Date.now()}`);
+                const remoteGm = await res.json();
+                if (remoteGm && typeof remoteGm === 'object' && 'isActive' in remoteGm) {
+                    gmeetConfig = { ...gmeetConfig, ...remoteGm };
+                    localStorage.setItem(GMEET_STORAGE_KEY, JSON.stringify(gmeetConfig));
+                    renderGMeetUI();
+                }
+            } catch (e) {}
+        }
+
+        function saveGMeetConfigToStorageAndCloud() {
+            try {
+                localStorage.setItem(GMEET_STORAGE_KEY, JSON.stringify(gmeetConfig));
+            } catch (e) {}
+            if (isRunningInsideGoogleAppsScript()) {
+                google.script.run.saveGMeetConfigToSheet(gmeetConfig);
+            } else if (googleScriptUrl) {
+                fetch(googleScriptUrl, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ gmeetConfig: gmeetConfig })
+                }).catch(() => {});
+            }
+        }
+
+        function renderGMeetUI() {
+            const isActive = Boolean(gmeetConfig && gmeetConfig.isActive);
+            const adminStatusSpan = document.getElementById('admin-gmeet-btn-status');
+            if (adminStatusSpan) {
+                adminStatusSpan.textContent = isActive ? 'AKTIF' : 'TUTUP';
+            }
+
+            const bar = document.getElementById('teacher-gmeet-bar');
+            const iconBox = document.getElementById('teacher-gmeet-icon-box');
+            const badge = document.getElementById('teacher-gmeet-status-badge');
+            const topicText = document.getElementById('teacher-gmeet-topic-text');
+            const joinBtn = document.getElementById('btn-teacher-join-gmeet');
+            if (!bar || !joinBtn) return;
+
+            if (isActive) {
+                bar.className = "bg-blue-50/90 rounded-2xl p-4 shadow-xs border-2 border-blue-400 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 transition";
+                iconBox.className = "w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center text-lg shrink-0 animate-pulse";
+                iconBox.innerHTML = `<i class="fa-solid fa-video"></i>`;
+                badge.className = "px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-600 text-white";
+                badge.textContent = "SEDANG BERLANGSUNG • DIBUKA";
+                topicText.textContent = gmeetConfig.topic || "Sesi Google Meet rasmi PPD Bentong sedang berlangsung. Sila klik butang di sebelah untuk menyertai.";
+                topicText.className = "text-xs font-semibold text-blue-950 mt-0.5";
+                joinBtn.disabled = false;
+                joinBtn.className = "w-full sm:w-auto px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-blue-600 hover:bg-blue-700 text-white shadow-md cursor-pointer transition flex items-center justify-center gap-2 shrink-0";
+                joinBtn.innerHTML = `<i class="fa-solid fa-video"></i> <span>Sertai Google Meet PPD Sekarang</span>`;
+            } else {
+                bar.className = "bg-white rounded-2xl p-4 shadow-xs border border-slate-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3";
+                iconBox.className = "w-10 h-10 rounded-xl bg-slate-100 text-slate-400 flex items-center justify-center text-lg shrink-0";
+                iconBox.innerHTML = `<i class="fa-solid fa-video-slash"></i>`;
+                badge.className = "px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-slate-100 text-slate-600 border border-slate-300";
+                badge.textContent = "BELUM DIAKTIFKAN";
+                topicText.textContent = "Pautan Google Meet hanya akan diaktifkan semasa mesyuarat, taklimat atau bengkel dalam talian berlangsung.";
+                topicText.className = "text-xs text-slate-500 mt-0.5";
+                joinBtn.disabled = true;
+                joinBtn.className = "w-full sm:w-auto px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-200 text-slate-500 cursor-not-allowed transition flex items-center justify-center gap-2 shrink-0";
+                joinBtn.innerHTML = `<i class="fa-solid fa-lock"></i> <span>Menunggu Pengaktifan PPD</span>`;
+            }
+        }
+
+        function openGMeetAdminModal() {
+            document.getElementById('admin-gmeet-active-cb').checked = Boolean(gmeetConfig.isActive);
+            document.getElementById('admin-gmeet-url-input').value = gmeetConfig.url || '';
+            document.getElementById('admin-gmeet-topic-input').value = gmeetConfig.topic || '';
+            document.getElementById('gmeet-admin-modal').classList.remove('hidden');
+        }
+
+        function closeGMeetAdminModal() {
+            document.getElementById('gmeet-admin-modal').classList.add('hidden');
+        }
+
+        function saveGMeetSettings(event) {
+            event.preventDefault();
+            const rawUrl = document.getElementById('admin-gmeet-url-input').value.trim();
+            const topic = document.getElementById('admin-gmeet-topic-input').value.trim();
+            const isActive = document.getElementById('admin-gmeet-active-cb').checked;
+
+            gmeetConfig = {
+                url: rawUrl,
+                topic: topic || 'Sesi Taklimat / Mesyuarat Dalam Talian Unit Pendidikan Islam PPD Bentong',
+                isActive: isActive
+            };
+            saveGMeetConfigToStorageAndCloud();
+            renderGMeetUI();
+            closeGMeetAdminModal();
+            showToast(
+                isActive
+                    ? "Bilik Google Meet PPD Bentong kini DIAKTIFKAN! Semua guru boleh klik butang menyertai di Laman Guru."
+                    : "Bilik Google Meet PPD Bentong telah DITUTUP / DIKUNCI.",
+                isActive ? "success" : "info"
+            );
+        }
+
+        function joinOfficialGoogleMeet(isAdminHost = false) {
+            const targetUrl = isAdminHost
+                ? (document.getElementById('admin-gmeet-url-input')?.value.trim() || gmeetConfig.url)
+                : gmeetConfig.url;
+
+            if (!isAdminHost && !gmeetConfig.isActive) {
+                showToast("Bilik Google Meet belum diaktifkan oleh Pentadbir PPD Bentong.", "error");
+                return;
+            }
+            if (!targetUrl || !targetUrl.startsWith('http')) {
+                showToast("Pautan Google Meet belum ditetapkan oleh Pentadbir PPD.", "error");
+                return;
+            }
+            window.open(targetUrl, '_blank', 'noopener,noreferrer');
+        }
+
         window.onload = function () {
             googleScriptUrl = localStorage.getItem(GSCRIPT_URL_KEY) || DEFAULT_GSCRIPT_URL;
             loadOfficialAssets();
             loadTeachersData();
             loadAttendanceEvents();
             loadIssuedCertificates();
+            loadGMeetConfig();
             populateSchoolSelects();
             updateDateSimulation('today');
             switchMainMode('teacher');
@@ -6086,6 +6302,13 @@ Pejabat Pendidikan Daerah Bentong`
                         localStorage.setItem(ISSUED_CERTS_STORAGE_KEY, JSON.stringify(issuedCertificates));
                     }
                 }).getIssuedCertificatesFromSheet();
+                google.script.run.withSuccessHandler(function(gm) {
+                    if (gm && gm.url) {
+                        gmeetConfig = gm;
+                        localStorage.setItem(GMEET_STORAGE_KEY, JSON.stringify(gmeetConfig));
+                        renderGMeetUI();
+                    }
+                }).getGMeetConfigFromSheet();
             }
         };
     </script>
