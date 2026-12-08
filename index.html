@@ -1496,6 +1496,15 @@
                         </button>
                     </div>
 
+                    <!-- Kotak Peringatan Automatik Jika Gambar Pasport / Maklumat Belum Lengkap -->
+                    <div id="self-incomplete-warning" class="hidden p-4 rounded-2xl bg-amber-50 border-2 border-amber-400 text-amber-950 flex items-start gap-3">
+                        <i class="fa-solid fa-triangle-exclamation text-amber-600 text-lg mt-0.5 shrink-0"></i>
+                        <div class="text-xs space-y-1">
+                            <div class="font-heading font-extrabold text-amber-950 text-sm">Peringatan PPD Bentong: Maklumat / Gambar Pasport Anda Belum Lengkap</div>
+                            <p id="self-incomplete-details" class="text-amber-900 leading-relaxed"></p>
+                        </div>
+                    </div>
+
                     <form onsubmit="handleTeacherSelfUpdate(event)" class="space-y-4">
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                             <!-- 1. Nama Penuh -->
@@ -3628,16 +3637,39 @@ function sendCertificatesEmailBatch(payload) {
 
         function populateTeacherSelfForm(t) {
             document.getElementById('self-nama').value = t.nama;
-            document.getElementById('self-gdrive').value = t.gdrive;
+            document.getElementById('self-gdrive').value = t.gdrive || '';
             document.getElementById('self-ic').value = t.ic;
-            document.getElementById('self-telefon').value = t.telefon;
+            document.getElementById('self-telefon').value = t.telefon || '';
             document.getElementById('self-delima').value = t.delima;
             document.getElementById('self-sekolah').value = t.sekolah;
             document.getElementById('self-kategori').value = t.kategori;
             document.getElementById('self-gred').value = t.gred;
-            document.getElementById('self-opsyen').value = t.opsyen;
+            document.getElementById('self-opsyen').value = t.opsyen || '';
             document.getElementById('self-jawatan').value = t.jawatan;
             document.getElementById('self-last-updated').textContent = formatDisplayDate(t.updatedAt);
+
+            // Semak jika gambar pasport atau maklumat penting masih kosong
+            const missingItems = [];
+            const gd = String(t.gdrive || '').trim();
+            if (!gd || gd === '-' || gd === 'https://drive.google.com/' || !gd.startsWith('http')) {
+                missingItems.push('Pautan Google Drive Gambar Ukuran Pasport');
+            }
+            if (!String(t.telefon || '').trim() || t.telefon === '-') {
+                missingItems.push('No. Telefon Bimbit');
+            }
+            if (!String(t.opsyen || '').trim() || t.opsyen === '-') {
+                missingItems.push('Opsyen Ikhtisas');
+            }
+            const warnBox = document.getElementById('self-incomplete-warning');
+            const warnDetails = document.getElementById('self-incomplete-details');
+            if (warnBox && warnDetails) {
+                if (missingItems.length > 0) {
+                    warnBox.classList.remove('hidden');
+                    warnDetails.innerHTML = `Rekod asas anda telah didaftarkan oleh pihak PPD Bentong, namun perkara berikut masih belum lengkap: <strong>${missingItems.join(', ')}</strong>. Sila lengkapkan dan klik <strong>"Simpan Perubahan Data Saya"</strong> pada tetingkap kemas kini (1hb & 16hb).`;
+                } else {
+                    warnBox.classList.add('hidden');
+                }
+            }
 
             const statusBadge = document.getElementById('self-record-status');
             if (t.status === 'Sah / Aktif') {
@@ -5434,6 +5466,7 @@ Pejabat Pendidikan Daerah Bentong`
                 const katBadge = getCategoryBadgeHtml(t.kategori);
                 const cleanUpdatedDate = formatDisplayDate(t.updatedAt);
                 const genderLabel = getGenderFromIC(t.ic);
+                const hasValidPhoto = t.gdrive && String(t.gdrive).startsWith('http') && t.gdrive !== 'https://drive.google.com/';
 
                 let statusBadge = '';
                 if (t.status === 'Sah / Aktif') {
@@ -5451,11 +5484,12 @@ Pejabat Pendidikan Daerah Bentong`
                         <td class="py-3 px-3 text-xs font-semibold text-slate-500">${index + 1}</td>
                         <td class="py-3 px-3">
                             <div class="flex items-center gap-2.5">
-                                <a href="${t.gdrive}" target="_blank" rel="noopener noreferrer" title="Lihat Gambar Pasport Google Drive" class="no-print w-8 h-8 rounded-full bg-brand-100 text-brand-800 flex items-center justify-center text-xs font-bold shrink-0 hover:bg-brand-700 hover:text-white transition">
-                                    <i class="fa-solid fa-image"></i>
-                                </a>
+                                ${hasValidPhoto
+                                    ? `<a href="${t.gdrive}" target="_blank" rel="noopener noreferrer" title="Lihat Gambar Pasport Google Drive" class="no-print w-8 h-8 rounded-full bg-brand-100 text-brand-800 flex items-center justify-center text-xs font-bold shrink-0 hover:bg-brand-700 hover:text-white transition"><i class="fa-solid fa-image"></i></a>`
+                                    : `<span title="Tiada Gambar Pasport — Guru perlu kemas kini" class="no-print w-8 h-8 rounded-full bg-amber-100 text-amber-700 border border-amber-300 flex items-center justify-center text-xs font-bold shrink-0"><i class="fa-solid fa-user-clock"></i></span>`
+                                }
                                 <div>
-                                    <div class="font-bold text-slate-900 text-xs sm:text-sm">${t.nama}</div>
+                                    <div class="font-bold text-slate-900 text-xs sm:text-sm">${t.nama} ${!hasValidPhoto ? '<span class="no-print ml-1 px-1.5 py-0.5 rounded text-[9.5px] font-bold bg-amber-100 text-amber-800 border border-amber-300">Tiada Gambar</span>' : ''}</div>
                                     <div class="text-[11px] text-slate-500 break-all">${t.delima}</div>
                                 </div>
                             </div>
