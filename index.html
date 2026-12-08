@@ -5088,6 +5088,10 @@ Pejabat Pendidikan Daerah Bentong`
             setTxt('stat-sm-ppd-badge', smList.length + ppdList.length);
             setTxt('stat-sm-total', `${smList.length} orang`);
             setTxt('stat-sm-lp', `${smList.filter(t => getGenderFromIC(t.ic) === 'Lelaki').length} L / ${smList.filter(t => getGenderFromIC(t.ic) === 'Perempuan').length} P`);
+            setTxt('stat-ppd-total', `${ppdList.length} orang`);
+            setTxt('stat-ppd-lp', `${ppdList.filter(t => getGenderFromIC(t.ic) === 'Lelaki').length} L / ${ppdList.filter(t => getGenderFromIC(t.ic) === 'Perempuan').length} P`);
+            setTxt('stat-new-pending', `${pendingNew.length} orang`);
+
             // Bersara, Bertukar Keluar Daerah, Berhenti Kerja & Meninggal Dunia
             const allExitRecords = [...pendingExit, ...archivedExit];
             const bersaraList = allExitRecords.filter(t => String(t.status || '').toLowerCase().includes('bersara'));
