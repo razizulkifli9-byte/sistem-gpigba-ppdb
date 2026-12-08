@@ -5992,6 +5992,34 @@ Pejabat Pendidikan Daerah Bentong`
             `;
         }
 
+        function approveTeacher(id) {
+            const idx = teachers.findIndex(t => t.id === id);
+            if (idx === -1) return;
+            teachers[idx].status = 'Sah / Aktif';
+            teachers[idx].updatedAt = getSimulatedDateInfo().formattedDate;
+            saveSingleTeacherSafely(teachers[idx]);
+            refreshAllViews();
+            showToast(`Pendaftaran ${teachers[idx].nama} telah disahkan & diaktifkan dalam pangkalan data!`, "success");
+        }
+
+        function openAdminEditModal(id) {
+            const t = teachers.find(item => item.id === id);
+            if (!t) return;
+            document.getElementById('adm-id').value = t.id;
+            document.getElementById('adm-nama').value = t.nama || '';
+            document.getElementById('adm-gdrive').value = t.gdrive || '';
+            document.getElementById('adm-ic').value = t.ic || '';
+            document.getElementById('adm-telefon').value = t.telefon || '';
+            document.getElementById('adm-delima').value = t.delima || '';
+            document.getElementById('adm-sekolah').value = t.sekolah || '';
+            document.getElementById('adm-kategori').value = t.kategori || 'GPI';
+            document.getElementById('adm-gred').value = t.gred || 'DG9';
+            document.getElementById('adm-opsyen').value = t.opsyen || '';
+            document.getElementById('adm-jawatan').value = t.jawatan || 'GPI Biasa';
+            document.getElementById('adm-status').value = t.status || 'Sah / Aktif';
+            document.getElementById('admin-edit-modal').classList.remove('hidden');
+        }
+
         function closeAdminModal() {
             document.getElementById('admin-edit-modal').classList.add('hidden');
         }
