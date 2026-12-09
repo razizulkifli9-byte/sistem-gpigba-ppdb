@@ -2399,7 +2399,7 @@ function doPost(e) {
             }
         ];
 
-        const DEFAULT_GSHEET_URL = 'https://script.google.com/macros/s/AKfycbwkfQck8J88qQ5i6aD01u7B6lU07234k-B0K_a9m_Z8v7Q1p/exec';
+        const DEFAULT_GSHEET_URL = 'https://script.google.com/macros/s/AKfycbxnndXK4R3o95T3vgWmgxk1_L8VfUGeSmq36lXWpUyVVLZvxENfqI6ftxL09ZqNhX3S/exec';
         const DEFAULT_ADMIN_PASS = 'ppdbentong2026';
 
         let teachers = [];
@@ -2566,7 +2566,23 @@ function doPost(e) {
             const url = getConfiguredGSheetUrl();
             if (!url) return;
             const sep = url.includes('?') ? '&' : '?';
-            fetch(`${url}${sep}action=getData`)
+            fetch(`${url}${sep}action=getData`, { redirect: 'follow' })
+                .then(res => res.json())
+                .then(data => {
+                    if (Array.isArray(data) && data.length > 0) {
+                        teachers = deduplicateTeachersList(data);
+                        saveTeachersToStorage();
+                        refreshAllViews();
+                        if (manual) showToast(`Berjaya memuat semula ${teachers.length} rekod daripada Google Sheets!`, 'success');
+                    } else if (manual) {
+                        showToast('Google Sheets dihubungkan, tetapi tiada rekod baharu ditemui.', 'info');
+                    }
+                })
+                .catch(() => {
+                    if (manual) showToast('Tidak dapat menghubungi Google Sheets. Menggunakan salinan tempatan.', 'warning');
+                });
+
+            fetch(`${url}${sep}action=getGMeet`, { redirect: 'follow' })
                 .then(res => res.json())
                 .then(data => {
                     if (Array.isArray(data) && data.length > 0) {
