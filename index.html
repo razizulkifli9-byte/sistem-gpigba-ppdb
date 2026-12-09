@@ -1329,4 +1329,3199 @@
                             </div>
                             <div>
                                 <label class="block text-xs font-bold text-slate-700 mb-1">No. Kad Pengenalan (Tanpa Sengkang) <span class="text-rose-500">*</span></label>
-                                <input type="text" id="login-ic" required placeholder="
+                                <input type="text" id="login-ic" required placeholder="contoh: 850412065431" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-brand-600 outline-none">
+                            </div>
+                        </div>
+
+                        <div class="flex justify-end">
+                            <button type="submit" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-brand-700 hover:bg-brand-800 text-white shadow-xs transition">
+                                <i class="fa-solid fa-right-to-bracket mr-1.5"></i> Semak & Buka Rekod Saya
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Borang Suntingan Guru -->
+                <div id="teacher-edit-box" class="hidden bg-white rounded-2xl p-6 shadow-xs border border-slate-200 space-y-5">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-200">
+                        <div>
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-brand-700">Rekod Sah Ditemui</span>
+                            <h3 id="edit-teacher-header" class="font-heading font-bold text-slate-900 text-lg">-</h3>
+                        </div>
+                        <button onclick="logoutTeacher()" class="self-start sm:self-auto px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
+                            <i class="fa-solid fa-arrow-right-from-bracket mr-1"></i> Log Keluar / Semak Rekod Lain
+                        </button>
+                    </div>
+
+                    <div id="teacher-incomplete-warning" class="hidden p-4 rounded-2xl bg-amber-50 border-2 border-amber-400 text-amber-950 text-xs space-y-1.5"></div>
+
+                    <form onsubmit="handleTeacherSave(event)" class="space-y-4">
+                        <input type="hidden" id="edit-id">
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">1. Nama Penuh (Huruf Besar) <span class="text-rose-500">*</span></label>
+                                <input type="text" id="edit-nama" required class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-brand-600 outline-none">
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">2. Link Google Drive Gambar Ukuran Pasport <span class="text-rose-500">*</span></label>
+                                <input type="url" id="edit-gdrive" placeholder="https://drive.google.com/..." class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-brand-600 outline-none">
+                                <p class="text-[11px] text-slate-500 mt-1">Pastikan tetapan akses ditetapkan kepada <em>Anyone with the link</em>.</p>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">3. No. Kad Pengenalan (ID Kekal)</label>
+                                <input type="text" id="edit-ic" readonly class="w-full px-3.5 py-2 text-sm border border-slate-200 bg-slate-100 text-slate-600 rounded-xl cursor-not-allowed">
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">4. No. Telefon Bimbit <span class="text-rose-500">*</span></label>
+                                <input type="tel" id="edit-telefon" required class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-brand-600 outline-none">
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">5. Email DELIMa (ID Log Masuk)</label>
+                                <input type="email" id="edit-delima" readonly class="w-full px-3.5 py-2 text-sm border border-slate-200 bg-slate-100 text-slate-600 rounded-xl cursor-not-allowed">
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">6. Sekolah / Tempat Bertugas Sekarang <span class="text-rose-500">*</span></label>
+                                <select id="edit-sekolah" required class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl bg-white focus:ring-2 focus:ring-brand-600 outline-none"></select>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">7. Kategori Guru / Opsyen Utama <span class="text-rose-500">*</span></label>
+                                <select id="edit-kategori" required class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl bg-white focus:ring-2 focus:ring-brand-600 outline-none">
+                                    <option value="GPI">GPI (Pendidikan Islam)</option>
+                                    <option value="GBA">GBA (Bahasa Arab)</option>
+                                    <option value="Tahfiz">Tahfiz</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">8. Gred Jawatan Semasa (SSPA) <span class="text-rose-500">*</span></label>
+                                <select id="edit-gred" required class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl bg-white focus:ring-2 focus:ring-brand-600 outline-none">
+                                    <option value="DG5">DG5</option>
+                                    <option value="DG6">DG6</option>
+                                    <option value="DG7">DG7</option>
+                                    <option value="DG8">DG8</option>
+                                    <option value="DG9">DG9</option>
+                                    <option value="DG10">DG10</option>
+                                    <option value="DG12">DG12</option>
+                                    <option value="DG13">DG13</option>
+                                    <option value="DG14">DG14</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">9. Opsyen Ikhtisas <span class="text-rose-500">*</span></label>
+                                <input type="text" id="edit-opsyen" required class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-brand-600 outline-none">
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">10. Jawatan Semasa <span class="text-rose-500">*</span></label>
+                                <select id="edit-jawatan" required class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl bg-white focus:ring-2 focus:ring-brand-600 outline-none">
+                                    <optgroup label="Jawatan Pejabat Pendidikan Daerah (PPD)">
+                                        <option value="Pegawai Pendidikan Daerah">Pegawai Pendidikan Daerah</option>
+                                        <option value="Timbalan Pegawai Pendidikan Daerah">Timbalan Pegawai Pendidikan Daerah</option>
+                                        <option value="Penolong Pegawai Pendidikan Daerah">Penolong Pegawai Pendidikan Daerah</option>
+                                    </optgroup>
+                                    <optgroup label="Jawatan di Sekolah">
+                                        <option value="Pengetua">Pengetua</option>
+                                        <option value="Guru Besar">Guru Besar</option>
+                                        <option value="Penolong Kanan Pentadbiran">Penolong Kanan Pentadbiran</option>
+                                        <option value="Penolong Kanan Hal Ehwal Murid">Penolong Kanan Hal Ehwal Murid</option>
+                                        <option value="Penolong Kanan Ko-Kurikulum">Penolong Kanan Ko-Kurikulum</option>
+                                        <option value="Ketua Bidang">Ketua Bidang</option>
+                                        <option value="Ketua Panitia">Ketua Panitia</option>
+                                        <option value="GPI Biasa">GPI Biasa</option>
+                                        <option value="GBA Biasa">GBA Biasa</option>
+                                        <option value="Tahfiz Model Ulul Albab (TMUA)">Tahfiz Model Ulul Albab (TMUA)</option>
+                                    </optgroup>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="pt-2 flex justify-end">
+                            <button type="submit" id="btn-save-teacher" class="px-6 py-2.5 rounded-xl text-sm font-bold bg-brand-700 hover:bg-brand-800 text-white shadow-xs transition">
+                                <i class="fa-solid fa-floppy-disk mr-1.5"></i> Simpan Perubahan Data Saya
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Lapor Bersara / Bertukar Keluar / Berhenti / Meninggal Dunia -->
+                    <div class="pt-5 border-t border-slate-200">
+                        <div class="bg-rose-50/70 border border-rose-200 rounded-2xl p-4 space-y-3">
+                            <div class="flex items-start gap-2.5">
+                                <span class="w-7 h-7 rounded-lg bg-rose-600 text-white flex items-center justify-center text-xs shrink-0 mt-0.5"><i class="fa-solid fa-user-minus"></i></span>
+                                <div>
+                                    <h4 class="font-heading font-bold text-rose-950 text-sm">Lapor Keluar Perkhidmatan / Daerah Bentong</h4>
+                                    <p class="text-xs text-rose-800 mt-0.5">Gunakan ruang ini jika anda atau rakan sejawat <strong>bersara, bertukar keluar dari daerah, berhenti kerja atau meninggal dunia</strong> (Boleh dihantar bila-bila masa tanpa sekatan tarikh).</p>
+                                </div>
+                            </div>
+
+                            <form onsubmit="handleTeacherExitReport(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
+                                <div>
+                                    <label class="block text-xs font-bold text-rose-950 mb-1">Jenis Permohonan <span class="text-rose-600">*</span></label>
+                                    <select id="exit-reason-type" required class="w-full px-3 py-2 text-xs sm:text-sm border border-rose-300 rounded-xl bg-white outline-none focus:ring-2 focus:ring-rose-500">
+                                        <option value="Bersara">Bersara (Wajib / Pilihan)</option>
+                                        <option value="Bertukar Keluar Daerah">Bertukar Keluar Daerah / Negeri</option>
+                                        <option value="Berhenti Kerja">Berhenti Kerja / Meletak Jawatan / Tamat Kontrak</option>
+                                        <option value="Meninggal Dunia">Meninggal Dunia</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-rose-950 mb-1">Tarikh Kuat Kuasa & Tempat Baharu <span class="text-rose-600">*</span></label>
+                                    <input type="text" id="exit-notes" required placeholder="cth: 01/01/2027 - PPD Temerloh / Bersara" class="w-full px-3 py-2 text-xs sm:text-sm border border-rose-300 rounded-xl bg-white outline-none focus:ring-2 focus:ring-rose-500">
+                                </div>
+                                <div>
+                                    <button type="submit" class="w-full px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-rose-600 hover:bg-rose-700 text-white shadow-xs transition">
+                                        <i class="fa-solid fa-paper-plane mr-1.5"></i> Hantar Laporan Keluar
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SUB-TAB PENDAFTARAN GURU / PEGAWAI BAHARU MASUK DAERAH -->
+            <div id="teacher-section-new" class="hidden bg-white rounded-2xl p-6 shadow-xs border border-slate-200 space-y-5">
+                <div class="flex items-start gap-3 pb-4 border-b border-slate-200">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-100 text-brand-800 flex items-center justify-center text-lg shrink-0">
+                        <i class="fa-solid fa-user-plus"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <h3 class="font-heading font-bold text-slate-900 text-lg">Borang Pendaftaran Guru / Pegawai Baharu Masuk Daerah Bentong</h3>
+                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">Dibuka Setiap Hari</span>
+                        </div>
+                        <p class="text-xs text-slate-500 mt-0.5">Khusus untuk guru/pegawai lantikan baharu (posting) atau yang baru berpindah masuk ke <strong>PPD Bentong</strong> atau sekolah di Daerah Bentong.</p>
+                    </div>
+                </div>
+
+                <form onsubmit="handleNewTeacherRegister(event)" class="space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">1. Nama Penuh (Huruf Besar) <span class="text-rose-500">*</span></label>
+                            <input type="text" id="new-nama" required placeholder="CONTOH: USTAZ AHMAD BIN ALI" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-brand-600 outline-none">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">2. Link Google Drive Gambar Ukuran Pasport <span class="text-rose-500">*</span></label>
+                            <input type="url" id="new-gdrive" required placeholder="https://drive.google.com/..." class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-brand-600 outline-none">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">3. No. Kad Pengenalan (Tanpa Sengkang) <span class="text-rose-500">*</span></label>
+                            <input type="text" id="new-ic" required placeholder="Contoh: 950812065123" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-brand-600 outline-none">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">4. No. Telefon Bimbit <span class="text-rose-500">*</span></label>
+                            <input type="tel" id="new-telefon" required placeholder="Contoh: 013-9876543" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-brand-600 outline-none">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">5. Email DELIMa Rasmi <span class="text-rose-500">*</span></label>
+                            <input type="email" id="new-delima" required placeholder="contoh: g-99887766@moe-dl.edu.my" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-brand-600 outline-none">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">6. Sekolah / Tempat Bertugas di Daerah Bentong <span class="text-rose-500">*</span></label>
+                            <select id="new-sekolah" required class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl bg-white focus:ring-2 focus:ring-brand-600 outline-none"></select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">7. Kategori Guru / Opsyen Utama <span class="text-rose-500">*</span></label>
+                            <select id="new-kategori" required class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl bg-white focus:ring-2 focus:ring-brand-600 outline-none">
+                                <option value="GPI">GPI (Pendidikan Islam)</option>
+                                <option value="GBA">GBA (Bahasa Arab)</option>
+                                <option value="Tahfiz">Tahfiz</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">8. Gred Jawatan Semasa (SSPA) <span class="text-rose-500">*</span></label>
+                            <select id="new-gred" required class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl bg-white focus:ring-2 focus:ring-brand-600 outline-none">
+                                <option value="DG9" selected>DG9</option>
+                                <option value="DG5">DG5</option>
+                                <option value="DG6">DG6</option>
+                                <option value="DG7">DG7</option>
+                                <option value="DG8">DG8</option>
+                                <option value="DG10">DG10</option>
+                                <option value="DG12">DG12</option>
+                                <option value="DG13">DG13</option>
+                                <option value="DG14">DG14</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">9. Opsyen Ikhtisas <span class="text-rose-500">*</span></label>
+                            <input type="text" id="new-opsyen" required placeholder="Contoh: Pendidikan Islam / Bahasa Arab / Tahfiz" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-brand-600 outline-none">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">10. Jawatan Semasa <span class="text-rose-500">*</span></label>
+                            <select id="new-jawatan" required class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl bg-white focus:ring-2 focus:ring-brand-600 outline-none">
+                                <optgroup label="Jawatan Pejabat Pendidikan Daerah (PPD)">
+                                    <option value="Pegawai Pendidikan Daerah">Pegawai Pendidikan Daerah</option>
+                                    <option value="Timbalan Pegawai Pendidikan Daerah">Timbalan Pegawai Pendidikan Daerah</option>
+                                    <option value="Penolong Pegawai Pendidikan Daerah">Penolong Pegawai Pendidikan Daerah</option>
+                                </optgroup>
+                                <optgroup label="Jawatan di Sekolah">
+                                    <option value="Pengetua">Pengetua</option>
+                                    <option value="Guru Besar">Guru Besar</option>
+                                    <option value="Penolong Kanan Pentadbiran">Penolong Kanan Pentadbiran</option>
+                                    <option value="Penolong Kanan Hal Ehwal Murid">Penolong Kanan Hal Ehwal Murid</option>
+                                    <option value="Penolong Kanan Ko-Kurikulum">Penolong Kanan Ko-Kurikulum</option>
+                                    <option value="Ketua Bidang">Ketua Bidang</option>
+                                    <option value="Ketua Panitia">Ketua Panitia</option>
+                                    <option value="GPI Biasa" selected>GPI Biasa</option>
+                                    <option value="GBA Biasa">GBA Biasa</option>
+                                    <option value="Tahfiz Model Ulul Albab (TMUA)">Tahfiz Model Ulul Albab (TMUA)</option>
+                                </optgroup>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="pt-2 flex justify-end">
+                        <button type="submit" class="px-6 py-2.5 rounded-xl text-sm font-bold bg-brand-700 hover:bg-brand-800 text-white shadow-xs transition">
+                            <i class="fa-solid fa-paper-plane mr-1.5"></i> Hantar Pendaftaran Baharu
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-4 px-4 text-center text-xs text-slate-500 no-print">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+            <p>© 2026 Unit Pendidikan Islam, Pejabat Pendidikan Daerah Bentong, Pahang Darul Makmur.</p>
+            <p>Sistem Pengurusan Maklumat GPI, GBA & Tahfiz • Skim Perkhidmatan Awam (SSPA)</p>
+        </div>
+    </footer>
+
+    <!-- MODAL 0: LOG MASUK PENTADBIR PPD -->
+    <div id="admin-login-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 no-print">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-9 h-9 rounded-xl bg-brand-700 text-white flex items-center justify-center text-sm">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </span>
+                    <div>
+                        <h3 class="font-heading font-bold text-slate-900 text-base">Akses Pentadbir PPD Bentong</h3>
+                        <p class="text-[11px] text-slate-500">Unit Pendidikan Islam • Kawalan Keselamatan Maklumat</p>
+                    </div>
+                </div>
+                <button onclick="closeAdminLoginModal()" class="text-slate-400 hover:text-slate-700"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+
+            <div id="admin-login-error" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-semibold"></div>
+
+            <form onsubmit="handleAdminLoginSubmit(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Kata Laluan Pentadbir PPD <span class="text-rose-500">*</span></label>
+                    <input type="password" id="admin-password-input" required placeholder="Masukkan kata laluan pentadbir..." class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-brand-600 outline-none">
+                </div>
+
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeAdminLoginModal()" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100">Batal</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl text-xs font-bold bg-brand-700 hover:bg-brand-800 text-white shadow-xs">
+                        <i class="fa-solid fa-unlock mr-1"></i> Masuk Ruang Pentadbir
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 1: SUNTING REKOD GURU OLEH PENTADBIR PPD -->
+    <div id="admin-edit-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 no-print">
+        <div class="bg-white rounded-2xl max-w-2xl w-full p-6 shadow-xl space-y-4 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+                <h3 class="font-heading font-bold text-slate-900 text-lg">Sunting Rekod Guru / Pegawai (Akses Pentadbir PPD)</h3>
+                <button onclick="closeAdminEditModal()" class="text-slate-400 hover:text-slate-700"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <form onsubmit="handleAdminEditSave(event)" class="space-y-4">
+                <input type="hidden" id="admin-edit-id">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-sm">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Nama Penuh</label>
+                        <input type="text" id="admin-edit-nama" required class="w-full px-3 py-2 border border-slate-300 rounded-xl">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Link Google Drive Gambar</label>
+                        <input type="url" id="admin-edit-gdrive" class="w-full px-3 py-2 border border-slate-300 rounded-xl">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">No. Kad Pengenalan</label>
+                        <input type="text" id="admin-edit-ic" required class="w-full px-3 py-2 border border-slate-300 rounded-xl">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">No. Telefon</label>
+                        <input type="text" id="admin-edit-telefon" required class="w-full px-3 py-2 border border-slate-300 rounded-xl">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Email DELIMa</label>
+                        <input type="email" id="admin-edit-delima" required class="w-full px-3 py-2 border border-slate-300 rounded-xl">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Sekolah / Tempat Bertugas</label>
+                        <select id="admin-edit-sekolah" required class="w-full px-3 py-2 border border-slate-300 rounded-xl bg-white"></select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Kategori</label>
+                        <select id="admin-edit-kategori" required class="w-full px-3 py-2 border border-slate-300 rounded-xl bg-white">
+                            <option value="GPI">GPI</option>
+                            <option value="GBA">GBA</option>
+                            <option value="Tahfiz">Tahfiz</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Gred SSPA</label>
+                        <select id="admin-edit-gred" required class="w-full px-3 py-2 border border-slate-300 rounded-xl bg-white">
+                            <option value="DG5">DG5</option>
+                            <option value="DG6">DG6</option>
+                            <option value="DG7">DG7</option>
+                            <option value="DG8">DG8</option>
+                            <option value="DG9">DG9</option>
+                            <option value="DG10">DG10</option>
+                            <option value="DG12">DG12</option>
+                            <option value="DG13">DG13</option>
+                            <option value="DG14">DG14</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Opsyen</label>
+                        <input type="text" id="admin-edit-opsyen" required class="w-full px-3 py-2 border border-slate-300 rounded-xl">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Jawatan</label>
+                        <select id="admin-edit-jawatan" required class="w-full px-3 py-2 border border-slate-300 rounded-xl bg-white">
+                            <optgroup label="Jawatan Pejabat Pendidikan Daerah (PPD)">
+                                <option value="Pegawai Pendidikan Daerah">Pegawai Pendidikan Daerah</option>
+                                <option value="Timbalan Pegawai Pendidikan Daerah">Timbalan Pegawai Pendidikan Daerah</option>
+                                <option value="Penolong Pegawai Pendidikan Daerah">Penolong Pegawai Pendidikan Daerah</option>
+                            </optgroup>
+                            <optgroup label="Jawatan di Sekolah">
+                                <option value="Pengetua">Pengetua</option>
+                                <option value="Guru Besar">Guru Besar</option>
+                                <option value="Penolong Kanan Pentadbiran">Penolong Kanan Pentadbiran</option>
+                                <option value="Penolong Kanan Hal Ehwal Murid">Penolong Kanan Hal Ehwal Murid</option>
+                                <option value="Penolong Kanan Ko-Kurikulum">Penolong Kanan Ko-Kurikulum</option>
+                                <option value="Ketua Bidang">Ketua Bidang</option>
+                                <option value="Ketua Panitia">Ketua Panitia</option>
+                                <option value="GPI Biasa">GPI Biasa</option>
+                                <option value="GBA Biasa">GBA Biasa</option>
+                                <option value="Tahfiz Model Ulul Albab (TMUA)">Tahfiz Model Ulul Albab (TMUA)</option>
+                            </optgroup>
+                        </select>
+                    </div>
+                    <div class="sm:col-span-2">
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Status Rekod</label>
+                        <select id="admin-edit-status" required class="w-full px-3 py-2 border border-slate-300 rounded-xl bg-white">
+                            <option value="Sah / Aktif">Sah / Aktif</option>
+                            <option value="Menunggu Pengesahan PPD">Menunggu Pengesahan PPD</option>
+                            <option value="Arkib - Bersara">Arkib - Bersara (Rekod Statistik Sahaja)</option>
+                            <option value="Arkib - Bertukar Keluar Daerah">Arkib - Bertukar Keluar Daerah (Rekod Statistik Sahaja)</option>
+                            <option value="Arkib - Berhenti Kerja">Arkib - Berhenti Kerja / Tamat Kontrak (Rekod Statistik Sahaja)</option>
+                            <option value="Arkib - Meninggal Dunia">Arkib - Meninggal Dunia (Rekod Statistik Sahaja)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="flex justify-end gap-2 pt-3 border-t border-slate-100">
+                    <button type="button" onclick="closeAdminEditModal()" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100">Batal</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl text-xs font-bold bg-brand-700 hover:bg-brand-800 text-white">Simpan Rekod</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 2: SAMBUNGAN GOOGLE SHEETS, GOOGLE SITES & IMPORT PUKAL -->
+    <div id="cloud-setup-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 no-print">
+        <div class="bg-white rounded-2xl max-w-3xl w-full p-6 shadow-xl space-y-5 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-9 h-9 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center text-base">
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                    </span>
+                    <div>
+                        <h3 class="font-heading font-bold text-slate-900 text-lg">Tetapan Google Sheets, Google Sites & Import Pukal</h3>
+                        <p class="text-xs text-slate-500">Segerakkan pangkalan data ke Google Sheets rasmi PPD Bentong & import senarai guru sedia ada.</p>
+                    </div>
+                </div>
+                <button onclick="closeCloudSetupModal()" class="text-slate-400 hover:text-slate-700"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+
+            <div class="bg-sky-50/70 border border-sky-200 rounded-2xl p-4 space-y-3">
+                <div class="flex items-center justify-between flex-wrap gap-2">
+                    <h4 class="font-heading font-bold text-sky-950 text-sm">A. Pautan Google Sites & Google Apps Script (Pangkalan Data Google Sheets)</h4>
+                    <span id="cloud-sync-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-200 text-slate-700">Mod Simpanan Pelayar (Lokal)</span>
+                </div>
+                <p class="text-xs text-slate-600 leading-relaxed">
+                    Jika anda menggunakan <strong>Google Sites</strong> untuk menyebarkan pautan kepada semua guru di Daerah Bentong, tampalkan URL Web App <strong>Google Apps Script</strong> (<code>.../exec</code>) di bawah supaya setiap kemas kini guru terus tersimpan ke dalam <strong>Google Sheets PPD Bentong</strong> secara masa nyata.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-2">
+                    <input type="url" id="gsheet-webapp-url" placeholder="https://script.google.com/macros/s/AKfycb.../exec" class="flex-1 px-3 py-2 text-xs border border-sky-300 rounded-xl bg-white outline-none focus:ring-2 focus:ring-sky-600">
+                    <button type="button" onclick="saveGoogleSheetWebhook()" class="px-4 py-2 rounded-xl text-xs font-bold bg-sky-700 hover:bg-sky-800 text-white shrink-0">
+                        <i class="fa-solid fa-link mr-1"></i> Simpan & Uji Sambungan
+                    </button>
+                    <button type="button" onclick="syncAllToGoogleSheetsNow()" class="px-4 py-2 rounded-xl text-xs font-bold bg-emerald-700 hover:bg-emerald-800 text-white shrink-0">
+                        <i class="fa-solid fa-rotate mr-1"></i> Segerak Sekarang
+                    </button>
+                </div>
+
+                <details class="text-xs bg-white rounded-xl border border-sky-200 p-3">
+                    <summary class="font-bold text-sky-900 cursor-pointer">Klik di sini untuk salin Kod Google Apps Script (<code>Code.gs</code>) bagi Google Sheets anda</summary>
+                    <pre class="mt-2 p-2.5 bg-slate-900 text-emerald-300 rounded-lg overflow-x-auto text-[10px] leading-relaxed select-all">function doGet(e) {
+  if (e &amp;&amp; e.parameter &amp;&amp; e.parameter.action === 'getData') {
+    return ContentService.createTextOutput(JSON.stringify(getTeachersFromSheet()))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+  if (e &amp;&amp; e.parameter &amp;&amp; e.parameter.action === 'getGMeet') {
+    return ContentService.createTextOutput(JSON.stringify(getGMeetConfigFromSheet()))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+  return HtmlService.createHtmlOutputFromFile('index')
+    .setTitle('Anjung Maklumat GPI, GBA dan Tahfiz PPD Bentong')
+    .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
+}
+
+function getTeachersFromSheet() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sheet = ss.getSheetByName('DataGuru') || ss.getSheets()[0];
+  var rows = sheet.getDataRange().getValues();
+  if (rows.length &lt;= 1) return [];
+  var headers = rows[0];
+  return rows.slice(1).map(function(row) {
+    var obj = {};
+    headers.forEach(function(h, i) { obj[h] = String(row[i] || ''); });
+    return obj;
+  });
+}
+
+function saveTeachersToSheet(list) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sheet = ss.getSheetByName('DataGuru') || ss.getSheets()[0];
+  var headers = ['id','nama','gdrive','ic','telefon','delima','sekolah','kategori','gred','opsyen','jawatan','status','updatedAt'];
+  sheet.clearContents();
+  sheet.appendRow(headers);
+  (list || []).forEach(function(t) {
+    sheet.appendRow(headers.map(function(h) { return t[h] || ''; }));
+  });
+  return { status: 'ok', count: (list || []).length };
+}
+
+function doPost(e) {
+  var payload = JSON.parse(e.postData.contents);
+  var res = saveTeachersToSheet(payload.teachers || []);
+  return ContentService.createTextOutput(JSON.stringify(res))
+    .setMimeType(ContentService.MimeType.JSON);
+}</pre>
+                </details>
+            </div>
+
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3">
+                <h4 class="font-heading font-bold text-slate-900 text-sm">B. Import Pukal Maklumat Guru (Muat Naik CSV / Tampal dari Excel atau Google Sheets)</h4>
+                <p class="text-xs text-slate-600">
+                    Muat naik fail <strong>.CSV</strong> atau salin &amp; tampal baris daripada Excel / Google Sheets mengikut susunan lajur:
+                    <code class="bg-slate-200 px-1.5 py-0.5 rounded text-[11px]">Nama Penuh | Link Google Drive | No. KP | No. Telefon | Email DELIMa | Sekolah | Kategori (GPI/GBA/Tahfiz) | Gred SSPA | Opsyen | Jawatan</code>
+                </p>
+
+                <div class="flex flex-wrap items-center gap-2">
+                    <input type="file" id="bulk-csv-file" accept=".csv,.txt" onchange="handleBulkCSVFile(event)" class="text-xs text-slate-600 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-brand-700 file:text-white hover:file:bg-brand-800 cursor-pointer">
+                    <button type="button" onclick="downloadSampleCSVTemplate()" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white border border-slate-300 hover:bg-slate-100 text-slate-700">
+                        <i class="fa-solid fa-download mr-1"></i> Muat Turun Templat CSV
+                    </button>
+                </div>
+
+                <textarea id="bulk-paste-area" rows="4" placeholder="Atau tampal (Paste) terus baris data dari Excel / Google Sheets di sini..." class="w-full p-3 text-xs font-mono border border-slate-300 rounded-xl bg-white outline-none focus:ring-2 focus:ring-brand-600"></textarea>
+
+                <div class="flex justify-end gap-2">
+                    <button type="button" onclick="processBulkPasteData()" class="px-4 py-2 rounded-xl text-xs font-bold bg-brand-700 hover:bg-brand-800 text-white">
+                        <i class="fa-solid fa-file-import mr-1"></i> Import &amp; Kemas Kini Direktori
+                    </button>
+                </div>
+            </div>
+
+            <div class="bg-amber-50/70 border border-amber-200 rounded-2xl p-4 space-y-2.5">
+                <h4 class="font-heading font-bold text-amber-950 text-sm">C. Tukar Kata Laluan Ruang Pentadbir PPD</h4>
+                <div class="flex flex-col sm:flex-row gap-2">
+                    <input type="password" id="new-admin-pass-input" placeholder="Masukkan kata laluan baharu (minima 6 aksara)..." class="flex-1 px-3 py-2 text-xs border border-amber-300 rounded-xl bg-white outline-none focus:ring-2 focus:ring-amber-600">
+                    <button type="button" onclick="changeAdminPassword()" class="px-4 py-2 rounded-xl text-xs font-bold bg-amber-600 hover:bg-amber-700 text-white shrink-0">
+                        <i class="fa-solid fa-key mr-1"></i> Simpan Kata Laluan Baharu
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 3: PENGESAHAN KESELAMATAN SEBELUM TOLAK / PADAM REKOD -->
+    <div id="confirm-action-modal" class="hidden fixed inset-0 z-50 bg-slate-900/65 backdrop-blur-xs flex items-center justify-center p-4 no-print">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border-2 border-rose-200 space-y-4">
+            <div class="flex items-start gap-3">
+                <span class="w-11 h-11 rounded-2xl bg-rose-100 text-rose-700 flex items-center justify-center text-xl shrink-0">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                </span>
+                <div>
+                    <h3 id="confirm-modal-title" class="font-heading font-bold text-slate-900 text-base">Pengesahan Penolakan / Pemadaman Rekod</h3>
+                    <p id="confirm-modal-message" class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                        Adakah anda pasti mahu menolak pendaftaran ini? Rekod ini akan dipadamkan daripada senarai.
+                    </p>
+                </div>
+            </div>
+            <div class="flex justify-end gap-2.5 pt-3 border-t border-slate-100">
+                <button type="button" onclick="closeConfirmModal()" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
+                    Batal
+                </button>
+                <button type="button" id="confirm-modal-yes-btn" class="px-4 py-2 rounded-xl text-xs font-bold bg-rose-600 hover:bg-rose-700 text-white shadow-xs transition">
+                    <i class="fa-solid fa-trash-can mr-1"></i> Ya, Sahkan Tolak Rekod
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 4: KAWALAN BILIK GOOGLE MEET RASMI PPD BENTONG -->
+    <div id="gmeet-admin-modal" class="hidden fixed inset-0 z-50 bg-slate-900/65 backdrop-blur-xs flex items-center justify-center p-4 no-print">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-blue-200 space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center text-base">
+                        <i class="fa-solid fa-video"></i>
+                    </span>
+                    <div>
+                        <h3 class="font-heading font-bold text-slate-900 text-base">Kawalan Bilik Google Meet Rasmi PPD</h3>
+                        <p class="text-xs text-slate-500">Gunakan pautan tetap yang sama dan aktifkan hanya apabila sesi bermula.</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeGMeetAdminModal()" class="text-slate-400 hover:text-slate-700"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+
+            <div class="space-y-3 text-xs">
+                <div class="bg-blue-50 border border-blue-200 rounded-xl p-3.5 flex items-center justify-between gap-3">
+                    <div>
+                        <div class="font-bold text-blue-950 text-sm">Status Bilik Google Meet di Laman Guru</div>
+                        <div class="text-blue-800 mt-0.5">Tandakan kotak di sebelah kanan untuk mengaktifkan butang masuk guru.</div>
+                    </div>
+                    <label class="inline-flex items-center gap-2 cursor-pointer bg-white px-3 py-2 rounded-xl border border-blue-300 font-extrabold text-blue-950 shrink-0">
+                        <input type="checkbox" id="gmeet-active-checkbox" class="w-4 h-4 rounded text-blue-600">
+                        <span>AKTIFKAN</span>
+                    </label>
+                </div>
+
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1">Pautan Tetap Google Meet PPD Bentong <span class="text-rose-500">*</span></label>
+                    <input type="url" id="gmeet-url-input" placeholder="https://meet.google.com/xxx-yyyy-zzz" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl outline-none focus:ring-2 focus:ring-blue-600">
+                </div>
+
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1">Tajuk Mesyuarat / Taklimat / Bengkel Semasa</label>
+                    <input type="text" id="gmeet-topic-input" placeholder="Contoh: TAKLIMAT PENYELARASAN DATA GPI & GBA DAERAH BENTONG" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl outline-none focus:ring-2 focus:ring-blue-600">
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-100">
+                <button type="button" onclick="openGMeetHostRoom()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-up-right-from-square"></i> Buka Bilik GM Sekarang (Host)
+                </button>
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="closeGMeetAdminModal()" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100">Tutup</button>
+                    <button type="button" onclick="saveGMeetAdminSettings()" class="px-5 py-2 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white shadow-xs">
+                        <i class="fa-solid fa-floppy-disk mr-1"></i> Simpan Tetapan GM
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 5: PUSAT PENJANA LAPORAN & PEMBENTANGAN PINTAR PPD -->
+    <div id="smart-report-modal" class="hidden fixed inset-0 z-50 bg-slate-900/65 backdrop-blur-xs flex items-center justify-center p-4 no-print">
+        <div class="bg-white rounded-2xl max-w-4xl w-full p-6 shadow-2xl space-y-5 max-h-[92vh] overflow-y-auto">
+            <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+                <div class="flex items-center gap-3">
+                    <span class="w-10 h-10 rounded-2xl bg-purple-700 text-white flex items-center justify-center text-base">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    </span>
+                    <div>
+                        <h3 class="font-heading font-bold text-slate-900 text-lg">Pusat Penjana Laporan &amp; Pembentangan Pintar PPD Bentong</h3>
+                        <p class="text-xs text-slate-500">Pilih data mengikut keperluan anda dan jana fail Microsoft Word, Excel, PDF, atau Slaid Pembentangan PowerPoint.</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeSmartReportModal()" class="text-slate-400 hover:text-slate-700"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+
+            <!-- Pilihan Mod Utama -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+                <button type="button" id="rep-tab-table" onclick="switchSmartReportTab('table')" class="px-4 py-3 rounded-xl font-bold bg-purple-700 text-white shadow-xs transition flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-table-columns"></i> 1. Jadual Pilihan Medan (Word / Excel / PDF)
+                </button>
+                <button type="button" id="rep-tab-exec" onclick="switchSmartReportTab('exec')" class="px-4 py-3 rounded-xl font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-chart-pie"></i> 2. Laporan Bergraf &amp; Ulasan (Word / PDF)
+                </button>
+                <button type="button" id="rep-tab-slides" onclick="switchSmartReportTab('slides')" class="px-4 py-3 rounded-xl font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-person-chalkboard"></i> 3. Slaid Pembentangan (PowerPoint / Skrin Penuh)
+                </button>
+            </div>
+
+            <!-- Tetapan Umum Tajuk & Tapisan -->
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 grid grid-cols-1 sm:grid-cols-12 gap-3 text-xs">
+                <div class="sm:col-span-5">
+                    <label class="block font-bold text-slate-700 mb-1">Tajuk Laporan / Pembentangan Rasmi</label>
+                    <input type="text" id="rep-custom-title" value="LAPORAN KEDUDUKAN GURU PENDIDIKAN ISLAM, BAHASA ARAB & TAHFIZ DAERAH BENTONG" class="w-full px-3 py-2 border border-slate-300 rounded-xl bg-white outline-none focus:ring-2 focus:ring-purple-600">
+                </div>
+                <div class="sm:col-span-4">
+                    <label class="block font-bold text-slate-700 mb-1">Kumpulan Rekod Disertakan</label>
+                    <select id="rep-filter-group" onchange="refreshAutoNarrativeText()" class="w-full px-3 py-2 border border-slate-300 rounded-xl bg-white outline-none focus:ring-2 focus:ring-purple-600">
+                        <option value="ACTIVE_ALL">Semua Guru &amp; Pegawai Aktif Sahaja</option>
+                        <option value="GPI">Guru Pendidikan Islam (GPI) Aktif</option>
+                        <option value="GBA">Guru Bahasa Arab (GBA) Aktif</option>
+                        <option value="Tahfiz">Guru Tahfiz Aktif</option>
+                        <option value="SR">Sekolah Rendah (SK &amp; SJK) Aktif</option>
+                        <option value="SM">Sekolah Menengah (SM) Aktif</option>
+                        <option value="PPD">Pegawai PPD Bentong Sahaja</option>
+                        <option value="EXIT">Rekod Keluar (Bersara / Bertukar / Berhenti / Meninggal)</option>
+                        <option value="ALL">Keseluruhan Rekod Dalam Sistem</option>
+                    </select>
+                </div>
+                <div class="sm:col-span-3">
+                    <label class="block font-bold text-slate-700 mb-1">Susun Rekod Mengikut</label>
+                    <select id="rep-sort-by" class="w-full px-3 py-2 border border-slate-300 rounded-xl bg-white outline-none focus:ring-2 focus:ring-purple-600">
+                        <option value="nama_asc">Nama Penuh (A – Z)</option>
+                        <option value="sekolah_asc">Sekolah / Tempat Bertugas (A – Z)</option>
+                        <option value="kod_asc">Kod Sekolah / PPD (A – Z)</option>
+                        <option value="gred_desc">Gred SSPA (DG14 – DG5)</option>
+                        <option value="kategori_asc">Kategori (GPI / GBA / Tahfiz)</option>
+                        <option value="jawatan_asc">Jawatan (A – Z)</option>
+                        <option value="default">Susunan Asal Sistem</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- PANEL MOD 1: JADUAL PILIHAN MEDAN -->
+            <div id="rep-panel-table" class="space-y-4">
+                <div class="bg-purple-50/60 border border-purple-200 rounded-2xl p-4 space-y-3">
+                    <div class="flex items-center justify-between flex-wrap gap-2">
+                        <h4 class="font-heading font-bold text-purple-950 text-xs sm:text-sm"><i class="fa-solid fa-list-check mr-1.5 text-purple-700"></i>Tandakan Maklumat / Lajur Yang Ingin Dikeluarkan Sahaja:</h4>
+                        <div class="flex gap-1.5 text-[11px]">
+                            <button type="button" onclick="toggleAllReportFields(true)" class="px-2.5 py-1 rounded-lg bg-purple-700 text-white font-bold">Pilih Semua</button>
+                            <button type="button" onclick="presetNameAndSchoolOnly()" class="px-2.5 py-1 rounded-lg bg-white border border-purple-300 text-purple-900 font-bold">Nama &amp; Sekolah Sahaja</button>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2 text-xs">
+                        <label class="flex items-center gap-2 bg-white p-2.5 rounded-xl border border-slate-200 cursor-pointer"><input type="checkbox" class="rep-field-cb accent-purple-700" value="nama" checked> <span class="font-semibold">Nama Penuh</span></label>
+                        <label class="flex items-center gap-2 bg-white p-2.5 rounded-xl border border-slate-200 cursor-pointer"><input type="checkbox" class="rep-field-cb accent-purple-700" value="sekolah" checked> <span class="font-semibold">Sekolah / Tempat Bertugas</span></label>
+                        <label class="flex items-center gap-2 bg-white p-2.5 rounded-xl border border-slate-200 cursor-pointer"><input type="checkbox" class="rep-field-cb accent-purple-700" value="kod"> <span class="font-semibold">Kod Sekolah / PPD</span></label>
+                        <label class="flex items-center gap-2 bg-white p-2.5 rounded-xl border border-slate-200 cursor-pointer"><input type="checkbox" class="rep-field-cb accent-purple-700" value="ic"> <span class="font-semibold">No. Kad Pengenalan</span></label>
+                        <label class="flex items-center gap-2 bg-white p-2.5 rounded-xl border border-slate-200 cursor-pointer"><input type="checkbox" class="rep-field-cb accent-purple-700" value="jantina"> <span class="font-semibold">Jantina</span></label>
+                        <label class="flex items-center gap-2 bg-white p-2.5 rounded-xl border border-slate-200 cursor-pointer"><input type="checkbox" class="rep-field-cb accent-purple-700" value="telefon"> <span class="font-semibold">No. Telefon</span></label>
+                        <label class="flex items-center gap-2 bg-white p-2.5 rounded-xl border border-slate-200 cursor-pointer"><input type="checkbox" class="rep-field-cb accent-purple-700" value="delima"> <span class="font-semibold">Email DELIMa</span></label>
+                        <label class="flex items-center gap-2 bg-white p-2.5 rounded-xl border border-slate-200 cursor-pointer"><input type="checkbox" class="rep-field-cb accent-purple-700" value="kategori"> <span class="font-semibold">Kategori (GPI/GBA/Tahfiz)</span></label>
+                        <label class="flex items-center gap-2 bg-white p-2.5 rounded-xl border border-slate-200 cursor-pointer"><input type="checkbox" class="rep-field-cb accent-purple-700" value="gred"> <span class="font-semibold">Gred SSPA</span></label>
+                        <label class="flex items-center gap-2 bg-white p-2.5 rounded-xl border border-slate-200 cursor-pointer"><input type="checkbox" class="rep-field-cb accent-purple-700" value="opsyen"> <span class="font-semibold">Opsyen Ikhtisas</span></label>
+                        <label class="flex items-center gap-2 bg-white p-2.5 rounded-xl border border-slate-200 cursor-pointer"><input type="checkbox" class="rep-field-cb accent-purple-700" value="jawatan"> <span class="font-semibold">Jawatan</span></label>
+                        <label class="flex items-center gap-2 bg-white p-2.5 rounded-xl border border-slate-200 cursor-pointer"><input type="checkbox" class="rep-field-cb accent-purple-700" value="status"> <span class="font-semibold">Status Rekod</span></label>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <button type="button" onclick="generateCustomReportOutput('word', false)" class="px-4 py-3 rounded-xl text-xs font-bold bg-blue-700 hover:bg-blue-800 text-white shadow-xs transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-file-word text-base"></i> Muat Turun MS Word (.doc)
+                    </button>
+                    <button type="button" onclick="generateCustomExcelOutput()" class="px-4 py-3 rounded-xl text-xs font-bold bg-emerald-700 hover:bg-emerald-800 text-white shadow-xs transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-file-excel text-base"></i> Muat Turun MS Excel (.csv)
+                    </button>
+                    <button type="button" onclick="generateCustomReportOutput('pdf', false)" class="px-4 py-3 rounded-xl text-xs font-bold bg-rose-700 hover:bg-rose-800 text-white shadow-xs transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-file-pdf text-base"></i> Cetak / Simpan PDF (Hardcopy)
+                    </button>
+                </div>
+            </div>
+
+            <!-- PANEL MOD 2: LAPORAN EKSEKUTIF BERGRAF & ULASAN NARATIF -->
+            <div id="rep-panel-exec" class="hidden space-y-4">
+                <div class="bg-emerald-50/60 border border-emerald-200 rounded-2xl p-4 space-y-3 text-xs">
+                    <h4 class="font-heading font-bold text-emerald-950 text-sm"><i class="fa-solid fa-chart-column mr-1.5 text-emerald-700"></i>Komponen Laporan Eksekutif Yang Disertakan:</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        <label class="flex items-center gap-2 bg-white p-2.5 rounded-xl border border-emerald-200 cursor-pointer"><input type="checkbox" id="exec-inc-kpi" checked class="accent-emerald-700"> <span class="font-semibold">Jadual Ringkasan Angka &amp; Pecahan Jantina / Jenis Sekolah</span></label>
+                        <label class="flex items-center gap-2 bg-white p-2.5 rounded-xl border border-emerald-200 cursor-pointer"><input type="checkbox" id="exec-inc-charts" checked class="accent-emerald-700"> <span class="font-semibold">Graf Analisis Visual (Kategori, Gred SSPA &amp; Jawatan)</span></label>
+                        <label class="flex items-center gap-2 bg-white p-2.5 rounded-xl border border-emerald-200 cursor-pointer"><input type="checkbox" id="exec-inc-narrative" checked class="accent-emerald-700"> <span class="font-semibold">Teks Ulasan &amp; Huraian Naratif Eksekutif</span></label>
+                        <label class="flex items-center gap-2 bg-white p-2.5 rounded-xl border border-emerald-200 cursor-pointer"><input type="checkbox" id="exec-inc-table" checked class="accent-emerald-700"> <span class="font-semibold">Lampiran Jadual Senarai Guru (Mengikut Lajur Dipilih di Tab 1)</span></label>
+                    </div>
+
+                    <div>
+                        <div class="flex items-center justify-between mb-1">
+                            <label class="font-bold text-slate-700">Teks Penerangan / Ulasan Eksekutif (Dijana Automatik &amp; Boleh Disunting):</label>
+                            <button type="button" onclick="refreshAutoNarrativeText()" class="text-[11px] font-bold text-emerald-800 underline">Jana Semula Ulasan</button>
+                        </div>
+                        <textarea id="rep-narrative-text" rows="5" class="w-full p-3 text-xs border border-slate-300 rounded-xl bg-white leading-relaxed outline-none focus:ring-2 focus:ring-emerald-600"></textarea>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <button type="button" onclick="generateCustomReportOutput('word', true)" class="px-4 py-3 rounded-xl text-xs font-bold bg-blue-700 hover:bg-blue-800 text-white shadow-xs transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-file-word text-base"></i> Muat Turun Laporan Bergraf MS Word (.doc)
+                    </button>
+                    <button type="button" onclick="generateCustomReportOutput('pdf', true)" class="px-4 py-3 rounded-xl text-xs font-bold bg-rose-700 hover:bg-rose-800 text-white shadow-xs transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-file-pdf text-base"></i> Cetak / Simpan PDF Bergraf (Hardcopy)
+                    </button>
+                </div>
+            </div>
+
+            <!-- PANEL MOD 3: SLAID PEMBENTANGAN EKSEKUTIF -->
+            <div id="rep-panel-slides" class="hidden space-y-4">
+                <div class="bg-amber-50/70 border border-amber-200 rounded-2xl p-4 space-y-2 text-xs">
+                    <h4 class="font-heading font-bold text-amber-950 text-sm"><i class="fa-solid fa-display mr-1.5 text-amber-700"></i>Dek Slaid Pembentangan Rasmi Unit Pendidikan Islam PPD Bentong</h4>
+                    <p class="text-slate-700 leading-relaxed">Sistem akan menyusun <strong>5 Slaid Pembentangan Profesional</strong> berlogo PPD Bentong yang merangkumi Muka Hadapan, Rumusan KPI &amp; Jenis Sekolah, Graf Pecahan Kategori, Graf Gred SSPA &amp; Jawatan, serta Kedudukan Guru Bersara/Keluar.</p>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <button type="button" onclick="launchPresentationDeck('screen')" class="px-4 py-3 rounded-xl text-xs font-bold bg-amber-500 hover:bg-amber-600 text-slate-950 shadow-xs transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-play text-base"></i> Buka Slaid Pembentangan Skrin Penuh
+                    </button>
+                    <button type="button" onclick="launchPresentationDeck('ppt')" class="px-4 py-3 rounded-xl text-xs font-bold bg-orange-700 hover:bg-orange-800 text-white shadow-xs transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-file-powerpoint text-base"></i> Muat Turun Fail Slaid PowerPoint (.ppt)
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    </div> <!-- Tamat #main-app-wrapper -->
+
+    <!-- JAVASCRIPT LOGIK SISTEM -->
+    <script>
+        function enterAnjungDashboard() {
+            const landing = document.getElementById('anjung-landing-screen');
+            if (landing) {
+                landing.classList.add('opacity-0', 'pointer-events-none');
+                setTimeout(() => { landing.classList.add('hidden'); }, 500);
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function showAnjungLanding() {
+            const landing = document.getElementById('anjung-landing-screen');
+            if (landing) {
+                landing.classList.remove('hidden', 'opacity-0', 'pointer-events-none');
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleLandingHotspotTip(tipId) {
+            const target = document.getElementById(tipId);
+            if (!target) return;
+            const isHidden = target.classList.contains('hidden');
+            document.querySelectorAll('.landing-tip').forEach(el => el.classList.add('hidden'));
+            if (isHidden) target.classList.remove('hidden');
+        }
+
+        const DEFAULT_PPD_LOGO_SVG = `
+            <svg viewBox="0 0 110 110" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="crestGrad" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#065f46"/>
+                        <stop offset="100%" stop-color="#047857"/>
+                    </linearGradient>
+                </defs>
+                <path d="M55 6 L96 22 L96 56 C96 81 77 98 55 105 C33 98 14 81 14 56 L14 22 Z" fill="url(#crestGrad)" stroke="#d97706" stroke-width="4"/>
+                <path d="M55 13 L89 27 L89 55 C89 76 73 91 55 97 C37 91 21 76 21 55 L21 27 Z" fill="#ffffff" stroke="#065f46" stroke-width="1.5"/>
+                <circle cx="55" cy="34" r="11" fill="#f59e0b"/>
+                <path d="M34 55 Q55 47 76 55 L76 71 Q55 63 34 71 Z" fill="#065f46"/>
+                <line x1="55" y1="51" x2="55" y2="67" stroke="#ffffff" stroke-width="2"/>
+                <rect x="27" y="74" width="56" height="14" rx="4" fill="#1e293b"/>
+                <text x="55" y="84" text-anchor="middle" fill="#fbbf24" font-family="Arial, sans-serif" font-weight="bold" font-size="8.5" letter-spacing="0.5">PPD BENTONG</text>
+            </svg>
+        `;
+
+        const DEFAULT_SIGN_SVG = `
+            <svg viewBox="0 0 240 70" class="w-44 h-12 mx-auto" xmlns="http://www.w3.org/2000/svg">
+                <path d="M24 46 C34 14, 48 14, 44 48 C42 58, 56 26, 68 32 C76 36, 70 48, 82 44 C94 40, 106 20, 114 36 C120 48, 134 38, 148 41 C164 44, 184 39, 212 42" fill="none" stroke="#0f172a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M36 56 C86 52, 146 51, 204 54" fill="none" stroke="#0f172a" stroke-width="1.4" stroke-linecap="round"/>
+            </svg>
+        `;
+
+        const DEFAULT_LOGO_DRIVE_URL = 'https://lh3.googleusercontent.com/d/1sc4P8Nnx-A5D2SRq4iNbakvk4O4WGF3a=w1000';
+        const DEFAULT_SIGN_DRIVE_URL = 'https://lh3.googleusercontent.com/d/1cM4u8H9r3s09oD58zP2p6G7c0_2m3X4y=w800';
+
+        function normalizeDriveImageUrl(url) {
+            if (!url) return '';
+            const trimmed = url.trim();
+            const matchFile = trimmed.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+            if (matchFile && matchFile[1]) return `https://lh3.googleusercontent.com/d/${matchFile[1]}=w1000`;
+            const matchId = trimmed.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+            if (matchId && matchId[1]) return `https://lh3.googleusercontent.com/d/${matchId[1]}=w1000`;
+            return trimmed;
+        }
+
+        function getOfficialLogoData() {
+            return localStorage.getItem('ppd_bentong_logo_data') || DEFAULT_LOGO_DRIVE_URL;
+        }
+
+        function getOfficialSignData() {
+            return localStorage.getItem('ppd_bentong_sign_data') || DEFAULT_SIGN_DRIVE_URL;
+        }
+
+        function getSignScalePercent() {
+            return parseInt(localStorage.getItem('ppd_bentong_sign_scale') || '100', 10);
+        }
+
+        function updateSignScale(val) {
+            localStorage.setItem('ppd_bentong_sign_scale', String(val));
+            const lbl = document.getElementById('sign-scale-label');
+            if (lbl) lbl.textContent = val + '%';
+            renderOfficialAssets();
+        }
+
+        function saveAssetUrl(type) {
+            const inputId = type === 'logo' ? 'url-ppd-logo' : 'url-ppd-sign';
+            const raw = document.getElementById(inputId).value.trim();
+            if (!raw) {
+                showToast('Sila tampal pautan Google Drive gambar terlebih dahulu.', 'warning');
+                return;
+            }
+            const directUrl = normalizeDriveImageUrl(raw);
+            if (type === 'logo') {
+                localStorage.setItem('ppd_bentong_logo_data', directUrl);
+            } else {
+                localStorage.setItem('ppd_bentong_sign_data', directUrl);
+            }
+            renderOfficialAssets();
+            showToast(`Pautan gambar ${type === 'logo' ? 'Logo PPD' : 'Tandatangan PPD'} telah disimpan!`, 'success');
+        }
+
+        function renderOfficialAssets() {
+            const logoSrc = getOfficialLogoData();
+            const signSrc = getOfficialSignData();
+            const signScale = (getSignScalePercent() / 100).toFixed(2);
+
+            document.querySelectorAll('.ppd-logo-slot').forEach(slot => {
+                const hClass = slot.dataset.height || 'h-12';
+                if (logoSrc) {
+                    slot.innerHTML = `<img src="${logoSrc}" alt="Logo PPD Bentong" onerror="this.style.display='none'" class="${hClass} w-auto object-contain">`;
+                } else {
+                    slot.innerHTML = `<div class="w-12 h-12">${DEFAULT_PPD_LOGO_SVG}</div>`;
+                }
+            });
+
+            const signSlot = document.getElementById('prev-cert-sign-slot');
+            if (signSlot) {
+                if (signSrc) {
+                    signSlot.innerHTML = `<img src="${signSrc}" alt="Tandatangan PPD Bentong" onerror="this.style.display='none'" style="transform: scale(${signScale}); transform-origin: bottom center;" class="max-h-12 w-auto object-contain mx-auto mix-blend-multiply">`;
+                } else {
+                    signSlot.innerHTML = `<div style="transform: scale(${signScale}); transform-origin: bottom center;">${DEFAULT_SIGN_SVG}</div>`;
+                }
+            }
+        }
+
+        function handleAssetUpload(event, type) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    const maxDim = type === 'logo' ? 450 : 650;
+                    let w = img.width, h = img.height;
+                    if (w > maxDim || h > maxDim) {
+                        if (w > h) { h = Math.round(h * maxDim / w); w = maxDim; }
+                        else { w = Math.round(w * maxDim / h); h = maxDim; }
+                    }
+                    canvas.width = w;
+                    canvas.height = h;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, w, h);
+                    const dataUrl = canvas.toDataURL('image/png');
+                    if (type === 'logo') {
+                        localStorage.setItem('ppd_bentong_logo_data', dataUrl);
+                        showToast('Logo PPD Bentong berjaya dikemas kini!', 'success');
+                    } else {
+                        localStorage.setItem('ppd_bentong_sign_data', dataUrl);
+                        showToast('Tandatangan PPD Bentong berjaya dikemas kini!', 'success');
+                    }
+                    renderOfficialAssets();
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function resetOfficialAssets() {
+            localStorage.removeItem('ppd_bentong_logo_data');
+            localStorage.removeItem('ppd_bentong_sign_data');
+            localStorage.removeItem('ppd_bentong_sign_scale');
+            const rangeEl = document.getElementById('sign-scale-range');
+            const lblEl = document.getElementById('sign-scale-label');
+            if (rangeEl) rangeEl.value = 100;
+            if (lblEl) lblEl.textContent = '100%';
+            renderOfficialAssets();
+            showToast('Logo dan Tandatangan PPD dikembalikan ke pautan asal.', 'info');
+        }
+
+        function detectGenderFromIC(ic) {
+            const clean = String(ic || '').replace(/[^0-9]/g, '');
+            if (!clean) return 'Tidak Diketahui';
+            const lastDigit = parseInt(clean.charAt(clean.length - 1), 10);
+            if (isNaN(lastDigit)) return 'Tidak Diketahui';
+            return (lastDigit % 2 === 1) ? 'Lelaki' : 'Perempuan';
+        }
+
+        function classifySchoolType(schoolName) {
+            const s = (schoolName || '').toUpperCase().trim();
+            if (s.includes('PPD BENTONG') || s.includes('PEJABAT PENDIDIKAN')) return 'PPD';
+            if (s.startsWith('SJK(C)') || s.includes('SJKC')) return 'SJKC';
+            if (s.startsWith('SJK(T)') || s.includes('SJKT')) return 'SJKT';
+            if (s.startsWith('SM') || s.includes('KOLEJ VOKASIONAL')) return 'SM';
+            return 'SK';
+        }
+
+        const BENTONG_SCHOOL_CODES = {
+            "PPD BENTONG": "M030",
+            "SK TUANKU FATIMAH": "CBA0001",
+            "SK SULAIMAN": "CBA0002",
+            "SK SUNGAI MARONG": "CBA0003",
+            "SK BUKIT PIATU": "CBA0004",
+            "SK KARAK": "CBA0005",
+            "SK SRI LAYANG": "CBA0006",
+            "SK JANDA BAIK": "CBA0007",
+            "SK SUNGAI DUA": "CBA0008",
+            "SK FELDA LURAH BILUT": "CBA0009",
+            "SK (FELDA) MEMPAGA 1": "CBA0010",
+            "SK (FELDA) MEMPAGA 2": "CBA0011",
+            "SK FELDA KG. SERTIK": "CBA0012",
+            "SK (FELDA) CHEMOMOI": "CBA0013",
+            "SK (FELDA) KEMASUL": "CBA0014",
+            "SK (FELDA) SG KEMAHAL": "CBA0015",
+            "SK SIMPANG PELANGAI": "CBA0016",
+            "SK PELANGAI": "CBA0017",
+            "SK LEBU": "CBA0018",
+            "SK LENTANG": "CBA0019",
+            "SK TELEMONG": "CBA0020",
+            "SK JAMBU RIAS": "CBA0021",
+            "SK KAMPUNG SHAFIE": "CBA0022",
+            "SK KUALA REPAS": "CBA0023",
+            "SK BUKIT TINGGI": "CBA0024",
+            "SK SG PERDAK": "CBA0025",
+            "SK (FELDA) LAKUM": "CBA0026",
+            "SK (FELDA) BUKIT DAMAR": "CBA0027",
+            "SK (FELDA) KECAU 1": "CBA0028",
+            "SJK(C) KHAI MUN PAGI": "CBC0021",
+            "SJK(C) KHAI MUN CHAMANG": "CBC0022",
+            "SJK(C) KHAI MUN REPAS": "CBC0023",
+            "SJK(C) PERTING": "CBC0024",
+            "SJK(C) KETARI": "CBC0025",
+            "SJK(C) SUNGAI DUA": "CBC0026",
+            "SJK(C) KARAK": "CBC0027",
+            "SJK(C) TELEMONG": "CBC0028",
+            "SJK(C) MANCHIS": "CBC0029",
+            "SJK(C) BUKIT TINGGI": "CBC0030",
+            "SJK(C) LURAH BILUT": "CBC0031",
+            "SJK(C) SG PENJURING": "CBC0032",
+            "SJK(T) BENTONG": "CBD0033",
+            "SJK(T) KARAK": "CBD0034",
+            "SJK(T) LURAH BILUT": "CBD0035",
+            "SJK(T) LADANG TELEMONG": "CBD0036",
+            "SJK(T) LADANG RENJOK": "CBD0037",
+            "SJK(T) SRI TELEMONG": "CBD0038",
+            "SMK SULAIMAN": "CEA0014",
+            "SMK KETARI": "CEA0015",
+            "SMK BENTONG": "CEA0016",
+            "SMK KARAK": "CEA0017",
+            "SMK KARAK SETIA": "CEA0018",
+            "SMK SERI PELANGAI": "CEA0019",
+            "SMK (FELDA) LURAH BILUT": "CEA0054",
+            "SMK (FELDA) CHEMOMOI": "CEA0056",
+            "SMK(LKTP)KG SERTIK": "CEA0057",
+            "SMK TELEMONG": "CEA0058",
+            "SMK KATHOLIK": "CEB0018",
+            "SMK KHAI MUN": "CEB0019",
+            "SM AGAMA PERSEKUTUAN BENTONG": "CRA0001",
+            "KOLEJ VOKASIONAL TENGKU AMPUAN AFZAN": "CHA0001"
+        };
+
+        function getSchoolCode(schoolName) {
+            const key = (schoolName || '').toUpperCase().trim();
+            return BENTONG_SCHOOL_CODES[key] || '-';
+        }
+
+        const BENTONG_SCHOOLS = Object.keys(BENTONG_SCHOOL_CODES);
+
+        function deduplicateTeachersList(list) {
+            const seenIc = new Set();
+            const seenId = new Set();
+            const result = [];
+            (list || []).forEach(t => {
+                if (!t || !t.nama) return;
+                const cleanIc = String(t.ic || '').replace(/[^0-9]/g, '');
+                if (cleanIc) {
+                    if (seenIc.has(cleanIc)) return;
+                    seenIc.add(cleanIc);
+                } else if (t.id) {
+                    if (seenId.has(t.id)) return;
+                    seenId.add(t.id);
+                }
+                result.push(t);
+            });
+            return result;
+        }
+
+        const INITIAL_TEACHERS = [
+            {
+                id: 'T001',
+                nama: 'HANIFAH BIN VEERANKUTTY, SMP',
+                gdrive: '',
+                ic: '690512065111',
+                telefon: '09-2221148',
+                delima: 'g-10000001@moe-dl.edu.my',
+                sekolah: 'PPD BENTONG',
+                kategori: 'GPI',
+                gred: 'DG14',
+                opsyen: 'Pendidikan Islam',
+                jawatan: 'Pegawai Pendidikan Daerah',
+                status: 'Sah / Aktif',
+                updatedAt: '01/12/2026'
+            },
+            {
+                id: 'T002',
+                nama: 'ZULKIFLI BIN ABDUL RAHMAN',
+                gdrive: '',
+                ic: '760819065223',
+                telefon: '019-9876543',
+                delima: 'g-10000002@moe-dl.edu.my',
+                sekolah: 'PPD BENTONG',
+                kategori: 'GPI',
+                gred: 'DG13',
+                opsyen: 'Pendidikan Islam',
+                jawatan: 'Penolong Pegawai Pendidikan Daerah',
+                status: 'Sah / Aktif',
+                updatedAt: '01/12/2026'
+            }
+        ];
+
+        const DEFAULT_GSHEET_URL = 'https://script.google.com/macros/s/AKfycbwkfQck8J88qQ5i6aD01u7B6lU07234k-B0K_a9m_Z8v7Q1p/exec';
+        const DEFAULT_ADMIN_PASS = 'ppdbentong2026';
+
+        let teachers = [];
+        let isAdminAuthenticated = false;
+        let currentEditTeacherId = null;
+
+        let chartKategoriInstance = null;
+        let chartGredInstance = null;
+        let chartSekolahInstance = null;
+        let chartJawatanInstance = null;
+
+        let attendanceEvents = [];
+        let activeAttendanceEventId = null;
+        let issuedCertificates = [];
+        let selectedCertRecipientKeys = new Set(['T001']);
+        let gmeetConfig = { url: '', topic: '', isActive: false };
+
+        function getTodayFormatted() {
+            const now = new Date();
+            const dd = String(now.getDate()).padStart(2, '0');
+            const mm = String(now.getMonth() + 1).padStart(2, '0');
+            const yyyy = now.getFullYear();
+            return `${dd}/${mm}/${yyyy}`;
+        }
+
+        function isUpdateWindowOpen() {
+            const day = new Date().getDate();
+            return day === 1 || day === 16;
+        }
+
+        function updateTopStatusBanner() {
+            const todayStr = getTodayFormatted();
+            const curEl = document.getElementById('current-date-display');
+            const printDateEl = document.getElementById('print-generated-date');
+            if (curEl) curEl.textContent = todayStr;
+            if (printDateEl) printDateEl.textContent = todayStr;
+
+            const badge = document.getElementById('sim-status-badge');
+            const banner = document.getElementById('date-lock-banner');
+            const isOpen = isUpdateWindowOpen();
+
+            if (badge) {
+                if (isOpen) {
+                    badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
+                    badge.innerHTML = '<i class="fa-solid fa-lock-open"></i> KEMAS KINI DATA DIBUKA HARI INI';
+                } else {
+                    badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40';
+                    badge.innerHTML = '<i class="fa-solid fa-lock"></i> MOD BACA SAHAJA (DIBUKA 1HB & 16HB)';
+                }
+            }
+
+            if (banner) {
+                if (isOpen) {
+                    banner.className = 'p-4 rounded-2xl border bg-emerald-50 border-emerald-300 text-emerald-950 text-xs';
+                    banner.innerHTML = '<i class="fa-solid fa-circle-check text-emerald-700 mr-1.5"></i> <strong>Tingkap Kemas Kini Data Dibuka Hari Ini:</strong> Sila semak dan kemas kini maklumat peribadi serta pautan gambar pasport anda.';
+                } else {
+                    banner.className = 'p-4 rounded-2xl border bg-amber-50 border-amber-300 text-amber-950 text-xs';
+                    banner.innerHTML = '<i class="fa-solid fa-circle-info text-amber-700 mr-1.5"></i> <strong>Makluman Jadual Kemas Kini:</strong> Kemas kini maklumat sedia ada dibuka pada setiap <strong>1 haribulan dan 16 haribulan</strong> sahaja. Namun, anda boleh menyemak rekod anda atau melapor status <strong>Bersara / Keluar Daerah</strong> pada bila-bila masa.';
+                }
+            }
+        }
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            if (!container) return;
+            const toast = document.createElement('div');
+            const colors = {
+                success: 'bg-emerald-900 text-white border-emerald-500',
+                error: 'bg-rose-900 text-white border-rose-500',
+                warning: 'bg-amber-900 text-white border-amber-500',
+                info: 'bg-slate-900 text-white border-sky-500'
+            };
+            const icons = {
+                success: 'fa-circle-check text-emerald-400',
+                error: 'fa-circle-exclamation text-rose-400',
+                warning: 'fa-triangle-exclamation text-amber-400',
+                info: 'fa-circle-info text-sky-400'
+            };
+            toast.className = `${colors[type] || colors.info} border-l-4 px-4 py-3 rounded-xl shadow-lg text-xs flex items-start gap-2.5 transition-all`;
+            toast.innerHTML = `<i class="fa-solid ${icons[type] || icons.info} mt-0.5 text-sm"></i><span class="leading-relaxed">${message}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.classList.add('opacity-0');
+                setTimeout(() => toast.remove(), 400);
+            }, 4200);
+        }
+
+        function openConfirmModal(title, message, yesLabel, onConfirmCallback) {
+            const modal = document.getElementById('confirm-action-modal');
+            document.getElementById('confirm-modal-title').textContent = title;
+            document.getElementById('confirm-modal-message').innerHTML = message;
+            const yesBtn = document.getElementById('confirm-modal-yes-btn');
+            yesBtn.innerHTML = `<i class="fa-solid fa-trash-can mr-1"></i> ${yesLabel}`;
+            yesBtn.onclick = function() {
+                closeConfirmModal();
+                if (typeof onConfirmCallback === 'function') onConfirmCallback();
+            };
+            modal.classList.remove('hidden');
+        }
+
+        function closeConfirmModal() {
+            document.getElementById('confirm-action-modal').classList.add('hidden');
+        }
+
+        function loadLocalState() {
+            try {
+                const rawTeachers = localStorage.getItem('ppd_bentong_teachers_v1');
+                if (rawTeachers) {
+                    const parsed = JSON.parse(rawTeachers);
+                    teachers = Array.isArray(parsed) && parsed.length > 0 ? deduplicateTeachersList(parsed) : [...INITIAL_TEACHERS];
+                } else {
+                    teachers = [...INITIAL_TEACHERS];
+                }
+            } catch (e) {
+                teachers = [...INITIAL_TEACHERS];
+            }
+
+            try {
+                const rawAtt = localStorage.getItem('ppd_bentong_attendance_v1');
+                attendanceEvents = rawAtt ? JSON.parse(rawAtt) : [];
+            } catch (e) {
+                attendanceEvents = [];
+            }
+
+            if (!Array.isArray(attendanceEvents) || attendanceEvents.length === 0) {
+                attendanceEvents = [{
+                    id: 'EVT_' + Date.now(),
+                    category: 'BENGKEL',
+                    title: 'BENGKEL PEMANTAPAN PEDAGOGI & PENYELARASAN DATA GPI, GBA DAN TAHFIZ DAERAH BENTONG',
+                    ref: 'PPDB.UPI.600-3/2/1',
+                    date: getTodayFormatted(),
+                    time: '8.30 PAGI – 4.30 PETANG',
+                    venue: 'DEWAN SEMINAR, PPD BENTONG',
+                    pin: '',
+                    isOpen: true,
+                    attendees: []
+                }];
+            }
+            activeAttendanceEventId = attendanceEvents[0].id;
+
+            try {
+                const rawCerts = localStorage.getItem('ppd_bentong_certs_v1');
+                issuedCertificates = rawCerts ? JSON.parse(rawCerts) : [];
+            } catch (e) {
+                issuedCertificates = [];
+            }
+
+            try {
+                const rawGm = localStorage.getItem('ppd_bentong_gmeet_v1');
+                if (rawGm) gmeetConfig = JSON.parse(rawGm);
+            } catch (e) {}
+        }
+
+        function saveTeachersToStorage() {
+            teachers = deduplicateTeachersList(teachers);
+            localStorage.setItem('ppd_bentong_teachers_v1', JSON.stringify(teachers));
+        }
+
+        function getConfiguredGSheetUrl() {
+            return localStorage.getItem('ppd_bentong_gsheet_url') || DEFAULT_GSHEET_URL;
+        }
+
+        function fetchFromGoogleSheetsIfConfigured(manual = false) {
+            const url = getConfiguredGSheetUrl();
+            if (!url) return;
+            const sep = url.includes('?') ? '&' : '?';
+            fetch(`${url}${sep}action=getData`)
+                .then(res => res.json())
+                .then(data => {
+                    if (Array.isArray(data) && data.length > 0) {
+                        teachers = deduplicateTeachersList(data);
+                        saveTeachersToStorage();
+                        refreshAllViews();
+                        if (manual) showToast(`Berjaya memuat semula ${teachers.length} rekod daripada Google Sheets!`, 'success');
+                    } else if (manual) {
+                        showToast('Google Sheets dihubungkan, tetapi tiada rekod baharu ditemui.', 'info');
+                    }
+                })
+                .catch(() => {
+                    if (manual) showToast('Tidak dapat menghubungi Google Sheets. Menggunakan salinan tempatan.', 'warning');
+                });
+
+            fetch(`${url}${sep}action=getGMeet`)
+                .then(res => res.json())
+                .then(cfg => {
+                    if (cfg && typeof cfg === 'object') {
+                        gmeetConfig = {
+                            url: cfg.url || '',
+                            topic: cfg.topic || '',
+                            isActive: Boolean(cfg.isActive)
+                        };
+                        localStorage.setItem('ppd_bentong_gmeet_v1', JSON.stringify(gmeetConfig));
+                        renderGMeetStatusUI();
+                    }
+                })
+                .catch(() => {});
+        }
+
+        function syncSingleTeacherToGoogleSheets(teacherObj) {
+            const url = getConfiguredGSheetUrl();
+            if (!url) return;
+            fetch(url, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify({ action: 'upsertTeacher', teacher: teacherObj })
+            }).catch(() => {});
+        }
+
+        function deleteSingleTeacherFromGoogleSheets(ic) {
+            const url = getConfiguredGSheetUrl();
+            if (!url) return;
+            fetch(url, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify({ action: 'deleteTeacher', ic: ic })
+            }).catch(() => {});
+        }
+
+        function syncAllToGoogleSheetsNow() {
+            const url = getConfiguredGSheetUrl();
+            if (!url) {
+                showToast('Sila masukkan URL Google Apps Script terlebih dahulu.', 'warning');
+                return;
+            }
+            fetch(url, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify({ teachers: teachers })
+            })
+            .then(() => showToast(`Arahan penyegerakan ${teachers.length} rekod ke Google Sheets telah dihantar!`, 'success'))
+            .catch(() => showToast('Ralat semasa menghantar data ke Google Sheets.', 'error'));
+        }
+
+        function populateSchoolSelects() {
+            const selectIds = ['filter-sekolah', 'edit-sekolah', 'new-sekolah', 'admin-edit-sekolah', 'att-filter-sekolah', 'cert-filter-school'];
+            selectIds.forEach(id => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                const isFilter = id.startsWith('filter-') || id.includes('-filter-');
+                const currentVal = el.value;
+                el.innerHTML = isFilter ? '<option value="">Semua Sekolah & PPD Bentong</option>' : '<option value="">-- Pilih Sekolah / Tempat Bertugas --</option>';
+                BENTONG_SCHOOLS.forEach(sch => {
+                    const code = getSchoolCode(sch);
+                    const opt = document.createElement('option');
+                    opt.value = sch;
+                    opt.textContent = code !== '-' ? `${code} - ${sch}` : sch;
+                    el.appendChild(opt);
+                });
+                if (currentVal) el.value = currentVal;
+            });
+        }
+
+        function switchMainMode(mode) {
+            const viewTeacher = document.getElementById('view-teacher');
+            const viewAdmin = document.getElementById('view-admin');
+            const tabTeacher = document.getElementById('tab-mode-teacher');
+            const tabAdmin = document.getElementById('tab-mode-admin');
+            const logoUploadBtn = document.getElementById('header-logo-upload-btn');
+
+            if (mode === 'admin') {
+                if (!isAdminAuthenticated) {
+                    requestAdminAccess();
+                    return;
+                }
+                viewTeacher.classList.add('hidden');
+                viewAdmin.classList.remove('hidden');
+                tabAdmin.className = 'flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-brand-700 text-white shadow-xs transition';
+                tabTeacher.className = 'flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-200 hover:text-white transition';
+                if (logoUploadBtn) logoUploadBtn.classList.remove('hidden');
+                refreshAllViews();
+            } else {
+                viewAdmin.classList.add('hidden');
+                viewTeacher.classList.remove('hidden');
+                tabTeacher.className = 'flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-brand-700 text-white shadow-xs transition';
+                tabAdmin.className = 'flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-200 hover:text-white transition';
+                if (logoUploadBtn) logoUploadBtn.classList.add('hidden');
+            }
+        }
+
+        function requestAdminAccess() {
+            if (isAdminAuthenticated) {
+                switchMainMode('admin');
+                return;
+            }
+            document.getElementById('admin-login-error').classList.add('hidden');
+            document.getElementById('admin-password-input').value = '';
+            document.getElementById('admin-login-modal').classList.remove('hidden');
+            setTimeout(() => document.getElementById('admin-password-input').focus(), 100);
+        }
+
+        function closeAdminLoginModal() {
+            document.getElementById('admin-login-modal').classList.add('hidden');
+        }
+
+        function handleAdminLoginSubmit(e) {
+            e.preventDefault();
+            const input = document.getElementById('admin-password-input').value.trim();
+            const savedPass = localStorage.getItem('ppd_bentong_admin_pass') || DEFAULT_ADMIN_PASS;
+            if (input === savedPass || input === DEFAULT_ADMIN_PASS) {
+                isAdminAuthenticated = true;
+                const lockIcon = document.getElementById('admin-lock-icon');
+                if (lockIcon) lockIcon.className = 'fa-solid fa-unlock text-amber-300';
+                closeAdminLoginModal();
+                switchMainMode('admin');
+                showToast('Selamat datang ke Ruang Pentadbir PPD Bentong.', 'success');
+            } else {
+                const errBox = document.getElementById('admin-login-error');
+                errBox.textContent = 'Kata laluan tidak sah. Sila cuba semula.';
+                errBox.classList.remove('hidden');
+            }
+        }
+
+        function lockAdminSession() {
+            isAdminAuthenticated = false;
+            const lockIcon = document.getElementById('admin-lock-icon');
+            if (lockIcon) lockIcon.className = 'fa-solid fa-lock';
+            switchMainMode('teacher');
+            showToast('Sesi Pentadbir PPD telah dikunci.', 'info');
+        }
+
+        function changeAdminPassword() {
+            const val = document.getElementById('new-admin-pass-input').value.trim();
+            if (val.length < 6) {
+                showToast('Kata laluan baharu mestilah sekurang-kurangnya 6 aksara.', 'warning');
+                return;
+            }
+            localStorage.setItem('ppd_bentong_admin_pass', val);
+            document.getElementById('new-admin-pass-input').value = '';
+            showToast('Kata laluan Pentadbir PPD berjaya ditukar!', 'success');
+        }
+
+        function switchTeacherSubTab(sub) {
+            const tabs = ['attendance', 'cert', 'update', 'new'];
+            tabs.forEach(t => {
+                const btn = document.getElementById(`subtab-teacher-${t}`);
+                const sec = document.getElementById(`teacher-section-${t}`);
+                if (!btn || !sec) return;
+                if (t === sub) {
+                    btn.className = 'flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-teal-700 text-white shadow-xs transition';
+                    sec.classList.remove('hidden');
+                } else {
+                    btn.className = 'flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition';
+                    sec.classList.add('hidden');
+                }
+            });
+        }
+
+        function handleTeacherLogin(e) {
+            e.preventDefault();
+            const delima = document.getElementById('login-delima').value.trim().toLowerCase();
+            const ic = document.getElementById('login-ic').value.replace(/[^0-9]/g, '');
+            const errBox = document.getElementById('login-error-box');
+
+            const found = teachers.find(t =>
+                String(t.delima || '').trim().toLowerCase() === delima &&
+                String(t.ic || '').replace(/[^0-9]/g, '') === ic
+            );
+
+            if (!found) {
+                errBox.innerHTML = 'Rekod tidak ditemui. Pastikan <strong>Email DELIMa</strong> dan <strong>No. Kad Pengenalan</strong> adalah tepat, atau daftar melalui tab <strong>Daftar Guru Baharu Daerah</strong>.';
+                errBox.classList.remove('hidden');
+                return;
+            }
+
+            errBox.classList.add('hidden');
+            currentEditTeacherId = found.id;
+            document.getElementById('teacher-login-box').classList.add('hidden');
+            document.getElementById('teacher-edit-box').classList.remove('hidden');
+
+            document.getElementById('edit-teacher-header').textContent = `${found.nama} (${found.sekolah || '-'})`;
+            document.getElementById('edit-id').value = found.id;
+            document.getElementById('edit-nama').value = found.nama || '';
+            document.getElementById('edit-gdrive').value = found.gdrive || '';
+            document.getElementById('edit-ic').value = found.ic || '';
+            document.getElementById('edit-telefon').value = found.telefon || '';
+            document.getElementById('edit-delima').value = found.delima || '';
+            document.getElementById('edit-sekolah').value = found.sekolah || '';
+            document.getElementById('edit-kategori').value = found.kategori || 'GPI';
+            document.getElementById('edit-gred').value = found.gred || 'DG9';
+            document.getElementById('edit-opsyen').value = found.opsyen || '';
+            document.getElementById('edit-jawatan').value = found.jawatan || 'GPI Biasa';
+
+            const missingItems = [];
+            if (!found.gdrive || !String(found.gdrive).trim().startsWith('http')) {
+                missingItems.push('Pautan Google Drive Gambar Ukuran Pasport');
+            }
+            if (!found.telefon || !String(found.telefon).trim()) {
+                missingItems.push('No. Telefon Bimbit');
+            }
+            if (!found.opsyen || !String(found.opsyen).trim()) {
+                missingItems.push('Opsyen Ikhtisas');
+            }
+
+            const warnBox = document.getElementById('teacher-incomplete-warning');
+            if (missingItems.length > 0) {
+                warnBox.innerHTML = `
+                    <div class="font-bold text-amber-950 flex items-center gap-1.5">
+                        <i class="fa-solid fa-triangle-exclamation text-amber-600"></i>
+                        <span>Peringatan PPD Bentong: Maklumat Berikut Masih Belum Lengkap</span>
+                    </div>
+                    <p class="leading-relaxed">Rekod anda telah dimasukkan ke dalam sistem oleh Unit Pendidikan Islam PPD Bentong. Sila kemas kini dan lengkapkan: <strong>${missingItems.join(', ')}</strong>.</p>
+                `;
+                warnBox.classList.remove('hidden');
+            } else {
+                warnBox.classList.add('hidden');
+            }
+
+            const canEdit = isUpdateWindowOpen();
+            const saveBtn = document.getElementById('btn-save-teacher');
+            if (saveBtn) {
+                saveBtn.disabled = !canEdit;
+                saveBtn.className = canEdit
+                    ? 'px-6 py-2.5 rounded-xl text-sm font-bold bg-brand-700 hover:bg-brand-800 text-white shadow-xs transition'
+                    : 'px-6 py-2.5 rounded-xl text-sm font-bold bg-slate-300 text-slate-600 cursor-not-allowed';
+            }
+        }
+
+        function logoutTeacher() {
+            currentEditTeacherId = null;
+            document.getElementById('teacher-edit-box').classList.add('hidden');
+            document.getElementById('teacher-login-box').classList.remove('hidden');
+        }
+
+        function handleTeacherSave(e) {
+            e.preventDefault();
+            if (!isUpdateWindowOpen()) {
+                showToast('Kemas kini maklumat sedia ada hanya dibuka pada 1hb dan 16hb setiap bulan.', 'warning');
+                return;
+            }
+            const id = document.getElementById('edit-id').value;
+            const idx = teachers.findIndex(t => t.id === id);
+            if (idx === -1) return;
+
+            teachers[idx] = {
+                ...teachers[idx],
+                nama: document.getElementById('edit-nama').value.trim().toUpperCase(),
+                gdrive: document.getElementById('edit-gdrive').value.trim(),
+                telefon: document.getElementById('edit-telefon').value.trim(),
+                sekolah: document.getElementById('edit-sekolah').value,
+                kategori: document.getElementById('edit-kategori').value,
+                gred: document.getElementById('edit-gred').value,
+                opsyen: document.getElementById('edit-opsyen').value.trim(),
+                jawatan: document.getElementById('edit-jawatan').value,
+                updatedAt: getTodayFormatted()
+            };
+
+            saveTeachersToStorage();
+            syncSingleTeacherToGoogleSheets(teachers[idx]);
+            refreshAllViews();
+            showToast('Perubahan maklumat peribadi anda telah berjaya disimpan!', 'success');
+        }
+
+        function handleTeacherExitReport(e) {
+            e.preventDefault();
+            const id = document.getElementById('edit-id').value;
+            const idx = teachers.findIndex(t => t.id === id);
+            if (idx === -1) return;
+
+            const reason = document.getElementById('exit-reason-type').value;
+            const notes = document.getElementById('exit-notes').value.trim();
+            teachers[idx].status = `Permohonan Keluar - ${reason} (${notes})`;
+            teachers[idx].updatedAt = getTodayFormatted();
+
+            saveTeachersToStorage();
+            syncSingleTeacherToGoogleSheets(teachers[idx]);
+            refreshAllViews();
+            logoutTeacher();
+            showToast(`Laporan (${reason}) telah dihantar kepada Pentadbir PPD Bentong untuk pengesahan.`, 'success');
+        }
+
+        function handleNewTeacherRegister(e) {
+            e.preventDefault();
+            const cleanIc = document.getElementById('new-ic').value.replace(/[^0-9]/g, '');
+            if (cleanIc.length < 12) {
+                showToast('Sila masukkan 12 digit No. Kad Pengenalan tanpa tanda sengkang.', 'warning');
+                return;
+            }
+            const exists = teachers.some(t => String(t.ic || '').replace(/[^0-9]/g, '') === cleanIc);
+            if (exists) {
+                showToast('No. Kad Pengenalan ini sudah berdaftar dalam sistem. Sila guna tab Kemas Kini Data.', 'warning');
+                return;
+            }
+
+            const newObj = {
+                id: 'T' + Date.now().toString().slice(-6),
+                nama: document.getElementById('new-nama').value.trim().toUpperCase(),
+                gdrive: document.getElementById('new-gdrive').value.trim(),
+                ic: cleanIc,
+                telefon: document.getElementById('new-telefon').value.trim(),
+                delima: document.getElementById('new-delima').value.trim().toLowerCase(),
+                sekolah: document.getElementById('new-sekolah').value,
+                kategori: document.getElementById('new-kategori').value,
+                gred: document.getElementById('new-gred').value,
+                opsyen: document.getElementById('new-opsyen').value.trim(),
+                jawatan: document.getElementById('new-jawatan').value,
+                status: 'Menunggu Pengesahan PPD',
+                updatedAt: getTodayFormatted()
+            };
+
+            teachers.unshift(newObj);
+            saveTeachersToStorage();
+            syncSingleTeacherToGoogleSheets(newObj);
+            refreshAllViews();
+            e.target.reset();
+            showToast('Pendaftaran baharu berjaya dihantar! Menunggu pengesahan Pentadbir PPD Bentong.', 'success');
+        }
+
+        function approveTeacher(id) {
+            const idx = teachers.findIndex(t => t.id === id);
+            if (idx === -1) return;
+            teachers[idx].status = 'Sah / Aktif';
+            teachers[idx].updatedAt = getTodayFormatted();
+            saveTeachersToStorage();
+            syncSingleTeacherToGoogleSheets(teachers[idx]);
+            refreshAllViews();
+            showToast(`Rekod ${teachers[idx].nama} telah disahkan aktif!`, 'success');
+        }
+
+        function rejectTeacher(id) {
+            const idx = teachers.findIndex(t => t.id === id);
+            if (idx === -1) return;
+            const target = teachers[idx];
+            openConfirmModal(
+                'Pengesahan Penolakan Pendaftaran',
+                `Adakah anda pasti mahu menolak pendaftaran <strong>${target.nama} (${target.ic})</strong> ini? Rekod ini akan dipadamkan daripada senarai.`,
+                'Ya, Sahkan Tolak Rekod',
+                () => {
+                    teachers = teachers.filter(t => t.id !== id);
+                    saveTeachersToStorage();
+                    deleteSingleTeacherFromGoogleSheets(target.ic);
+                    refreshAllViews();
+                    showToast(`Pendaftaran ${target.nama} telah ditolak dan dipadamkan.`, 'info');
+                }
+            );
+        }
+
+        function archiveTeacherExit(id) {
+            const idx = teachers.findIndex(t => t.id === id);
+            if (idx === -1) return;
+            const st = String(teachers[idx].status || '');
+            let archiveStatus = 'Arkib - Bertukar Keluar Daerah';
+            if (st.includes('Bersara')) archiveStatus = 'Arkib - Bersara';
+            else if (st.includes('Berhenti')) archiveStatus = 'Arkib - Berhenti Kerja';
+            else if (st.includes('Meninggal')) archiveStatus = 'Arkib - Meninggal Dunia';
+
+            teachers[idx].status = archiveStatus;
+            teachers[idx].updatedAt = getTodayFormatted();
+            saveTeachersToStorage();
+            syncSingleTeacherToGoogleSheets(teachers[idx]);
+            refreshAllViews();
+            showToast(`Rekod ${teachers[idx].nama} telah diarkibkan ke statistik keluar perkhidmatan.`, 'success');
+        }
+
+        function deleteTeacherPermanently(id) {
+            const target = teachers.find(t => t.id === id);
+            if (!target) return;
+            openConfirmModal(
+                'Pengesahan Pemadaman Rekod',
+                `Adakah anda pasti mahu memadam rekod <strong>${target.nama} (${target.ic})</strong> secara kekal daripada pangkalan data?`,
+                'Ya, Sahkan Padam Rekod',
+                () => {
+                    teachers = teachers.filter(t => t.id !== id);
+                    saveTeachersToStorage();
+                    deleteSingleTeacherFromGoogleSheets(target.ic);
+                    refreshAllViews();
+                    showToast(`Rekod ${target.nama} telah dipadamkan.`, 'info');
+                }
+            );
+        }
+
+        function openAdminEditModal(id) {
+            const t = teachers.find(item => item.id === id);
+            if (!t) return;
+            document.getElementById('admin-edit-id').value = t.id;
+            document.getElementById('admin-edit-nama').value = t.nama || '';
+            document.getElementById('admin-edit-gdrive').value = t.gdrive || '';
+            document.getElementById('admin-edit-ic').value = t.ic || '';
+            document.getElementById('admin-edit-telefon').value = t.telefon || '';
+            document.getElementById('admin-edit-delima').value = t.delima || '';
+            document.getElementById('admin-edit-sekolah').value = t.sekolah || '';
+            document.getElementById('admin-edit-kategori').value = t.kategori || 'GPI';
+            document.getElementById('admin-edit-gred').value = t.gred || 'DG9';
+            document.getElementById('admin-edit-opsyen').value = t.opsyen || '';
+            document.getElementById('admin-edit-jawatan').value = t.jawatan || 'GPI Biasa';
+            document.getElementById('admin-edit-status').value = t.status || 'Sah / Aktif';
+            document.getElementById('admin-edit-modal').classList.remove('hidden');
+        }
+
+        function closeAdminEditModal() {
+            document.getElementById('admin-edit-modal').classList.add('hidden');
+        }
+
+        function handleAdminEditSave(e) {
+            e.preventDefault();
+            const id = document.getElementById('admin-edit-id').value;
+            const idx = teachers.findIndex(t => t.id === id);
+            if (idx === -1) return;
+
+            teachers[idx] = {
+                ...teachers[idx],
+                nama: document.getElementById('admin-edit-nama').value.trim().toUpperCase(),
+                gdrive: document.getElementById('admin-edit-gdrive').value.trim(),
+                ic: document.getElementById('admin-edit-ic').value.replace(/[^0-9]/g, ''),
+                telefon: document.getElementById('admin-edit-telefon').value.trim(),
+                delima: document.getElementById('admin-edit-delima').value.trim().toLowerCase(),
+                sekolah: document.getElementById('admin-edit-sekolah').value,
+                kategori: document.getElementById('admin-edit-kategori').value,
+                gred: document.getElementById('admin-edit-gred').value,
+                opsyen: document.getElementById('admin-edit-opsyen').value.trim(),
+                jawatan: document.getElementById('admin-edit-jawatan').value,
+                status: document.getElementById('admin-edit-status').value,
+                updatedAt: getTodayFormatted()
+            };
+
+            saveTeachersToStorage();
+            syncSingleTeacherToGoogleSheets(teachers[idx]);
+            closeAdminEditModal();
+            refreshAllViews();
+            showToast('Rekod berjaya dikemas kini oleh Pentadbir PPD!', 'success');
+        }
+
+        function setTxt(id, val) {
+            const el = document.getElementById(id);
+            if (el) el.textContent = val;
+        }
+
+        function renderDetailedStatistics() {
+            const activeList = teachers.filter(t => t.status === 'Sah / Aktif');
+            const newPending = teachers.filter(t => t.status === 'Menunggu Pengesahan PPD');
+
+            const bersaraList = teachers.filter(t => String(t.status || '').includes('Bersara'));
+            const keluarList = teachers.filter(t => String(t.status || '').includes('Bertukar Keluar'));
+            const berhentiList = teachers.filter(t => String(t.status || '').includes('Berhenti Kerja'));
+            const meninggalList = teachers.filter(t => String(t.status || '').includes('Meninggal Dunia'));
+            const totalExitAll = bersaraList.length + keluarList.length + berhentiList.length + meninggalList.length;
+
+            const countLP = (arr) => {
+                let l = 0, p = 0;
+                arr.forEach(item => {
+                    const g = detectGenderFromIC(item.ic);
+                    if (g === 'Lelaki') l++;
+                    else if (g === 'Perempuan') p++;
+                });
+                return { l, p };
+            };
+
+            const activeLP = countLP(activeList);
+            const gpiList = activeList.filter(t => t.kategori === 'GPI');
+            const gbaList = activeList.filter(t => t.kategori === 'GBA');
+            const tahfizList = activeList.filter(t => t.kategori === 'Tahfiz');
+            const gpiLP = countLP(gpiList);
+            const gbaLP = countLP(gbaList);
+            const tahfizLP = countLP(tahfizList);
+
+            const skList = activeList.filter(t => classifySchoolType(t.sekolah) === 'SK');
+            const sjkcList = activeList.filter(t => classifySchoolType(t.sekolah) === 'SJKC');
+            const sjktList = activeList.filter(t => classifySchoolType(t.sekolah) === 'SJKT');
+            const smList = activeList.filter(t => classifySchoolType(t.sekolah) === 'SM');
+            const ppdList = activeList.filter(t => classifySchoolType(t.sekolah) === 'PPD');
+
+            const sjkTotal = sjkcList.length + sjktList.length;
+            const srTotal = skList.length + sjkTotal;
+            const smLP = countLP(smList);
+            const ppdLP = countLP(ppdList);
+
+            const uniqueSchools = new Set(activeList.map(t => t.sekolah).filter(Boolean));
+
+            setTxt('kpi-total', activeList.length);
+            setTxt('kpi-gpi', gpiList.length);
+            setTxt('kpi-gba', gbaList.length);
+            setTxt('kpi-tahfiz', tahfizList.length);
+            setTxt('kpi-schools', uniqueSchools.size);
+            setTxt('kpi-pending', newPending.length + teachers.filter(t => String(t.status || '').startsWith('Permohonan Keluar')).length);
+
+            setTxt('stat-grand-total', teachers.length);
+            setTxt('stat-active-total-badge', activeList.length);
+            setTxt('stat-active-lelaki', activeLP.l);
+            setTxt('stat-active-perempuan', activeLP.p);
+            setTxt('stat-cat-gpi-lp', `${gpiList.length} (${gpiLP.l} L / ${gpiLP.p} P)`);
+            setTxt('stat-cat-gba-lp', `${gbaList.length} (${gbaLP.l} L / ${gbaLP.p} P)`);
+            setTxt('stat-cat-tahfiz-lp', `${tahfizList.length} (${tahfizLP.l} L / ${tahfizLP.p} P)`);
+
+            setTxt('stat-sr-total-badge', srTotal);
+            setTxt('stat-sr-total', `${srTotal} orang`);
+            setTxt('stat-sk-total', `${skList.length} orang`);
+            setTxt('stat-sjk-total', `${sjkTotal} orang`);
+            setTxt('stat-sjkc-total', `${sjkcList.length} orang`);
+            setTxt('stat-sjkt-total', `${sjktList.length} orang`);
+
+            setTxt('stat-sm-ppd-badge', smList.length + ppdList.length);
+            setTxt('stat-sm-total', `${smList.length} orang`);
+            setTxt('stat-sm-lp', `${smLP.l} L / ${smLP.p} P`);
+            setTxt('stat-ppd-total', `${ppdList.length} orang`);
+            setTxt('stat-ppd-lp', `${ppdLP.l} L / ${ppdLP.p} P`);
+            setTxt('stat-new-pending', newPending.length);
+
+            const bersaraLP = countLP(bersaraList);
+            const keluarLP = countLP(keluarList);
+            const berhentiLP = countLP(berhentiList);
+            const meninggalLP = countLP(meninggalList);
+
+            setTxt('stat-exit-all-badge', totalExitAll);
+            setTxt('stat-bersara-total', bersaraList.length);
+            setTxt('stat-bersara-lp', `(${bersaraLP.l} L / ${bersaraLP.p} P)`);
+            setTxt('stat-keluar-total', keluarList.length);
+            setTxt('stat-keluar-lp', `(${keluarLP.l} L / ${keluarLP.p} P)`);
+            setTxt('stat-berhenti-total', berhentiList.length);
+            setTxt('stat-berhenti-lp', `(${berhentiLP.l} L / ${berhentiLP.p} P)`);
+            setTxt('stat-meninggal-total', meninggalList.length);
+            setTxt('stat-meninggal-lp', `(${meninggalLP.l} L / ${meninggalLP.p} P)`);
+        }
+
+        function renderPendingAndExitTables() {
+            const pendingList = teachers.filter(t => t.status === 'Menunggu Pengesahan PPD');
+            const pendingBox = document.getElementById('pending-approvals-box');
+            const pendingBody = document.getElementById('pending-table-body');
+            if (pendingBox && pendingBody) {
+                if (pendingList.length === 0) {
+                    pendingBox.classList.add('hidden');
+                } else {
+                    pendingBox.classList.remove('hidden');
+                    setTxt('pending-badge-count', pendingList.length);
+                    pendingBody.innerHTML = pendingList.map(t => `
+                        <tr class="border-b border-amber-100 text-xs hover:bg-amber-50/40">
+                            <td class="py-2.5 px-3"><div class="font-bold text-slate-900">${t.nama}</div><div class="text-slate-500">${t.delima || '-'}</div></td>
+                            <td class="py-2.5 px-3 font-mono">${t.ic || '-'}<div class="text-slate-500">${t.telefon || '-'}</div></td>
+                            <td class="py-2.5 px-3"><span class="font-bold text-amber-900">${getSchoolCode(t.sekolah)}</span> • ${t.sekolah || '-'}</td>
+                            <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-900 font-bold">${t.kategori}</span> • ${t.gred} • ${t.jawatan}</td>
+                            <td class="py-2.5 px-3">${t.updatedAt || '-'}</td>
+                            <td class="py-2.5 px-3 text-right space-x-1">
+                                <button onclick="approveTeacher('${t.id}')" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold"><i class="fa-solid fa-check mr-1"></i>Sahkan</button>
+                                <button onclick="rejectTeacher('${t.id}')" class="px-2.5 py-1 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-800 font-bold">Tolak</button>
+                            </td>
+                        </tr>
+                    `).join('');
+                }
+            }
+
+            const exitList = teachers.filter(t => String(t.status || '').startsWith('Permohonan Keluar'));
+            const exitBox = document.getElementById('exit-requests-box');
+            const exitBody = document.getElementById('exit-table-body');
+            if (exitBox && exitBody) {
+                if (exitList.length === 0) {
+                    exitBox.classList.add('hidden');
+                } else {
+                    exitBox.classList.remove('hidden');
+                    setTxt('exit-badge-count', exitList.length);
+                    exitBody.innerHTML = exitList.map(t => `
+                        <tr class="border-b border-rose-100 text-xs hover:bg-rose-50/40">
+                            <td class="py-2.5 px-3"><div class="font-bold text-slate-900">${t.nama}</div><div class="font-mono text-slate-500">${t.ic || '-'}</div></td>
+                            <td class="py-2.5 px-3">${t.sekolah || '-'}</td>
+                            <td class="py-2.5 px-3 font-semibold text-rose-900">${t.status}</td>
+                            <td class="py-2.5 px-3">${t.updatedAt || '-'}</td>
+                            <td class="py-2.5 px-3 text-right space-x-1">
+                                <button onclick="archiveTeacherExit('${t.id}')" class="px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-bold">Sahkan &amp; Arkib Statistik</button>
+                                <button onclick="approveTeacher('${t.id}')" class="px-2.5 py-1 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold">Kekal Aktif</button>
+                            </td>
+                        </tr>
+                    `).join('');
+                }
+            }
+        }
+
+        function sortRecordsList(list, sortKey) {
+            const arr = [...list];
+            const gredNum = (g) => parseInt(String(g || '').replace(/[^0-9]/g, ''), 10) || 0;
+            switch (sortKey) {
+                case 'nama_asc': return arr.sort((a, b) => (a.nama || '').localeCompare(b.nama || ''));
+                case 'nama_desc': return arr.sort((a, b) => (b.nama || '').localeCompare(a.nama || ''));
+                case 'sekolah_asc': return arr.sort((a, b) => (a.sekolah || '').localeCompare(b.sekolah || '') || (a.nama || '').localeCompare(b.nama || ''));
+                case 'sekolah_desc': return arr.sort((a, b) => (b.sekolah || '').localeCompare(a.sekolah || ''));
+                case 'kod_asc': return arr.sort((a, b) => getSchoolCode(a.sekolah).localeCompare(getSchoolCode(b.sekolah)));
+                case 'gred_desc': return arr.sort((a, b) => gredNum(b.gred) - gredNum(a.gred));
+                case 'gred_asc': return arr.sort((a, b) => gredNum(a.gred) - gredNum(b.gred));
+                case 'kategori_asc': return arr.sort((a, b) => (a.kategori || '').localeCompare(b.kategori || ''));
+                case 'jawatan_asc': return arr.sort((a, b) => (a.jawatan || '').localeCompare(b.jawatan || ''));
+                case 'status_asc': return arr.sort((a, b) => (a.status || '').localeCompare(b.status || ''));
+                default: return arr;
+            }
+        }
+
+        function toggleColumnSort(col) {
+            const sel = document.getElementById('sort-directory');
+            if (!sel) return;
+            const map = {
+                nama: ['nama_asc', 'nama_desc'],
+                ic: ['nama_asc', 'nama_desc'],
+                sekolah: ['sekolah_asc', 'sekolah_desc'],
+                gred: ['gred_desc', 'gred_asc'],
+                jawatan: ['jawatan_asc', 'nama_asc'],
+                status: ['status_asc', 'nama_asc']
+            };
+            const pair = map[col] || ['nama_asc', 'nama_desc'];
+            sel.value = (sel.value === pair[0]) ? pair[1] : pair[0];
+            renderDirectoryTable();
+        }
+
+        function resetDirectoryFilters() {
+            document.getElementById('search-input').value = '';
+            document.getElementById('filter-kategori').value = '';
+            document.getElementById('filter-gred').value = '';
+            document.getElementById('filter-jawatan').value = '';
+            document.getElementById('filter-sekolah').value = '';
+            document.getElementById('sort-directory').value = 'default';
+            renderDirectoryTable();
+        }
+
+        function renderDirectoryTable() {
+            const q = (document.getElementById('search-input')?.value || '').toLowerCase().trim();
+            const fKat = document.getElementById('filter-kategori')?.value || '';
+            const fGred = document.getElementById('filter-gred')?.value || '';
+            const fJaw = document.getElementById('filter-jawatan')?.value || '';
+            const fSch = document.getElementById('filter-sekolah')?.value || '';
+            const sortVal = document.getElementById('sort-directory')?.value || 'default';
+
+            let filtered = teachers.filter(t => {
+                if (fKat && t.kategori !== fKat) return false;
+                if (fGred && t.gred !== fGred) return false;
+                if (fJaw && t.jawatan !== fJaw) return false;
+                if (fSch && t.sekolah !== fSch) return false;
+                if (q) {
+                    const hay = `${t.nama} ${t.ic} ${t.delima} ${t.sekolah} ${t.opsyen} ${t.jawatan}`.toLowerCase();
+                    if (!hay.includes(q)) return false;
+                }
+                return true;
+            });
+
+            filtered = sortRecordsList(filtered, sortVal);
+            setTxt('directory-count-label', `Memaparkan ${filtered.length} daripada ${teachers.length} rekod`);
+
+            const tbody = document.getElementById('directory-table-body');
+            if (!tbody) return;
+
+            tbody.innerHTML = filtered.map((t, idx) => {
+                const gender = detectGenderFromIC(t.ic);
+                const code = getSchoolCode(t.sekolah);
+                const hasImg = t.gdrive && String(t.gdrive).trim().startsWith('http');
+                const imgThumb = hasImg
+                    ? `<a href="${t.gdrive}" target="_blank" title="Lihat Gambar Google Drive" class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 hover:bg-emerald-200"><i class="fa-solid fa-image"></i></a>`
+                    : `<span title="Tiada Gambar" class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 text-[9px] font-bold shrink-0">Tiada Gambar</span>`;
+
+                const statusBadge = t.status === 'Sah / Aktif'
+                    ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">Aktif</span>`
+                    : `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-900">${t.status}</span>`;
+
+                return `
+                    <tr class="border-b border-slate-100 text-xs hover:bg-slate-50/80">
+                        <td class="py-2.5 px-3 font-semibold text-slate-500">${idx + 1}</td>
+                        <td class="py-2.5 px-3">
+                            <div class="flex items-center gap-2">
+                                ${imgThumb}
+                                <div>
+                                    <div class="font-bold text-slate-900">${t.nama || '-'}</div>
+                                    <div class="text-[11px] text-slate-500">${t.delima || '-'}</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="py-2.5 px-3 font-mono">
+                            <div class="text-slate-800">${t.ic || '-'}</div>
+                            <div class="text-[10px] text-slate-500 font-sans">${gender}</div>
+                        </td>
+                        <td class="py-2.5 px-3">${t.telefon || '<span class="text-amber-600 italic">Tiada</span>'}</td>
+                        <td class="py-2.5 px-3">
+                            <span class="font-bold text-brand-800">${code}</span> • <span class="font-semibold text-slate-800">${t.sekolah || '-'}</span>
+                        </td>
+                        <td class="py-2.5 px-3">
+                            <span class="px-1.5 py-0.5 rounded bg-slate-100 font-bold text-slate-800">${t.kategori || '-'}</span> • <strong>${t.gred || '-'}</strong>
+                            <div class="text-[11px] text-slate-500">${t.opsyen || '-'}</div>
+                        </td>
+                        <td class="py-2.5 px-3 font-medium text-slate-800">${t.jawatan || '-'}</td>
+                        <td class="py-2.5 px-3">${statusBadge}</td>
+                        <td class="py-2.5 px-3 text-right whitespace-nowrap space-x-1 no-print">
+                            <button onclick="openAdminEditModal('${t.id}')" title="Sunting Rekod" class="p-1.5 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-700"><i class="fa-solid fa-pen-to-square"></i></button>
+                            <button onclick="deleteTeacherPermanently('${t.id}')" title="Padam Rekod" class="p-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700"><i class="fa-solid fa-trash-can"></i></button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function renderCharts() {
+            const activeList = teachers.filter(t => t.status === 'Sah / Aktif');
+            if (typeof Chart === 'undefined') return;
+
+            const katCounts = {
+                GPI: activeList.filter(t => t.kategori === 'GPI').length,
+                GBA: activeList.filter(t => t.kategori === 'GBA').length,
+                Tahfiz: activeList.filter(t => t.kategori === 'Tahfiz').length
+            };
+
+            const ctxKat = document.getElementById('chartKategori');
+            if (ctxKat) {
+                if (chartKategoriInstance) chartKategoriInstance.destroy();
+                chartKategoriInstance = new Chart(ctxKat, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['GPI', 'GBA', 'Tahfiz'],
+                        datasets: [{
+                            data: [katCounts.GPI, katCounts.GBA, katCounts.Tahfiz],
+                            backgroundColor: ['#059669', '#0284c7', '#7c3aed']
+                        }]
+                    },
+                    options: { responsive: true, maintainAspectRatio: false }
+                });
+            }
+
+            const gredLabels = ['DG5', 'DG6', 'DG7', 'DG8', 'DG9', 'DG10', 'DG12', 'DG13', 'DG14'];
+            const gredCounts = gredLabels.map(g => activeList.filter(t => t.gred === g).length);
+            const gredSummaryEl = document.getElementById('gred-summary-list');
+            if (gredSummaryEl) {
+                gredSummaryEl.innerHTML = gredLabels.map((g, i) => `
+                    <div class="flex items-center justify-between text-xs bg-slate-50 px-2.5 py-1 rounded-lg border border-slate-100">
+                        <span class="font-bold text-slate-700">${g}</span>
+                        <span class="font-extrabold text-brand-800">${gredCounts[i]} orang</span>
+                    </div>
+                `).join('');
+            }
+
+            const ctxGred = document.getElementById('chartGred');
+            if (ctxGred) {
+                if (chartGredInstance) chartGredInstance.destroy();
+                chartGredInstance = new Chart(ctxGred, {
+                    type: 'bar',
+                    data: {
+                        labels: gredLabels,
+                        datasets: [{
+                            label: 'Bilangan Guru/Pegawai',
+                            data: gredCounts,
+                            backgroundColor: '#047857',
+                            borderRadius: 6
+                        }]
+                    },
+                    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
+                });
+            }
+
+            const schMap = {};
+            activeList.forEach(t => {
+                if (!t.sekolah) return;
+                schMap[t.sekolah] = (schMap[t.sekolah] || 0) + 1;
+            });
+            const schEntries = Object.entries(schMap).sort((a, b) => b[1] - a[1]).slice(0, 15);
+            const ctxSch = document.getElementById('chartSekolah');
+            if (ctxSch) {
+                if (chartSekolahInstance) chartSekolahInstance.destroy();
+                chartSekolahInstance = new Chart(ctxSch, {
+                    type: 'bar',
+                    data: {
+                        labels: schEntries.map(e => e[0]),
+                        datasets: [{
+                            label: 'Bilangan Aktif',
+                            data: schEntries.map(e => e[1]),
+                            backgroundColor: '#0d9488',
+                            borderRadius: 6
+                        }]
+                    },
+                    options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
+                });
+            }
+
+            const jawMap = {};
+            activeList.forEach(t => {
+                if (!t.jawatan) return;
+                jawMap[t.jawatan] = (jawMap[t.jawatan] || 0) + 1;
+            });
+            const jawEntries = Object.entries(jawMap).sort((a, b) => b[1] - a[1]);
+            const ctxJaw = document.getElementById('chartJawatan');
+            if (ctxJaw) {
+                if (chartJawatanInstance) chartJawatanInstance.destroy();
+                chartJawatanInstance = new Chart(ctxJaw, {
+                    type: 'bar',
+                    data: {
+                        labels: jawEntries.map(e => e[0]),
+                        datasets: [{
+                            label: 'Bilangan',
+                            data: jawEntries.map(e => e[1]),
+                            backgroundColor: '#d97706',
+                            borderRadius: 6
+                        }]
+                    },
+                    options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
+                });
+            }
+        }
+
+        function exportToCSV() {
+            const headers = ['Bil', 'Nama Penuh', 'No. KP', 'Jantina', 'No. Telefon', 'Email DELIMa', 'Kod Sekolah', 'Sekolah / Tempat Bertugas', 'Kategori', 'Gred SSPA', 'Opsyen', 'Jawatan', 'Status'];
+            const rows = teachers.map((t, i) => [
+                i + 1, t.nama, t.ic, detectGenderFromIC(t.ic), t.telefon, t.delima, getSchoolCode(t.sekolah), t.sekolah, t.kategori, t.gred, t.opsyen, t.jawatan, t.status
+            ]);
+            const csv = [headers, ...rows].map(r => r.map(v => `"${String(v || '').replace(/"/g, '""')}"`).join(',')).join('\n');
+            const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = `Direktori_GPI_GBA_Tahfiz_PPD_Bentong_${getTodayFormatted().replace(/\//g, '-')}.csv`;
+            link.click();
+        }
+
+        function printAdminReport() {
+            window.print();
+        }
+
+        /* ========================================================= */
+        /* KAWALAN BILIK GOOGLE MEET RASMI PPD BENTONG               */
+        /* ========================================================= */
+        function renderGMeetStatusUI() {
+            const adminBadge = document.getElementById('admin-gmeet-btn-status');
+            if (adminBadge) adminBadge.textContent = gmeetConfig.isActive ? 'DIBUKA' : 'TUTUP';
+
+            const iconBox = document.getElementById('teacher-gmeet-icon-box');
+            const statusBadge = document.getElementById('teacher-gmeet-status-badge');
+            const topicText = document.getElementById('teacher-gmeet-topic-text');
+            const joinBtn = document.getElementById('btn-teacher-join-gmeet');
+
+            if (!joinBtn) return;
+
+            if (gmeetConfig.isActive && gmeetConfig.url) {
+                if (iconBox) iconBox.className = 'w-10 h-10 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center text-lg shrink-0';
+                if (iconBox) iconBox.innerHTML = '<i class="fa-solid fa-video"></i>';
+                if (statusBadge) {
+                    statusBadge.className = 'px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-300';
+                    statusBadge.textContent = 'SEDANG BERLANGSUNG (DIBUKA)';
+                }
+                if (topicText) {
+                    topicText.textContent = gmeetConfig.topic || 'Sesi Mesyuarat / Taklimat Dalam Talian Unit Pendidikan Islam PPD Bentong sedang dibuka.';
+                }
+                joinBtn.disabled = false;
+                joinBtn.className = 'w-full sm:w-auto px-4 py-2.5 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white shadow-xs transition flex items-center justify-center gap-2 shrink-0 cursor-pointer';
+                joinBtn.innerHTML = '<i class="fa-solid fa-video"></i> <span>Sertai Google Meet PPD Sekarang</span>';
+            } else {
+                if (iconBox) iconBox.className = 'w-10 h-10 rounded-xl bg-slate-100 text-slate-500 flex items-center justify-center text-lg shrink-0';
+                if (iconBox) iconBox.innerHTML = '<i class="fa-solid fa-video-slash"></i>';
+                if (statusBadge) {
+                    statusBadge.className = 'px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-slate-100 text-slate-600 border border-slate-300';
+                    statusBadge.textContent = 'BELUM DIAKTIFKAN';
+                }
+                if (topicText) {
+                    topicText.textContent = 'Pautan Google Meet hanya akan diaktifkan semasa mesyuarat, taklimat atau bengkel dalam talian berlangsung.';
+                }
+                joinBtn.disabled = true;
+                joinBtn.className = 'w-full sm:w-auto px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-200 text-slate-500 cursor-not-allowed transition flex items-center justify-center gap-2 shrink-0';
+                joinBtn.innerHTML = '<i class="fa-solid fa-lock"></i> <span>Menunggu Pengaktifan PPD</span>';
+            }
+        }
+
+        function openGMeetAdminModal() {
+            document.getElementById('gmeet-active-checkbox').checked = Boolean(gmeetConfig.isActive);
+            document.getElementById('gmeet-url-input').value = gmeetConfig.url || '';
+            document.getElementById('gmeet-topic-input').value = gmeetConfig.topic || '';
+            document.getElementById('gmeet-admin-modal').classList.remove('hidden');
+        }
+
+        function closeGMeetAdminModal() {
+            document.getElementById('gmeet-admin-modal').classList.add('hidden');
+        }
+
+        function saveGMeetAdminSettings() {
+            const url = document.getElementById('gmeet-url-input').value.trim();
+            const topic = document.getElementById('gmeet-topic-input').value.trim();
+            const isActive = document.getElementById('gmeet-active-checkbox').checked;
+
+            if (isActive && !url) {
+                showToast('Sila masukkan pautan Google Meet terlebih dahulu sebelum mengaktifkannya.', 'warning');
+                return;
+            }
+
+            gmeetConfig = { url, topic, isActive };
+            localStorage.setItem('ppd_bentong_gmeet_v1', JSON.stringify(gmeetConfig));
+            renderGMeetStatusUI();
+            closeGMeetAdminModal();
+
+            const sheetUrl = getConfiguredGSheetUrl();
+            if (sheetUrl) {
+                fetch(sheetUrl, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({ gmeetConfig: gmeetConfig })
+                }).catch(() => {});
+            }
+
+            showToast(isActive ? 'Bilik Google Meet PPD Bentong kini DIAKTIFKAN untuk semua guru!' : 'Bilik Google Meet PPD Bentong telah DITUTUP.', 'success');
+        }
+
+        function openGMeetHostRoom() {
+            const url = document.getElementById('gmeet-url-input').value.trim() || gmeetConfig.url;
+            if (!url) {
+                showToast('Sila masukkan pautan Google Meet terlebih dahulu.', 'warning');
+                return;
+            }
+            window.open(url, '_blank');
+        }
+
+        function joinOfficialGoogleMeet() {
+            if (!gmeetConfig.isActive || !gmeetConfig.url) {
+                showToast('Bilik Google Meet belum diaktifkan oleh pihak PPD Bentong.', 'warning');
+                return;
+            }
+            window.open(gmeetConfig.url, '_blank');
+        }
+
+        /* ========================================================= */
+        /* MODUL KEHADIRAN KURSUS & PENJANA SIJIL                    */
+        /* ========================================================= */
+        function scrollToAttendanceSection() {
+            document.getElementById('attendance-admin-section')?.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function scrollToESijilSection() {
+            document.getElementById('esijil-admin-section')?.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function getActiveAttendanceEvent() {
+            return attendanceEvents.find(e => e.id === activeAttendanceEventId) || attendanceEvents[0];
+        }
+
+        function saveAttendanceEventsLocal() {
+            localStorage.setItem('ppd_bentong_attendance_v1', JSON.stringify(attendanceEvents));
+        }
+
+        function renderAttendanceAdminUI() {
+            const sel = document.getElementById('att-event-selector');
+            if (sel) {
+                sel.innerHTML = attendanceEvents.map(ev => `<option value="${ev.id}">[${ev.isOpen ? 'DIBUKA' : 'TUTUP'}] ${ev.title}</option>`).join('');
+                sel.value = activeAttendanceEventId;
+            }
+            const ev = getActiveAttendanceEvent();
+            if (!ev) return;
+
+            document.getElementById('att-event-is-open').checked = Boolean(ev.isOpen);
+            const pill = document.getElementById('att-status-pill');
+            if (pill) {
+                pill.textContent = ev.isOpen ? 'DIBUKA' : 'DITUTUP';
+                pill.className = ev.isOpen
+                    ? 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800'
+                    : 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-200 text-slate-700';
+            }
+            document.getElementById('att-event-category').value = ev.category || 'BENGKEL';
+            document.getElementById('att-event-title').value = ev.title || '';
+            document.getElementById('att-event-pin').value = ev.pin || '';
+            document.getElementById('att-event-ref').value = ev.ref || 'PPDB.UPI.600-3/2/1';
+            document.getElementById('att-event-date').value = ev.date || '';
+            document.getElementById('att-event-time').value = ev.time || '';
+            document.getElementById('att-event-venue').value = ev.venue || '';
+
+            const attendees = ev.attendees || [];
+            setTxt('att-count-total', attendees.length);
+            setTxt('att-count-gpi', attendees.filter(a => a.kategori === 'GPI').length);
+            setTxt('att-count-gba', attendees.filter(a => a.kategori === 'GBA').length);
+            setTxt('att-count-tahfiz', attendees.filter(a => a.kategori === 'Tahfiz').length);
+            setTxt('att-count-guest', attendees.filter(a => a.isGuest).length);
+            setTxt('att-btn-cert-count', attendees.length);
+            setTxt('att-present-pill', attendees.length);
+
+            const prevList = document.getElementById('att-present-preview-list');
+            if (prevList) {
+                prevList.innerHTML = attendees.length === 0
+                    ? '<div class="p-4 text-center text-slate-400">Belum ada peserta direkodkan hadir.</div>'
+                    : attendees.map((a, i) => `
+                        <div class="p-2.5 flex items-center justify-between gap-2">
+                            <div>
+                                <div class="font-bold text-slate-800">${i + 1}. ${a.nama}</div>
+                                <div class="text-[11px] text-slate-500">${a.sekolah || '-'} • ${a.peranan || a.kategori || '-'}</div>
+                            </div>
+                            <button type="button" onclick="removeAttendee('${a.ic}')" class="text-rose-600 hover:text-rose-800 px-2 py-1"><i class="fa-solid fa-xmark"></i></button>
+                        </div>
+                    `).join('');
+            }
+
+            renderAttendanceChecklist();
+            renderTeacherAttendanceSelector();
+        }
+
+        function switchAttendanceEvent(id) {
+            activeAttendanceEventId = id;
+            renderAttendanceAdminUI();
+        }
+
+        function saveCurrentAttendanceMeta() {
+            const ev = getActiveAttendanceEvent();
+            if (!ev) return;
+            ev.isOpen = document.getElementById('att-event-is-open').checked;
+            ev.category = document.getElementById('att-event-category').value;
+            ev.title = document.getElementById('att-event-title').value.trim().toUpperCase();
+            ev.pin = document.getElementById('att-event-pin').value.trim();
+            ev.ref = document.getElementById('att-event-ref').value.trim();
+            ev.date = document.getElementById('att-event-date').value.trim().toUpperCase();
+            ev.time = document.getElementById('att-event-time').value.trim().toUpperCase();
+            ev.venue = document.getElementById('att-event-venue').value.trim().toUpperCase();
+            saveAttendanceEventsLocal();
+            renderAttendanceAdminUI();
+        }
+
+        function createNewAttendanceEvent() {
+            const newEv = {
+                id: 'EVT_' + Date.now(),
+                category: 'BENGKEL',
+                title: 'PROGRAM / BENGKEL BAHARU UNIT PENDIDIKAN ISLAM PPD BENTONG',
+                ref: 'PPDB.UPI.600-3/2/1',
+                date: getTodayFormatted(),
+                time: '8.30 PAGI – 4.30 PETANG',
+                venue: 'DEWAN SEMINAR, PPD BENTONG',
+                pin: '',
+                isOpen: true,
+                attendees: []
+            };
+            attendanceEvents.unshift(newEv);
+            activeAttendanceEventId = newEv.id;
+            saveAttendanceEventsLocal();
+            renderAttendanceAdminUI();
+            showToast('Sesi program baharu telah dicipta!', 'success');
+        }
+
+        function deleteCurrentAttendanceEvent() {
+            if (attendanceEvents.length <= 1) {
+                showToast('Sekurang-kurangnya satu sesi program perlu dikekalkan.', 'warning');
+                return;
+            }
+            const ev = getActiveAttendanceEvent();
+            openConfirmModal(
+                'Padam Sesi Kehadiran',
+                `Adakah anda pasti mahu memadam sesi <strong>${ev.title}</strong>?`,
+                'Ya, Padam Sesi',
+                () => {
+                    attendanceEvents = attendanceEvents.filter(e => e.id !== ev.id);
+                    activeAttendanceEventId = attendanceEvents[0].id;
+                    saveAttendanceEventsLocal();
+                    renderAttendanceAdminUI();
+                    showToast('Sesi kehadiran telah dipadamkan.', 'info');
+                }
+            );
+        }
+
+        function renderAttendanceChecklist() {
+            const ev = getActiveAttendanceEvent();
+            const container = document.getElementById('att-teacher-checklist');
+            if (!ev || !container) return;
+
+            const q = (document.getElementById('att-search-input')?.value || '').toLowerCase().trim();
+            const fKat = document.getElementById('att-filter-kategori')?.value || '';
+            const fSch = document.getElementById('att-filter-sekolah')?.value || '';
+
+            const activeTeachers = teachers.filter(t => t.status === 'Sah / Aktif').filter(t => {
+                if (fKat && t.kategori !== fKat) return false;
+                if (fSch && t.sekolah !== fSch) return false;
+                if (q && !`${t.nama} ${t.ic}`.toLowerCase().includes(q)) return false;
+                return true;
+            });
+
+            const presentIcs = new Set((ev.attendees || []).map(a => String(a.ic || '').replace(/[^0-9]/g, '')));
+            container.innerHTML = activeTeachers.map(t => {
+                const cleanIc = String(t.ic || '').replace(/[^0-9]/g, '');
+                const checked = presentIcs.has(cleanIc) ? 'checked' : '';
+                return `
+                    <label class="p-2.5 flex items-center justify-between gap-2 hover:bg-teal-50/40 cursor-pointer text-xs">
+                        <div class="flex items-center gap-2.5">
+                            <input type="checkbox" ${checked} onchange="toggleTeacherAttendance('${t.id}', this.checked)" class="w-4 h-4 rounded text-teal-700">
+                            <div>
+                                <div class="font-bold text-slate-900">${t.nama}</div>
+                                <div class="text-[11px] text-slate-500">${t.sekolah || '-'} • ${t.kategori}</div>
+                            </div>
+                        </div>
+                        <span class="font-mono text-[11px] text-slate-500">${cleanIc}</span>
+                    </label>
+                `;
+            }).join('');
+        }
+
+        function toggleTeacherAttendance(teacherId, isPresent) {
+            const ev = getActiveAttendanceEvent();
+            const t = teachers.find(item => item.id === teacherId);
+            if (!ev || !t) return;
+            const cleanIc = String(t.ic || '').replace(/[^0-9]/g, '');
+            ev.attendees = (ev.attendees || []).filter(a => String(a.ic || '').replace(/[^0-9]/g, '') !== cleanIc);
+            if (isPresent) {
+                ev.attendees.push({
+                    nama: t.nama,
+                    ic: cleanIc,
+                    sekolah: t.sekolah,
+                    kategori: t.kategori,
+                    peranan: 'Peserta',
+                    delima: t.delima || '',
+                    isGuest: false,
+                    checkedInAt: new Date().toLocaleTimeString('ms-MY')
+                });
+            }
+            saveAttendanceEventsLocal();
+            renderAttendanceAdminUI();
+        }
+
+        function markFilteredAttendance(isPresent) {
+            const ev = getActiveAttendanceEvent();
+            if (!ev) return;
+            const q = (document.getElementById('att-search-input')?.value || '').toLowerCase().trim();
+            const fKat = document.getElementById('att-filter-kategori')?.value || '';
+            const fSch = document.getElementById('att-filter-sekolah')?.value || '';
+
+            const filtered = teachers.filter(t => t.status === 'Sah / Aktif').filter(t => {
+                if (fKat && t.kategori !== fKat) return false;
+                if (fSch && t.sekolah !== fSch) return false;
+                if (q && !`${t.nama} ${t.ic}`.toLowerCase().includes(q)) return false;
+                return true;
+            });
+
+            filtered.forEach(t => toggleTeacherAttendance(t.id, isPresent));
+        }
+
+        function addGuestAttendee() {
+            const ev = getActiveAttendanceEvent();
+            if (!ev) return;
+            const nama = document.getElementById('att-guest-nama').value.trim().toUpperCase();
+            const ic = document.getElementById('att-guest-ic').value.replace(/[^0-9]/g, '');
+            const agensi = document.getElementById('att-guest-agensi').value.trim().toUpperCase();
+            const peranan = document.getElementById('att-guest-peranan').value.trim();
+
+            if (!nama || !ic) {
+                showToast('Sila isi Nama Penuh dan No. Kad Pengenalan jemputan.', 'warning');
+                return;
+            }
+            ev.attendees = (ev.attendees || []).filter(a => a.ic !== ic);
+            ev.attendees.push({
+                nama, ic, sekolah: agensi || 'JEMPUTAN LUAR', kategori: 'Jemputan', peranan, isGuest: true, checkedInAt: new Date().toLocaleTimeString('ms-MY')
+            });
+            document.getElementById('att-guest-nama').value = '';
+            document.getElementById('att-guest-ic').value = '';
+            document.getElementById('att-guest-agensi').value = '';
+            saveAttendanceEventsLocal();
+            renderAttendanceAdminUI();
+            showToast(`${nama} berjaya ditambah ke senarai kehadiran.`, 'success');
+        }
+
+        function removeAttendee(ic) {
+            const ev = getActiveAttendanceEvent();
+            if (!ev) return;
+            ev.attendees = (ev.attendees || []).filter(a => a.ic !== ic);
+            saveAttendanceEventsLocal();
+            renderAttendanceAdminUI();
+        }
+
+        function exportAttendanceCSV() {
+            const ev = getActiveAttendanceEvent();
+            if (!ev) return;
+            const headers = ['Bil', 'Nama Penuh', 'No. KP', 'Sekolah / Agensi', 'Kategori / Peranan', 'Masa Daftar'];
+            const rows = (ev.attendees || []).map((a, i) => [i + 1, a.nama, a.ic, a.sekolah, `${a.kategori} (${a.peranan || 'Peserta'})`, a.checkedInAt || '-']);
+            const csv = [headers, ...rows].map(r => r.map(v => `"${String(v || '').replace(/"/g, '""')}"`).join(',')).join('\n');
+            const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = `Kehadiran_${(ev.title || 'Program').slice(0, 30).replace(/\s+/g, '_')}.csv`;
+            link.click();
+        }
+
+        function printAttendanceReport() {
+            const ev = getActiveAttendanceEvent();
+            if (!ev) return;
+            setTxt('print-att-title', ev.title);
+            setTxt('print-att-cat', ev.category);
+            setTxt('print-att-ref', ev.ref);
+            setTxt('print-att-date', ev.date);
+            setTxt('print-att-time', ev.time);
+            setTxt('print-att-venue', ev.venue);
+            document.getElementById('print-att-tbody').innerHTML = (ev.attendees || []).map((a, i) => `
+                <tr>
+                    <td>${i + 1}</td>
+                    <td>${a.nama}</td>
+                    <td>${a.ic}</td>
+                    <td>${a.sekolah}</td>
+                    <td>${a.kategori} / ${a.peranan || 'Peserta'}</td>
+                    <td>Hadir (${a.checkedInAt || '-'})</td>
+                </tr>
+            `).join('');
+            const sheet = document.getElementById('attendance-print-sheet');
+            sheet.classList.remove('hidden');
+            window.print();
+            sheet.classList.add('hidden');
+        }
+
+        function renderTeacherAttendanceSelector() {
+            const openEvents = attendanceEvents.filter(e => e.isOpen);
+            const closedBox = document.getElementById('teacher-att-closed-box');
+            const formBox = document.getElementById('teacher-att-form-box');
+            const sel = document.getElementById('teacher-att-event-select');
+            if (!sel || !closedBox || !formBox) return;
+
+            if (openEvents.length === 0) {
+                closedBox.classList.remove('hidden');
+                formBox.classList.add('hidden');
+            } else {
+                closedBox.classList.add('hidden');
+                formBox.classList.remove('hidden');
+                sel.innerHTML = openEvents.map(e => `<option value="${e.id}">${e.title}</option>`).join('');
+                updateTeacherSelectedEventInfo();
+            }
+        }
+
+        function updateTeacherSelectedEventInfo() {
+            const sel = document.getElementById('teacher-att-event-select');
+            const ev = attendanceEvents.find(e => e.id === sel?.value);
+            if (!ev) return;
+            const det = document.getElementById('teacher-att-event-details');
+            if (det) {
+                det.innerHTML = `<span><strong>Tarikh:</strong> ${ev.date}</span><span><strong>Masa:</strong> ${ev.time}</span><span><strong>Tempat:</strong> ${ev.venue}</span>`;
+            }
+            const needPin = Boolean(ev.pin && ev.pin.trim());
+            document.getElementById('checkin-pin-wrapper')?.classList.toggle('hidden', !needPin);
+            document.getElementById('guest-checkin-pin-wrapper')?.classList.toggle('hidden', !needPin);
+        }
+
+        function switchTeacherAttMode(mode) {
+            const regForm = document.getElementById('form-teacher-checkin-reg');
+            const guestForm = document.getElementById('form-teacher-checkin-guest');
+            const btnReg = document.getElementById('btn-att-mode-registered');
+            const btnGuest = document.getElementById('btn-att-mode-guest');
+            if (mode === 'guest') {
+                regForm.classList.add('hidden');
+                guestForm.classList.remove('hidden');
+                btnGuest.className = 'px-3.5 py-2 rounded-xl font-bold bg-teal-700 text-white transition';
+                btnReg.className = 'px-3.5 py-2 rounded-xl font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
+            } else {
+                guestForm.classList.add('hidden');
+                regForm.classList.remove('hidden');
+                btnReg.className = 'px-3.5 py-2 rounded-xl font-bold bg-teal-700 text-white transition';
+                btnGuest.className = 'px-3.5 py-2 rounded-xl font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
+            }
+        }
+
+        function handleTeacherSelfCheckIn(e) {
+            e.preventDefault();
+            const evId = document.getElementById('teacher-att-event-select').value;
+            const ev = attendanceEvents.find(item => item.id === evId);
+            if (!ev) return;
+
+            if (ev.pin && ev.pin.trim() !== document.getElementById('checkin-pin').value.trim()) {
+                showToast('Kod PIN kehadiran tidak tepat. Sila rujuk urusetia program.', 'error');
+                return;
+            }
+
+            const cleanIc = document.getElementById('checkin-ic').value.replace(/[^0-9]/g, '');
+            const found = teachers.find(t => String(t.ic || '').replace(/[^0-9]/g, '') === cleanIc);
+            if (!found) {
+                showToast('No. Kad Pengenalan tidak ditemui dalam pangkalan data. Sila guna pilihan Jemputan / Belum Berdaftar.', 'warning');
+                return;
+            }
+
+            ev.attendees = (ev.attendees || []).filter(a => a.ic !== cleanIc);
+            ev.attendees.push({
+                nama: found.nama,
+                ic: cleanIc,
+                sekolah: found.sekolah,
+                kategori: found.kategori,
+                peranan: 'Peserta',
+                delima: found.delima || '',
+                isGuest: false,
+                checkedInAt: new Date().toLocaleTimeString('ms-MY')
+            });
+            saveAttendanceEventsLocal();
+            renderAttendanceAdminUI();
+
+            const receipt = document.getElementById('teacher-checkin-receipt');
+            receipt.innerHTML = `<div class="font-bold text-sm"><i class="fa-solid fa-circle-check text-emerald-700 mr-1.5"></i>Kehadiran Berjaya Disahkan!</div><p class="text-xs"><strong>Nama:</strong> ${found.nama} (${found.sekolah})<br><strong>Program:</strong> ${ev.title}</p>`;
+            receipt.classList.remove('hidden');
+            showToast('Kehadiran anda telah direkodkan!', 'success');
+        }
+
+        function handleGuestSelfCheckIn(e) {
+            e.preventDefault();
+            const evId = document.getElementById('teacher-att-event-select').value;
+            const ev = attendanceEvents.find(item => item.id === evId);
+            if (!ev) return;
+
+            if (ev.pin && ev.pin.trim() !== document.getElementById('guest-checkin-pin').value.trim()) {
+                showToast('Kod PIN kehadiran tidak tepat.', 'error');
+                return;
+            }
+
+            const nama = document.getElementById('guest-checkin-nama').value.trim().toUpperCase();
+            const ic = document.getElementById('guest-checkin-ic').value.replace(/[^0-9]/g, '');
+            const agensi = document.getElementById('guest-checkin-agensi').value.trim().toUpperCase();
+            const peranan = document.getElementById('guest-checkin-peranan').value;
+
+            ev.attendees = (ev.attendees || []).filter(a => a.ic !== ic);
+            ev.attendees.push({
+                nama, ic, sekolah: agensi, kategori: 'Jemputan', peranan, isGuest: true, checkedInAt: new Date().toLocaleTimeString('ms-MY')
+            });
+            saveAttendanceEventsLocal();
+            renderAttendanceAdminUI();
+
+            const receipt = document.getElementById('teacher-checkin-receipt');
+            receipt.innerHTML = `<div class="font-bold text-sm"><i class="fa-solid fa-circle-check text-emerald-700 mr-1.5"></i>Kehadiran Berjaya Disahkan!</div><p class="text-xs"><strong>Nama:</strong> ${nama} (${agensi})<br><strong>Program:</strong> ${ev.title}</p>`;
+            receipt.classList.remove('hidden');
+            e.target.reset();
+            showToast('Kehadiran anda telah direkodkan!', 'success');
+        }
+
+        function getCertCandidatePool() {
+            const ev = getActiveAttendanceEvent();
+            const map = new Map();
+            teachers.filter(t => t.status === 'Sah / Aktif').forEach(t => {
+                map.set(t.id, { key: t.id, nama: t.nama, ic: t.ic, sekolah: t.sekolah, kategori: t.kategori, delima: t.delima || '' });
+            });
+            if (ev && Array.isArray(ev.attendees)) {
+                ev.attendees.forEach(a => {
+                    const cleanIc = String(a.ic || '').replace(/[^0-9]/g, '');
+                    const existing = Array.from(map.values()).find(x => String(x.ic || '').replace(/[^0-9]/g, '') === cleanIc);
+                    if (!existing) {
+                        const gKey = 'GUEST_' + cleanIc;
+                        map.set(gKey, { key: gKey, nama: a.nama, ic: cleanIc, sekolah: a.sekolah, kategori: a.kategori || 'Jemputan', delima: '' });
+                    }
+                });
+            }
+            return Array.from(map.values());
+        }
+
+        function renderCertRecipientList() {
+            const container = document.getElementById('cert-recipient-list');
+            const prevSel = document.getElementById('cert-preview-selector');
+            if (!container) return;
+
+            const q = (document.getElementById('cert-search-teacher')?.value || '').toLowerCase().trim();
+            const fSch = document.getElementById('cert-filter-school')?.value || '';
+            const pool = getCertCandidatePool();
+
+            const filtered = pool.filter(p => {
+                if (fSch && p.sekolah !== fSch) return false;
+                if (q && !`${p.nama} ${p.ic}`.toLowerCase().includes(q)) return false;
+                return true;
+            });
+
+            container.innerHTML = filtered.map(p => {
+                const checked = selectedCertRecipientKeys.has(p.key) ? 'checked' : '';
+                return `
+                    <label class="p-2 flex items-center justify-between gap-2 hover:bg-amber-50/40 cursor-pointer text-xs">
+                        <div class="flex items-center gap-2">
+                            <input type="checkbox" ${checked} onchange="toggleCertRecipient('${p.key}', this.checked)" class="w-4 h-4 rounded text-brand-700">
+                            <div>
+                                <div class="font-bold text-slate-900">${p.nama}</div>
+                                <div class="text-[11px] text-slate-500">${p.sekolah || '-'}</div>
+                            </div>
+                        </div>
+                        <span class="font-mono text-[11px] text-slate-500">${p.ic || '-'}</span>
+                    </label>
+                `;
+            }).join('');
+
+            const selectedList = pool.filter(p => selectedCertRecipientKeys.has(p.key));
+            setTxt('cert-selected-count', selectedList.length);
+            setTxt('btn-cert-count', selectedList.length);
+
+            if (prevSel) {
+                const cur = prevSel.value;
+                prevSel.innerHTML = (selectedList.length > 0 ? selectedList : pool.slice(0, 5))
+                    .map(p => `<option value="${p.key}">${p.nama}</option>`).join('');
+                if (cur && Array.from(prevSel.options).some(o => o.value === cur)) prevSel.value = cur;
+            }
+            updateCertPreview();
+        }
+
+        function toggleCertRecipient(key, isChecked) {
+            if (isChecked) selectedCertRecipientKeys.add(key);
+            else selectedCertRecipientKeys.delete(key);
+            renderCertRecipientList();
+        }
+
+        function selectCertRecipients(mode) {
+            const pool = getCertCandidatePool();
+            if (mode === 'none') {
+                selectedCertRecipientKeys.clear();
+            } else if (mode === 'all') {
+                pool.forEach(p => selectedCertRecipientKeys.add(p.key));
+            } else {
+                selectedCertRecipientKeys.clear();
+                pool.filter(p => p.kategori === mode).forEach(p => selectedCertRecipientKeys.add(p.key));
+            }
+            renderCertRecipientList();
+        }
+
+        function pushAttendeesToESijil() {
+            const ev = getActiveAttendanceEvent();
+            if (!ev || !ev.attendees || ev.attendees.length === 0) {
+                showToast('Tiada peserta hadir dalam sesi ini untuk dijana sijil.', 'warning');
+                return;
+            }
+            document.getElementById('cert-program').value = ev.title || '';
+            document.getElementById('cert-ref').value = ev.ref || 'PPDB.UPI.600-3/2/1';
+            document.getElementById('cert-date').value = ev.date || getTodayFormatted();
+            document.getElementById('cert-venue').value = ev.venue || 'DEWAN SEMINAR, PPD BENTONG';
+
+            const pool = getCertCandidatePool();
+            selectedCertRecipientKeys.clear();
+            ev.attendees.forEach(a => {
+                const cleanIc = String(a.ic || '').replace(/[^0-9]/g, '');
+                const match = pool.find(p => String(p.ic || '').replace(/[^0-9]/g, '') === cleanIc);
+                if (match) selectedCertRecipientKeys.add(match.key);
+            });
+            renderCertRecipientList();
+            scrollToESijilSection();
+            showToast(`${selectedCertRecipientKeys.size} peserta hadir telah dipindahkan ke Penjana Sijil!`, 'success');
+        }
+
+        function updateCertPreview() {
+            const pool = getCertCandidatePool();
+            const selKey = document.getElementById('cert-preview-selector')?.value;
+            const person = pool.find(p => p.key === selKey) || pool[0] || { nama: 'NAMA PENERIMA SIJIL', ic: '000000000000', sekolah: 'PPD BENTONG' };
+
+            const refBase = document.getElementById('cert-ref')?.value || 'PPDB.UPI.600-3/2/1';
+            const autoSerial = document.getElementById('cert-auto-serial')?.checked;
+            const startNum = parseInt(document.getElementById('cert-serial-start')?.value || '1', 10);
+            const serialStr = autoSerial ? ` (${String(startNum).padStart(3, '0')})` : '';
+
+            setTxt('prev-cert-ref', `No. Siri: ${refBase}${serialStr}`);
+            setTxt('prev-cert-type', document.getElementById('cert-type')?.value || 'SIJIL PENGHARGAAN');
+            setTxt('prev-cert-name', person.nama);
+            setTxt('prev-cert-ic', `NO. K/P: ${person.ic || '-'}`);
+            setTxt('prev-cert-school', person.sekolah || 'PPD BENTONG');
+            setTxt('prev-cert-role', document.getElementById('cert-role')?.value || '');
+            setTxt('prev-cert-program', document.getElementById('cert-program')?.value || '');
+            setTxt('prev-cert-date', document.getElementById('cert-date')?.value || '');
+            setTxt('prev-cert-venue', document.getElementById('cert-venue')?.value || '');
+        }
+
+        function buildCertificatesPayload() {
+            const pool = getCertCandidatePool();
+            const selected = pool.filter(p => selectedCertRecipientKeys.has(p.key));
+            const refBase = document.getElementById('cert-ref')?.value || 'PPDB.UPI.600-3/2/1';
+            const autoSerial = document.getElementById('cert-auto-serial')?.checked;
+            const startNum = parseInt(document.getElementById('cert-serial-start')?.value || '1', 10);
+            const type = document.getElementById('cert-type')?.value || 'SIJIL PENGHARGAAN';
+            const role = document.getElementById('cert-role')?.value || '';
+            const program = document.getElementById('cert-program')?.value || '';
+            const date = document.getElementById('cert-date')?.value || '';
+            const venue = document.getElementById('cert-venue')?.value || '';
+
+            return selected.map((p, idx) => {
+                const serialStr = autoSerial ? ` (${String(startNum + idx).padStart(3, '0')})` : '';
+                return {
+                    id: 'CERT_' + Date.now() + '_' + idx,
+                    refNumber: `${refBase}${serialStr}`,
+                    type,
+                    nama: p.nama,
+                    ic: p.ic,
+                    tempatLabel: p.sekolah || 'PPD BENTONG',
+                    delima: p.delima || '',
+                    role,
+                    program,
+                    date,
+                    venue
+                };
+            });
+        }
+
+        function printGeneratedCertificates() {
+            const certs = buildCertificatesPayload();
+            if (certs.length === 0) {
+                showToast('Sila pilih sekurang-kurangnya seorang penerima sijil.', 'warning');
+                return;
+            }
+            const logoSrc = getOfficialLogoData();
+            const signSrc = getOfficialSignData();
+            const container = document.getElementById('cert-print-container');
+            container.innerHTML = certs.map(c => `
+                <div class="cert-page">
+                    <div style="width:185mm;height:262mm;border:8px double #b45309;padding:14mm;display:flex;flex-direction:column;justify-content:space-between;text-align:center;font-family:Arial,sans-serif;box-sizing:border-box;">
+                        <div>
+                            <div style="text-align:right;font-size:10pt;font-weight:bold;color:#334155;">No. Siri: ${c.refNumber}</div>
+                            <div style="margin-top:4mm;"><img src="${logoSrc}" style="height:24mm;margin:0 auto;"></div>
+                            <div style="margin:6mm 0;padding:3mm;border-top:2px solid #f59e0b;border-bottom:2px solid #f59e0b;background:#fffbeb;">
+                                <div style="font-family:'Cinzel',serif;font-size:22pt;font-weight:800;color:#92400e;letter-spacing:2px;">${c.type}</div>
+                            </div>
+                        </div>
+                        <div>
+                            <p style="font-style:italic;color:#475569;font-size:11pt;">Dengan sukacitanya diperakukan bahawa</p>
+                            <div style="font-size:16pt;font-weight:800;color:#0f172a;text-decoration:underline;margin:3mm 0;">${c.nama}</div>
+                            <div style="font-family:monospace;font-size:11pt;font-weight:bold;color:#334155;">NO. K/P: ${c.ic}</div>
+                            <div style="font-size:11pt;font-weight:bold;color:#065f46;margin-top:2mm;">${c.tempatLabel}</div>
+                            <p style="margin-top:8mm;font-size:10.5pt;color:#334155;line-height:1.5;">${c.role}</p>
+                            <div style="margin-top:3mm;font-size:13pt;font-weight:800;color:#0f172a;line-height:1.4;">${c.program}</div>
+                            <div style="margin-top:7mm;font-size:10.5pt;color:#1e293b;line-height:1.6;">
+                                <div><strong>TARIKH:</strong> ${c.date}</div>
+                                <div><strong>TEMPAT:</strong> ${c.venue}</div>
+                            </div>
+                        </div>
+                        <div>
+                            <img src="${signSrc}" style="max-height:18mm;margin:0 auto;">
+                            <div style="width:75mm;margin:1mm auto 0 auto;border-top:1px solid #475569;padding-top:2mm;">
+                                <div style="font-size:10.5pt;font-weight:800;color:#0f172a;">HANIFAH BIN VEERANKUTTY, SMP</div>
+                                <div style="font-size:9.5pt;color:#334155;">Pegawai Pendidikan Daerah Bentong</div>
+                                <div style="font-size:9.5pt;color:#334155;">Pejabat Pendidikan Daerah Bentong</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            document.body.classList.add('printing-cert');
+            window.print();
+            document.body.classList.remove('printing-cert');
+        }
+
+        function publishCertificatesToPortalOnly() {
+            const certs = buildCertificatesPayload();
+            if (certs.length === 0) {
+                showToast('Sila pilih sekurang-kurangnya seorang penerima sijil.', 'warning');
+                return;
+            }
+            issuedCertificates = [...certs, ...issuedCertificates];
+            localStorage.setItem('ppd_bentong_certs_v1', JSON.stringify(issuedCertificates));
+            showToast(`${certs.length} sijil berjaya diterbitkan ke Tab Semakan Sijil Laman Guru!`, 'success');
+        }
+
+        function autoSendCertificatesViaAppsScript() {
+            const certs = buildCertificatesPayload();
+            const url = getConfiguredGSheetUrl();
+            if (!url || certs.length === 0) {
+                showToast('Pastikan URL Google Apps Script dan penerima sijil telah dipilih.', 'warning');
+                return;
+            }
+            fetch(url, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify({ action: 'sendCertificatesEmail', certificates: certs })
+            })
+            .then(() => showToast(`Arahan penghantaran PDF ke email DELIMa (${certs.length} penerima) telah dihantar!`, 'success'))
+            .catch(() => showToast('Ralat semasa menghantar arahan email.', 'error'));
+        }
+
+        function shareCertificateViaWhatsApp() {
+            const certs = buildCertificatesPayload();
+            const title = certs[0]?.program || 'Program PPD Bentong';
+            const msg = encodeURIComponent(`Assalamualaikum w.b.t. Sijil Dalam Talian PPD Bentong bagi *${title}* telah diterbitkan. Sila semak dan muat turun sijil anda melalui Laman Guru Anjung Maklumat PPD Bentong: ${window.location.href}`);
+            window.open(`https://wa.me/?text=${msg}`, '_blank');
+        }
+
+        function handleTeacherCertSearch(e) {
+            e.preventDefault();
+            const ic = document.getElementById('search-cert-ic').value.replace(/[^0-9]/g, '');
+            const box = document.getElementById('teacher-cert-results-box');
+            const matches = issuedCertificates.filter(c => String(c.ic || '').replace(/[^0-9]/g, '') === ic);
+            if (matches.length === 0) {
+                box.innerHTML = '<div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600 text-center">Tiada rekod sijil dalam talian ditemui bagi No. Kad Pengenalan tersebut buat masa ini.</div>';
+                return;
+            }
+            box.innerHTML = matches.map(c => `
+                <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+                    <div>
+                        <span class="px-2 py-0.5 rounded bg-amber-200 text-amber-950 font-bold">${c.type}</span>
+                        <div class="font-bold text-slate-900 text-sm mt-1">${c.program}</div>
+                        <div class="text-slate-600">No. Siri: <strong>${c.refNumber}</strong> • Tarikh: ${c.date}</div>
+                    </div>
+                    <button type="button" onclick="printSinglePortalCert('${c.id}')" class="px-4 py-2 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-bold shrink-0">
+                        <i class="fa-solid fa-file-pdf mr-1"></i> Muat Turun / Cetak PDF
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function printSinglePortalCert(certId) {
+            const c = issuedCertificates.find(item => item.id === certId);
+            if (!c) return;
+            const logoSrc = getOfficialLogoData();
+            const signSrc = getOfficialSignData();
+            const container = document.getElementById('cert-print-container');
+            container.innerHTML = `
+                <div class="cert-page">
+                    <div style="width:185mm;height:262mm;border:8px double #b45309;padding:14mm;display:flex;flex-direction:column;justify-content:space-between;text-align:center;font-family:Arial,sans-serif;box-sizing:border-box;">
+                        <div>
+                            <div style="text-align:right;font-size:10pt;font-weight:bold;color:#334155;">No. Siri: ${c.refNumber}</div>
+                            <div style="margin-top:4mm;"><img src="${logoSrc}" style="height:24mm;margin:0 auto;"></div>
+                            <div style="margin:6mm 0;padding:3mm;border-top:2px solid #f59e0b;border-bottom:2px solid #f59e0b;background:#fffbeb;">
+                                <div style="font-family:'Cinzel',serif;font-size:22pt;font-weight:800;color:#92400e;letter-spacing:2px;">${c.type}</div>
+                            </div>
+                        </div>
+                        <div>
+                            <p style="font-style:italic;color:#475569;font-size:11pt;">Dengan sukacitanya diperakukan bahawa</p>
+                            <div style="font-size:16pt;font-weight:800;color:#0f172a;text-decoration:underline;margin:3mm 0;">${c.nama}</div>
+                            <div style="font-family:monospace;font-size:11pt;font-weight:bold;color:#334155;">NO. K/P: ${c.ic}</div>
+                            <div style="font-size:11pt;font-weight:bold;color:#065f46;margin-top:2mm;">${c.tempatLabel}</div>
+                            <p style="margin-top:8mm;font-size:10.5pt;color:#334155;line-height:1.5;">${c.role}</p>
+                            <div style="margin-top:3mm;font-size:13pt;font-weight:800;color:#0f172a;line-height:1.4;">${c.program}</div>
+                            <div style="margin-top:7mm;font-size:10.5pt;color:#1e293b;line-height:1.6;">
+                                <div><strong>TARIKH:</strong> ${c.date}</div>
+                                <div><strong>TEMPAT:</strong> ${c.venue}</div>
+                            </div>
+                        </div>
+                        <div>
+                            <img src="${signSrc}" style="max-height:18mm;margin:0 auto;">
+                            <div style="width:75mm;margin:1mm auto 0 auto;border-top:1px solid #475569;padding-top:2mm;">
+                                <div style="font-size:10.5pt;font-weight:800;color:#0f172a;">HANIFAH BIN VEERANKUTTY, SMP</div>
+                                <div style="font-size:9.5pt;color:#334155;">Pegawai Pendidikan Daerah Bentong</div>
+                                <div style="font-size:9.5pt;color:#334155;">Pejabat Pendidikan Daerah Bentong</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.body.classList.add('printing-cert');
+            window.print();
+            document.body.classList.remove('printing-cert');
+        }
+
+        /* ========================================================= */
+        /* CLOUD SETUP & IMPORT PUKAL                                */
+        /* ========================================================= */
+        function openCloudSetupModal() {
+            document.getElementById('gsheet-webapp-url').value = getConfiguredGSheetUrl();
+            document.getElementById('cloud-setup-modal').classList.remove('hidden');
+        }
+
+        function closeCloudSetupModal() {
+            document.getElementById('cloud-setup-modal').classList.add('hidden');
+        }
+
+        function saveGoogleSheetWebhook() {
+            const url = document.getElementById('gsheet-webapp-url').value.trim();
+            if (!url) {
+                showToast('Sila masukkan pautan URL Google Apps Script.', 'warning');
+                return;
+            }
+            localStorage.setItem('ppd_bentong_gsheet_url', url);
+            fetchFromGoogleSheetsIfConfigured(true);
+        }
+
+        function downloadSampleCSVTemplate() {
+            const sample = 'Nama Penuh,Link Google Drive,No. KP,No. Telefon,Email DELIMa,Sekolah,Kategori,Gred SSPA,Opsyen,Jawatan\nUSTAZ CONTOH BIN ALI,,850101065123,013-9000000,g-12345678@moe-dl.edu.my,SK SULAIMAN,GPI,DG12,Pendidikan Islam,GPI Biasa';
+            const blob = new Blob(['\uFEFF' + sample], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = 'Templat_Import_Guru_PPD_Bentong.csv';
+            link.click();
+        }
+
+        function handleBulkCSVFile(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                document.getElementById('bulk-paste-area').value = e.target.result;
+                processBulkPasteData();
+            };
+            reader.readAsText(file);
+        }
+
+        function processBulkPasteData() {
+            const raw = document.getElementById('bulk-paste-area').value.trim();
+            if (!raw) {
+                showToast('Tiada data untuk diimport.', 'warning');
+                return;
+            }
+            const lines = raw.split(/\r?\n/).filter(l => l.trim());
+            let added = 0;
+            lines.forEach((line, idx) => {
+                const cols = line.includes('\t') ? line.split('\t') : line.split(',');
+                if (idx === 0 && (cols[0] || '').toLowerCase().includes('nama')) return;
+                if (cols.length < 3) return;
+                const nama = (cols[0] || '').replace(/^"|"$/g, '').trim().toUpperCase();
+                const gdrive = (cols[1] || '').replace(/^"|"$/g, '').trim();
+                const ic = (cols[2] || '').replace(/[^0-9]/g, '');
+                if (!nama || !ic) return;
+
+                const obj = {
+                    id: 'IMP_' + Date.now() + '_' + idx,
+                    nama,
+                    gdrive,
+                    ic,
+                    telefon: (cols[3] || '').replace(/^"|"$/g, '').trim(),
+                    delima: (cols[4] || '').replace(/^"|"$/g, '').trim().toLowerCase(),
+                    sekolah: (cols[5] || '').replace(/^"|"$/g, '').trim().toUpperCase(),
+                    kategori: (cols[6] || 'GPI').replace(/^"|"$/g, '').trim(),
+                    gred: (cols[7] || 'DG9').replace(/^"|"$/g, '').trim(),
+                    opsyen: (cols[8] || 'Pendidikan Islam').replace(/^"|"$/g, '').trim(),
+                    jawatan: (cols[9] || 'GPI Biasa').replace(/^"|"$/g, '').trim(),
+                    status: 'Sah / Aktif',
+                    updatedAt: getTodayFormatted()
+                };
+                const existingIdx = teachers.findIndex(t => String(t.ic || '').replace(/[^0-9]/g, '') === ic);
+                if (existingIdx >= 0) teachers[existingIdx] = { ...teachers[existingIdx], ...obj };
+                else teachers.push(obj);
+                added++;
+            });
+
+            saveTeachersToStorage();
+            refreshAllViews();
+            closeCloudSetupModal();
+            showToast(`Berjaya mengimport ${added} rekod guru!`, 'success');
+        }
+
+        /* ========================================================= */
+        /* PUSAT PENJANA LAPORAN & PEMBENTANGAN PINTAR PPD           */
+        /* ========================================================= */
+        function openSmartReportModal() {
+            refreshAutoNarrativeText();
+            document.getElementById('smart-report-modal').classList.remove('hidden');
+        }
+
+        function closeSmartReportModal() {
+            document.getElementById('smart-report-modal').classList.add('hidden');
+        }
+
+        function switchSmartReportTab(tab) {
+            ['table', 'exec', 'slides'].forEach(t => {
+                const btn = document.getElementById(`rep-tab-${t}`);
+                const panel = document.getElementById(`rep-panel-${t}`);
+                if (!btn || !panel) return;
+                if (t === tab) {
+                    btn.className = 'px-4 py-3 rounded-xl font-bold bg-purple-700 text-white shadow-xs transition flex items-center justify-center gap-2';
+                    panel.classList.remove('hidden');
+                } else {
+                    btn.className = 'px-4 py-3 rounded-xl font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition flex items-center justify-center gap-2';
+                    panel.classList.add('hidden');
+                }
+            });
+        }
+
+        function toggleAllReportFields(checked) {
+            document.querySelectorAll('.rep-field-cb').forEach(cb => cb.checked = checked);
+        }
+
+        function presetNameAndSchoolOnly() {
+            document.querySelectorAll('.rep-field-cb').forEach(cb => {
+                cb.checked = (cb.value === 'nama' || cb.value === 'sekolah');
+            });
+        }
+
+        function getFilteredReportDataset() {
+            const grp = document.getElementById('rep-filter-group')?.value || 'ACTIVE_ALL';
+            const sortBy = document.getElementById('rep-sort-by')?.value || 'nama_asc';
+            let list = [];
+            if (grp === 'ACTIVE_ALL') list = teachers.filter(t => t.status === 'Sah / Aktif');
+            else if (grp === 'GPI') list = teachers.filter(t => t.status === 'Sah / Aktif' && t.kategori === 'GPI');
+            else if (grp === 'GBA') list = teachers.filter(t => t.status === 'Sah / Aktif' && t.kategori === 'GBA');
+            else if (grp === 'Tahfiz') list = teachers.filter(t => t.status === 'Sah / Aktif' && t.kategori === 'Tahfiz');
+            else if (grp === 'SR') list = teachers.filter(t => t.status === 'Sah / Aktif' && ['SK', 'SJKC', 'SJKT'].includes(classifySchoolType(t.sekolah)));
+            else if (grp === 'SM') list = teachers.filter(t => t.status === 'Sah / Aktif' && classifySchoolType(t.sekolah) === 'SM');
+            else if (grp === 'PPD') list = teachers.filter(t => t.status === 'Sah / Aktif' && classifySchoolType(t.sekolah) === 'PPD');
+            else if (grp === 'EXIT') list = teachers.filter(t => String(t.status || '').includes('Arkib') || String(t.status || '').includes('Permohonan Keluar'));
+            else list = [...teachers];
+            return sortRecordsList(list, sortBy);
+        }
+
+        function refreshAutoNarrativeText() {
+            const activeList = teachers.filter(t => t.status === 'Sah / Aktif');
+            const gpi = activeList.filter(t => t.kategori === 'GPI').length;
+            const gba = activeList.filter(t => t.kategori === 'GBA').length;
+            const tahfiz = activeList.filter(t => t.kategori === 'Tahfiz').length;
+            const lelaki = activeList.filter(t => detectGenderFromIC(t.ic) === 'Lelaki').length;
+            const perempuan = activeList.filter(t => detectGenderFromIC(t.ic) === 'Perempuan').length;
+            const sr = activeList.filter(t => ['SK', 'SJKC', 'SJKT'].includes(classifySchoolType(t.sekolah))).length;
+            const sm = activeList.filter(t => classifySchoolType(t.sekolah) === 'SM').length;
+            const ppd = activeList.filter(t => classifySchoolType(t.sekolah) === 'PPD').length;
+
+            const text = `Sehingga ${getTodayFormatted()}, pangkalan data rasmi Unit Pendidikan Islam, Pejabat Pendidikan Daerah Bentong merekodkan seramai ${activeList.length} orang guru dan pegawai yang sedang aktif berkhidmat (terdiri daripada ${lelaki} orang lelaki dan ${perempuan} orang perempuan).\n\nDaripada jumlah keseluruhan tersebut, seramai ${gpi} orang merupakan Guru Pendidikan Islam (GPI), ${gba} orang Guru Bahasa Arab (GBA) dan ${tahfiz} orang Guru Tahfiz. Berdasarkan penempatan semasa, seramai ${sr} orang bertugas di Sekolah Rendah (SK dan SJK), ${sm} orang di Sekolah Menengah, manakala ${ppd} orang pegawai berkhidmat di Pejabat Pendidikan Daerah Bentong.`;
+            const box = document.getElementById('rep-narrative-text');
+            if (box) box.value = text;
+        }
+
+        function getSelectedReportColumns() {
+            const labels = {
+                nama: 'Nama Penuh',
+                sekolah: 'Sekolah / Tempat Bertugas',
+                kod: 'Kod Sekolah / PPD',
+                ic: 'No. Kad Pengenalan',
+                jantina: 'Jantina',
+                telefon: 'No. Telefon',
+                delima: 'Email DELIMa',
+                kategori: 'Kategori',
+                gred: 'Gred SSPA',
+                opsyen: 'Opsyen Ikhtisas',
+                jawatan: 'Jawatan',
+                status: 'Status Rekod'
+            };
+            const selected = [];
+            document.querySelectorAll('.rep-field-cb:checked').forEach(cb => {
+                selected.push({ key: cb.value, label: labels[cb.value] || cb.value });
+            });
+            return selected.length > 0 ? selected : [{ key: 'nama', label: 'Nama Penuh' }, { key: 'sekolah', label: 'Sekolah / Tempat Bertugas' }];
+        }
+
+        function extractFieldValue(t, key) {
+            if (key === 'kod') return getSchoolCode(t.sekolah);
+            if (key === 'jantina') return detectGenderFromIC(t.ic);
+            return t[key] || '-';
+        }
+
+        function generateCustomExcelOutput() {
+            const list = getFilteredReportDataset();
+            const cols = getSelectedReportColumns();
+            const headers = ['Bil', ...cols.map(c => c.label)];
+            const rows = list.map((t, i) => [i + 1, ...cols.map(c => extractFieldValue(t, c.key))]);
+            const csv = [headers, ...rows].map(r => r.map(v => `"${String(v || '').replace(/"/g, '""')}"`).join(',')).join('\n');
+            const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = `Laporan_Pilihan_PPD_Bentong_${getTodayFormatted().replace(/\//g, '-')}.csv`;
+            link.click();
+            showToast('Fail MS Excel (CSV) mengikut medan pilihan berjaya dijana!', 'success');
+        }
+
+        function generateCustomReportOutput(format, includeExecutive) {
+            const title = document.getElementById('rep-custom-title')?.value || 'LAPORAN PPD BENTONG';
+            const list = getFilteredReportDataset();
+            const cols = getSelectedReportColumns();
+            const logoSrc = getOfficialLogoData();
+
+            let execHtml = '';
+            if (includeExecutive) {
+                if (document.getElementById('exec-inc-narrative')?.checked) {
+                    const nar = (document.getElementById('rep-narrative-text')?.value || '').replace(/\n/g, '<br><br>');
+                    execHtml += `<div style="margin:12px 0;padding:10px;background:#f8fafc;border-left:4px solid #047857;font-size:10.5pt;line-height:1.5;"><strong>RUMUSAN EKSEKUTIF:</strong><br>${nar}</div>`;
+                }
+                if (document.getElementById('exec-inc-charts')?.checked) {
+                    const c1 = document.getElementById('chartKategori')?.toDataURL('image/png');
+                    const c2 = document.getElementById('chartGred')?.toDataURL('image/png');
+                    if (c1 && c2) {
+                        execHtml += `<table style="width:100%;border:none;margin:10px 0;"><tr><td style="width:45%;text-align:center;border:1px solid #cbd5e1;padding:6px;"><img src="${c1}" style="max-width:220px;"><div style="font-size:9pt;font-weight:bold;">Pecahan Kategori</div></td><td style="width:55%;text-align:center;border:1px solid #cbd5e1;padding:6px;"><img src="${c2}" style="max-width:280px;"><div style="font-size:9pt;font-weight:bold;">Pecahan Gred SSPA</div></td></tr></table>`;
+                    }
+                }
+            }
+
+            const includeTable = !includeExecutive || document.getElementById('exec-inc-table')?.checked;
+            let tableHtml = '';
+            if (includeTable) {
+                const ths = `<th>Bil</th>` + cols.map(c => `<th>${c.label}</th>`).join('');
+                const trs = list.map((t, i) => `<tr><td>${i + 1}</td>` + cols.map(c => `<td>${extractFieldValue(t, c.key)}</td>`).join('') + `</tr>`).join('');
+                tableHtml = `<table border="1" cellspacing="0" cellpadding="5" style="width:100%;border-collapse:collapse;font-size:9.5pt;margin-top:10px;"><thead><tr style="background:#e2e8f0;">${ths}</tr></thead><tbody>${trs}</tbody></table>`;
+            }
+
+            const docBody = `
+                <div style="font-family:Arial,sans-serif;color:#0f172a;">
+                    <div style="text-align:center;border-bottom:2px solid #065f46;padding-bottom:8px;margin-bottom:12px;">
+                        <img src="${logoSrc}" style="height:55px;margin:0 auto 4px auto;">
+                        <div style="font-size:10pt;font-weight:bold;color:#065f46;">UNIT PENDIDIKAN ISLAM • PEJABAT PENDIDIKAN DAERAH BENTONG</div>
+                        <h2 style="margin:4px 0;font-size:13pt;">${title}</h2>
+                        <div style="font-size:9pt;color:#475569;">Tarikh Dijana: ${getTodayFormatted()} • Jumlah Rekod: ${list.length} orang</div>
+                    </div>
+                    ${execHtml}
+                    ${tableHtml}
+                </div>
+            `;
+
+            if (format === 'word') {
+                const wordHtml = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'><title>${title}</title></head><body>${docBody}</body></html>`;
+                const blob = new Blob(['\uFEFF' + wordHtml], { type: 'application/msword' });
+                const link = document.createElement('a');
+                link.href = URL.createObjectURL(blob);
+                link.download = `${title.slice(0, 35).replace(/\s+/g, '_')}.doc`;
+                link.click();
+                showToast('Fail Microsoft Word (.doc) berjaya dijana!', 'success');
+            } else {
+                const win = window.open('', '_blank');
+                if (win) {
+                    win.document.write(`<html><head><title>${title}</title></head><body onload="window.print()">${docBody}</body></html>`);
+                    win.document.close();
+                }
+            }
+        }
+
+        function launchPresentationDeck(mode) {
+            const title = document.getElementById('rep-custom-title')?.value || 'PEMBENTANGAN DATA GPI, GBA & TAHFIZ PPD BENTONG';
+            const nar = (document.getElementById('rep-narrative-text')?.value || '').replace(/\n/g, '<br>');
+            const activeList = teachers.filter(t => t.status === 'Sah / Aktif');
+            const c1 = document.getElementById('chartKategori')?.toDataURL('image/png') || '';
+            const c2 = document.getElementById('chartGred')?.toDataURL('image/png') || '';
+            const logoSrc = getOfficialLogoData();
+
+            const slidesHtml = `
+                <div style="font-family:Arial,sans-serif;background:#0f172a;color:#fff;padding:24px;">
+                    <div style="background:#ffffff;color:#0f172a;border-radius:16px;padding:36px;margin-bottom:24px;border-top:8px solid #047857;text-align:center;">
+                        <img src="${logoSrc}" style="height:70px;margin:0 auto 12px auto;">
+                        <div style="color:#047857;font-weight:bold;letter-spacing:1px;">UNIT PENDIDIKAN ISLAM • PEJABAT PENDIDIKAN DAERAH BENTONG</div>
+                        <h1 style="font-size:24pt;margin:12px 0;">${title}</h1>
+                        <p style="color:#475569;">Tarikh Pembentangan: ${getTodayFormatted()}</p>
+                    </div>
+                    <div style="background:#ffffff;color:#0f172a;border-radius:16px;padding:32px;margin-bottom:24px;border-left:8px solid #d97706;">
+                        <h2 style="color:#065f46;margin-top:0;">1. Rumusan Eksekutif Kedudukan Semasa</h2>
+                        <p style="font-size:13pt;line-height:1.7;">${nar}</p>
+                        <div style="font-size:15pt;font-weight:bold;color:#047857;margin-top:16px;">Jumlah Keseluruhan Guru &amp; Pegawai Aktif: ${activeList.length} Orang</div>
+                    </div>
+                    <div style="background:#ffffff;color:#0f172a;border-radius:16px;padding:32px;border-left:8px solid #0284c7;">
+                        <h2 style="color:#065f46;margin-top:0;">2. Analisis Kategori &amp; Taburan Gred SSPA</h2>
+                        <table style="width:100%;"><tr><td style="width:50%;text-align:center;"><img src="${c1}" style="max-width:300px;"></td><td style="width:50%;text-align:center;"><img src="${c2}" style="max-width:360px;"></td></tr></table>
+                    </div>
+                </div>
+            `;
+
+            if (mode === 'ppt') {
+                const pptContent = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:p='urn:schemas-microsoft-com:office:powerpoint' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'><title>${title}</title></head><body>${slidesHtml}</body></html>`;
+                const blob = new Blob(['\uFEFF' + pptContent], { type: 'application/vnd.ms-powerpoint' });
+                const link = document.createElement('a');
+                link.href = URL.createObjectURL(blob);
+                link.download = `Slaid_Pembentangan_PPD_Bentong_${getTodayFormatted().replace(/\//g, '-')}.ppt`;
+                link.click();
+                showToast('Fail Slaid Pembentangan PowerPoint (.ppt) berjaya dijana!', 'success');
+            } else {
+                const win = window.open('', '_blank');
+                if (win) {
+                    win.document.write(`<html><head><title>${title}</title></head><body style="margin:0;">${slidesHtml}</body></html>`);
+                    win.document.close();
+                }
+            }
+        }
+
+        function refreshAllViews() {
+            renderDetailedStatistics();
+            renderPendingAndExitTables();
+            renderDirectoryTable();
+            renderCharts();
+            renderAttendanceAdminUI();
+            renderCertRecipientList();
+            renderGMeetStatusUI();
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            loadLocalState();
+            updateTopStatusBanner();
+            populateSchoolSelects();
+            renderOfficialAssets();
+            refreshAllViews();
+            fetchFromGoogleSheetsIfConfigured(false);
+        });
+    </script>
+</body>
+</html>
