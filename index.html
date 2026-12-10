@@ -1023,7 +1023,7 @@
                                                     <span>Laras Saiz Tandatangan (Auto-Potong Ruang Kosong):</span>
                                                     <span id="sign-scale-label" class="font-bold text-brand-700">100%</span>
                                                 </div>
-                                                <input type="range" id="sign-scale-range" min="50" max="180" value="100" oninput="updateSignScale(this.value)" class="w-full accent-brand-700 cursor-pointer h-1.5 mt-1">
+                                                <input type="range" id="sign-scale-range" min="60" max="220" value="100" oninput="updateSignScale(this.value)" class="w-full accent-brand-700 cursor-pointer h-1.5 mt-1">
                                             </div>
                                         </div>
                                     </div>
@@ -1132,8 +1132,8 @@
                                 </div>
 
                                 <div class="pt-1 flex flex-col items-center relative z-10">
-                                    <div id="prev-cert-sign-slot" class="h-12 flex items-center justify-center overflow-hidden"></div>
-                                    <div class="w-44 border-t border-slate-500 pt-0.5">
+                                    <div id="prev-cert-sign-slot" class="min-h-[48px] flex items-end justify-center overflow-visible -mb-1"></div>
+                                    <div class="w-48 border-t border-slate-600 pt-0.5 relative z-20">
                                         <div class="text-[8px] font-extrabold text-slate-900 uppercase">HANIFAH BIN VEERANKUTTY, SMP</div>
                                         <div class="text-[7px] font-semibold text-slate-600">Pegawai Pendidikan Daerah Bentong</div>
                                         <div class="text-[7px] font-semibold text-slate-600">Pejabat Pendidikan Daerah Bentong</div>
@@ -2466,11 +2466,11 @@ function doPost(e) {
 
         function getSignScalePercent() {
             const saved = parseInt(localStorage.getItem('ppd_bentong_sign_scale') || '100', 10);
-            return Number.isFinite(saved) ? Math.min(180, Math.max(50, saved)) : 100;
+            return Number.isFinite(saved) ? Math.min(220, Math.max(60, saved)) : 100;
         }
 
         function updateSignScale(val) {
-            const pct = Math.min(180, Math.max(50, parseInt(val || '100', 10)));
+            const pct = Math.min(220, Math.max(60, parseInt(val || '100', 10)));
             localStorage.setItem('ppd_bentong_sign_scale', String(pct));
             const lbl = document.getElementById('sign-scale-label');
             if (lbl) lbl.textContent = pct + '%';
@@ -2552,7 +2552,7 @@ function doPost(e) {
             const signSrc = getOfficialSignData();
             const scale = getSignScalePercent() / 100;
             const finalH = Math.round(baseHeightPx * scale);
-            return `<img src="${signSrc}" alt="Tandatangan PPD Bentong" onerror="this.style.display='none'" style="height:${finalH}px;max-width:100%;width:auto;object-fit:contain;margin:0 auto;mix-blend-mode:multiply;pointer-events:none;">`;
+            return `<img src="${signSrc}" alt="Tandatangan PPD Bentong" onerror="this.style.display='none'" style="height:${finalH}px;max-width:none;width:auto;object-fit:contain;margin:0 auto;mix-blend-mode:multiply;pointer-events:none;display:block;">`;
         }
 
         function renderOfficialAssets() {
@@ -2589,283 +2589,18 @@ function doPost(e) {
             const raw = document.getElementById(inputId)?.value.trim();
             if (!raw) return;
             const norm = normalizeDriveImageUrl(raw);
-            if (type === 'logo') localStorage.setItem('ppd_bentong_logo_data', norm);
-            else localStorage.setItem('ppd_bentong_sign_data', norm);
-            renderOfficialAssets();
-            showToast(`Pautan ${type === 'logo' ? 'Logo' : 'Tandatangan'} PPD berjaya disimpan!`, 'success');
-        }
-
-        /* ========================================================= */
-        /* MOD PENTADBIR PPD & NAVIGASI                              */
-        /* ========================================================= */
-        function switchMainMode(mode) {
-            const vTeacher = document.getElementById('view-teacher');
-            const vAdmin = document.getElementById('view-admin');
-            const bTeacher = document.getElementById('tab-mode-teacher');
-            const bAdmin = document.getElementById('tab-mode-admin');
-            const logoBtn = document.getElementById('header-logo-upload-btn');
-
-            if (mode === 'admin' && isAdminAuthenticated) {
-                vTeacher.classList.add('hidden');
-                vAdmin.classList.remove('hidden');
-                bAdmin.className = 'flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-brand-700 text-white shadow-xs transition';
-                bTeacher.className = 'flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-200 hover:text-white transition';
-                if (logoBtn) logoBtn.classList.remove('hidden');
-                refreshAllViews();
+            if (type === 'logo') {
+                localStorage.setItem('ppd_bentong_logo_data', norm);
+                renderOfficialAssets();
+                showToast('Pautan Logo PPD berjaya disimpan!', 'success');
             } else {
-                vAdmin.classList.add('hidden');
-                vTeacher.classList.remove('hidden');
-                bTeacher.className = 'flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-brand-700 text-white shadow-xs transition';
-                bAdmin.className = 'flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-200 hover:text-white transition';
-                if (logoBtn) logoBtn.classList.add('hidden');
-                updateTeacherSelectedEventInfo();
-            }
-        }
-
-        function requestAdminAccess() {
-            if (isAdminAuthenticated) {
-                switchMainMode('admin');
-                return;
-            }
-            document.getElementById('admin-login-error').classList.add('hidden');
-            document.getElementById('admin-password-input').value = '';
-            document.getElementById('admin-login-modal').classList.remove('hidden');
-        }
-
-        function closeAdminLoginModal() {
-            document.getElementById('admin-login-modal').classList.add('hidden');
-        }
-
-        function handleAdminLoginSubmit(e) {
-            e.preventDefault();
-            const entered = document.getElementById('admin-password-input').value;
-            const savedPass = localStorage.getItem('ppd_bentong_admin_pass') || 'ppdbentong2026';
-            if (entered === savedPass || entered === 'ppdbentong2026') {
-                isAdminAuthenticated = true;
-                const lockIcon = document.getElementById('admin-lock-icon');
-                if (lockIcon) lockIcon.className = 'fa-solid fa-unlock text-amber-300';
-                closeAdminLoginModal();
-                switchMainMode('admin');
-                showToast('Selamat datang ke Ruang Pentadbir PPD Bentong.', 'success');
-            } else {
-                const err = document.getElementById('admin-login-error');
-                err.textContent = 'Kata laluan tidak sah. Sila cuba lagi.';
-                err.classList.remove('hidden');
-            }
-        }
-
-        function lockAdminSession() {
-            isAdminAuthenticated = false;
-            const lockIcon = document.getElementById('admin-lock-icon');
-            if (lockIcon) lockIcon.className = 'fa-solid fa-lock';
-            switchMainMode('teacher');
-            showToast('Ruang Pentadbir PPD telah dikunci.', 'info');
-        }
-
-        function changeAdminPassword() {
-            const p = document.getElementById('new-admin-pass-input').value.trim();
-            if (p.length < 6) {
-                showToast('Kata laluan baharu mestilah sekurang-kurangnya 6 aksara.', 'warning');
-                return;
-            }
-            localStorage.setItem('ppd_bentong_admin_pass', p);
-            document.getElementById('new-admin-pass-input').value = '';
-            showToast('Kata laluan Pentadbir PPD berjaya dikemas kini!', 'success');
-        }
-
-        function scrollToAttendanceSection() {
-            document.getElementById('attendance-admin-section')?.scrollIntoView({ behavior: 'smooth' });
-        }
-
-        function scrollToESijilSection() {
-            document.getElementById('esijil-admin-section')?.scrollIntoView({ behavior: 'smooth' });
-        }
-
-        function printAdminReport() {
-            document.body.classList.remove('printing-cert');
-            window.print();
-        }
-
-        function exportToCSV() {
-            const headers = ['id', 'nama', 'gdrive', 'ic', 'telefon', 'delima', 'sekolah', 'kategori', 'gred', 'opsyen', 'jawatan', 'status', 'updatedAt'];
-            const rows = teachers.map(t => headers.map(h => `"${String(t[h] || '').replace(/"/g, '""')}"`).join(','));
-            const blob = new Blob(['\uFEFF' + [headers.join(','), ...rows].join('\n')], { type: 'text/csv;charset=utf-8;' });
-            const link = document.createElement('a');
-            link.href = URL.createObjectURL(blob);
-            link.download = `Direktori_GPI_GBA_Tahfiz_PPD_Bentong_${getTodayFormatted().replace(/\//g, '-')}.csv`;
-            link.click();
-        }
-
-        /* ========================================================= */
-        /* KPI, STATISTIK & CARTA                                    */
-        /* ========================================================= */
-        function renderDetailedStatistics() {
-            const active = teachers.filter(t => t.status === 'Sah / Aktif');
-            const pendingNew = teachers.filter(t => t.status === 'Menunggu Pengesahan PPD');
-            const pendingExit = teachers.filter(t => String(t.status || '').startsWith('Permohonan Keluar'));
-
-            const gpi = active.filter(t => t.kategori === 'GPI');
-            const gba = active.filter(t => t.kategori === 'GBA');
-            const tahfiz = active.filter(t => t.kategori === 'Tahfiz');
-            const schoolsSet = new Set(active.map(t => canonicalSchoolName(t.sekolah)).filter(Boolean));
-
-            const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
-            setTxt('kpi-total', active.length);
-            setTxt('kpi-gpi', gpi.length);
-            setTxt('kpi-gba', gba.length);
-            setTxt('kpi-tahfiz', tahfiz.length);
-            setTxt('kpi-schools', schoolsSet.size);
-            setTxt('kpi-pending', pendingNew.length + pendingExit.length);
-
-            const countLP = arr => {
-                const l = arr.filter(x => detectGenderFromIC(x.ic) === 'Lelaki').length;
-                return `${arr.length} (${l} L / ${arr.length - l} P)`;
-            };
-
-            const activeL = active.filter(t => detectGenderFromIC(t.ic) === 'Lelaki').length;
-            setTxt('stat-grand-total', teachers.length);
-            setTxt('stat-active-total-badge', active.length);
-            setTxt('stat-active-lelaki', activeL);
-            setTxt('stat-active-perempuan', active.length - activeL);
-            setTxt('stat-cat-gpi-lp', countLP(gpi));
-            setTxt('stat-cat-gba-lp', countLP(gba));
-            setTxt('stat-cat-tahfiz-lp', countLP(tahfiz));
-
-            const skList = active.filter(t => classifySchoolType(t.sekolah) === 'SK');
-            const sjkcList = active.filter(t => classifySchoolType(t.sekolah) === 'SJKC');
-            const sjktList = active.filter(t => classifySchoolType(t.sekolah) === 'SJKT');
-            const srTotal = skList.length + sjkcList.length + sjktList.length;
-
-            setTxt('stat-sr-total-badge', srTotal);
-            setTxt('stat-sr-total', srTotal);
-            setTxt('stat-sk-total', skList.length);
-            setTxt('stat-sjk-total', sjkcList.length + sjktList.length);
-            setTxt('stat-sjkc-total', sjkcList.length);
-            setTxt('stat-sjkt-total', sjktList.length);
-
-            const smList = active.filter(t => classifySchoolType(t.sekolah) === 'SM');
-            const ppdList = active.filter(t => classifySchoolType(t.sekolah) === 'PPD');
-            const smL = smList.filter(t => detectGenderFromIC(t.ic) === 'Lelaki').length;
-            const ppdL = ppdList.filter(t => detectGenderFromIC(t.ic) === 'Lelaki').length;
-
-            setTxt('stat-sm-ppd-badge', smList.length + ppdList.length);
-            setTxt('stat-sm-total', smList.length);
-            setTxt('stat-sm-lp', `${smL} L / ${smList.length - smL} P`);
-            setTxt('stat-ppd-total', ppdList.length);
-            setTxt('stat-ppd-lp', `${ppdL} L / ${ppdList.length - ppdL} P`);
-            setTxt('stat-new-pending', pendingNew.length);
-
-            const byExit = kw => teachers.filter(t => String(t.status || '').includes(kw));
-            const bersara = byExit('Bersara');
-            const keluar = byExit('Bertukar Keluar');
-            const berhenti = byExit('Berhenti');
-            const meninggal = byExit('Meninggal');
-            const exitAll = bersara.length + keluar.length + berhenti.length + meninggal.length;
-
-            const lpShort = arr => {
-                const l = arr.filter(x => detectGenderFromIC(x.ic) === 'Lelaki').length;
-                return `(${l} L / ${arr.length - l} P)`;
-            };
-            setTxt('stat-exit-all-badge', exitAll);
-            setTxt('stat-bersara-total', bersara.length);
-            setTxt('stat-bersara-lp', lpShort(bersara));
-            setTxt('stat-keluar-total', keluar.length);
-            setTxt('stat-keluar-lp', lpShort(keluar));
-            setTxt('stat-berhenti-total', berhenti.length);
-            setTxt('stat-berhenti-lp', lpShort(berhenti));
-            setTxt('stat-meninggal-total', meninggal.length);
-            setTxt('stat-meninggal-lp', lpShort(meninggal));
-        }
-
-        function renderCharts() {
-            const active = teachers.filter(t => t.status === 'Sah / Aktif');
-            if (typeof Chart === 'undefined') return;
-
-            const destroyChart = key => { if (chartInstances[key]) { chartInstances[key].destroy(); delete chartInstances[key]; } };
-
-            // 1. Kategori
-            destroyChart('kategori');
-            const ctxKat = document.getElementById('chartKategori');
-            if (ctxKat) {
-                chartInstances.kategori = new Chart(ctxKat, {
-                    type: 'doughnut',
-                    data: {
-                        labels: ['GPI', 'GBA', 'Tahfiz'],
-                        datasets: [{
-                            data: [
-                                active.filter(t => t.kategori === 'GPI').length,
-                                active.filter(t => t.kategori === 'GBA').length,
-                                active.filter(t => t.kategori === 'Tahfiz').length
-                            ],
-                            backgroundColor: ['#059669', '#0284c7', '#7c3aed']
-                        }]
-                    },
-                    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } }
-                });
-            }
-
-            // 2. Gred SSPA
-            destroyChart('gred');
-            const greds = ['DG5', 'DG6', 'DG7', 'DG8', 'DG9', 'DG10', 'DG12', 'DG13', 'DG14'];
-            const gredCounts = greds.map(g => active.filter(t => t.gred === g).length);
-            const ctxGred = document.getElementById('chartGred');
-            if (ctxGred) {
-                chartInstances.gred = new Chart(ctxGred, {
-                    type: 'bar',
-                    data: {
-                        labels: greds,
-                        datasets: [{ label: 'Bilangan', data: gredCounts, backgroundColor: '#0d9488', borderRadius: 6 }]
-                    },
-                    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
-                });
-            }
-            const gredListEl = document.getElementById('gred-summary-list');
-            if (gredListEl) {
-                gredListEl.innerHTML = greds.map((g, i) => `
-                    <div class="flex items-center justify-between text-xs px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-100">
-                        <span class="font-bold text-slate-700">${g}</span>
-                        <span class="font-extrabold text-brand-800">${gredCounts[i]} orang</span>
-                    </div>
-                `).join('');
-            }
-
-            // 3. Sekolah Top 12
-            destroyChart('sekolah');
-            const schoolMap = {};
-            active.forEach(t => {
-                const s = canonicalSchoolName(t.sekolah) || 'TIDAK DINYATAKAN';
-                schoolMap[s] = (schoolMap[s] || 0) + 1;
-            });
-            const sortedSchools = Object.entries(schoolMap).sort((a, b) => b[1] - a[1]).slice(0, 12);
-            const ctxSek = document.getElementById('chartSekolah');
-            if (ctxSek) {
-                chartInstances.sekolah = new Chart(ctxSek, {
-                    type: 'bar',
-                    data: {
-                        labels: sortedSchools.map(x => x[0]),
-                        datasets: [{ label: 'Guru Aktif', data: sortedSchools.map(x => x[1]), backgroundColor: '#047857', borderRadius: 6 }]
-                    },
-                    options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
-                });
-            }
-
-            // 4. Jawatan
-            destroyChart('jawatan');
-            const jawatanMap = {};
-            active.forEach(t => {
-                const j = t.jawatan || 'GPI Biasa';
-                jawatanMap[j] = (jawatanMap[j] || 0) + 1;
-            });
-            const sortedJawatan = Object.entries(jawatanMap).sort((a, b) => b[1] - a[1]);
-            const ctxJaw = document.getElementById('chartJawatan');
-            if (ctxJaw) {
-                chartInstances.jawatan = new Chart(ctxJaw, {
-                    type: 'bar',
-                    data: {
-                        labels: sortedJawatan.map(x => x[0]),
-                        datasets: [{ label: 'Bilangan', data: sortedJawatan.map(x => x[1]), backgroundColor: '#d97706', borderRadius: 6 }]
-                    },
-                    options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
+                localStorage.setItem('ppd_bentong_sign_data', norm);
+                trimAndMakeTransparentSignature(norm, function(cleanedDataUrl) {
+                    if (cleanedDataUrl && cleanedDataUrl.startsWith('data:image')) {
+                        localStorage.setItem('ppd_bentong_sign_data', cleanedDataUrl);
+                    }
+                    renderOfficialAssets();
+                    showToast('Pautan Tandatangan PPD berjaya disimpan & dioptimumkan!', 'success');
                 });
             }
         }
@@ -3847,12 +3582,12 @@ function doPost(e) {
             setTxt('prev-cert-venue', sample.venue);
 
             const signSlot = document.getElementById('prev-cert-sign-slot');
-            if (signSlot) signSlot.innerHTML = buildSignImgHtml(34);
+            if (signSlot) signSlot.innerHTML = buildSignImgHtml(76);
         }
 
         function buildSingleCertificatePageHtml(c) {
             const logoSrc = getOfficialLogoData();
-            const signHtml = buildSignImgHtml(68);
+            const signHtml = buildSignImgHtml(135);
             return `
                 <div class="cert-page">
                     <div style="width:190mm;height:275mm;border:8px double #b45309;padding:14mm 16mm;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;text-align:center;background:#ffffff;">
@@ -3878,8 +3613,8 @@ function doPost(e) {
                             </div>
                         </div>
                         <div style="display:flex;flex-direction:column;align-items:center;">
-                            <div style="min-height:24mm;display:flex;align-items:flex-end;justify-content:center;margin-bottom:2mm;">${signHtml}</div>
-                            <div style="width:82mm;border-top:1.5px solid #475569;padding-top:2mm;">
+                            <div style="min-height:32mm;display:flex;align-items:flex-end;justify-content:center;margin-bottom:-2mm;overflow:visible;">${signHtml}</div>
+                            <div style="width:88mm;border-top:1.5px solid #475569;padding-top:2mm;position:relative;z-index:10;">
                                 <div style="font-size:11pt;font-weight:800;color:#0f172a;text-transform:uppercase;">HANIFAH BIN VEERANKUTTY, SMP</div>
                                 <div style="font-size:9.5pt;font-weight:600;color:#334155;">Pegawai Pendidikan Daerah Bentong</div>
                                 <div style="font-size:9.5pt;font-weight:600;color:#334155;">Pejabat Pendidikan Daerah Bentong</div>
@@ -4258,6 +3993,328 @@ function doPost(e) {
                     win.document.write(`<html><head><title>${title}</title></head><body style="margin:0;">${slidesHtml}</body></html>`);
                     win.document.close();
                 }
+            }
+        }
+
+        /* ========================================================= */
+        /* NAVIGASI PENTADBIR, STATISTIK TERPERINCI & CARTA ANALISIS */
+        /* ========================================================= */
+        function switchMainMode(mode) {
+            const viewAdmin = document.getElementById('view-admin');
+            const viewTeacher = document.getElementById('view-teacher');
+            const tabAdmin = document.getElementById('tab-mode-admin');
+            const tabTeacher = document.getElementById('tab-mode-teacher');
+            const headerUploadBtn = document.getElementById('header-logo-upload-btn');
+
+            if (mode === 'admin') {
+                if (!isAdminAuthenticated) {
+                    requestAdminAccess();
+                    return;
+                }
+                if (viewAdmin) viewAdmin.classList.remove('hidden');
+                if (viewTeacher) viewTeacher.classList.add('hidden');
+                if (tabAdmin) tabAdmin.className = 'flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-brand-700 text-white shadow-xs transition';
+                if (tabTeacher) tabTeacher.className = 'flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-200 hover:text-white transition';
+                if (headerUploadBtn) headerUploadBtn.classList.remove('hidden');
+                refreshAllViews();
+            } else {
+                if (viewAdmin) viewAdmin.classList.add('hidden');
+                if (viewTeacher) viewTeacher.classList.remove('hidden');
+                if (tabTeacher) tabTeacher.className = 'flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-brand-700 text-white shadow-xs transition';
+                if (tabAdmin) tabAdmin.className = 'flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-200 hover:text-white transition';
+                if (headerUploadBtn) headerUploadBtn.classList.add('hidden');
+            }
+        }
+
+        function requestAdminAccess() {
+            if (isAdminAuthenticated) {
+                switchMainMode('admin');
+                return;
+            }
+            const modal = document.getElementById('admin-login-modal');
+            const err = document.getElementById('admin-login-error');
+            const inp = document.getElementById('admin-password-input');
+            if (err) err.classList.add('hidden');
+            if (inp) inp.value = '';
+            if (modal) modal.classList.remove('hidden');
+        }
+
+        function closeAdminLoginModal() {
+            const modal = document.getElementById('admin-login-modal');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        function getAdminPassword() {
+            return localStorage.getItem('ppd_bentong_admin_pass') || 'ppdbentong2026';
+        }
+
+        function handleAdminLoginSubmit(e) {
+            e.preventDefault();
+            const entered = document.getElementById('admin-password-input')?.value || '';
+            const err = document.getElementById('admin-login-error');
+            if (entered === getAdminPassword()) {
+                isAdminAuthenticated = true;
+                const lockIcon = document.getElementById('admin-lock-icon');
+                if (lockIcon) lockIcon.className = 'fa-solid fa-lock-open text-amber-300';
+                closeAdminLoginModal();
+                switchMainMode('admin');
+                showToast('Selamat datang ke Ruang Pentadbir PPD Bentong!', 'success');
+            } else if (err) {
+                err.textContent = 'Kata laluan pentadbir tidak tepat. Sila cuba semula.';
+                err.classList.remove('hidden');
+            }
+        }
+
+        function lockAdminSession() {
+            isAdminAuthenticated = false;
+            const lockIcon = document.getElementById('admin-lock-icon');
+            if (lockIcon) lockIcon.className = 'fa-solid fa-lock';
+            switchMainMode('teacher');
+            showToast('Sesi Pentadbir PPD telah dikunci semula.', 'info');
+        }
+
+        function changeAdminPassword() {
+            const val = document.getElementById('new-admin-pass-input')?.value.trim() || '';
+            if (val.length < 6) {
+                showToast('Kata laluan baharu mestilah sekurang-kurangnya 6 aksara.', 'warning');
+                return;
+            }
+            localStorage.setItem('ppd_bentong_admin_pass', val);
+            document.getElementById('new-admin-pass-input').value = '';
+            showToast('Kata laluan Ruang Pentadbir PPD berjaya dikemas kini!', 'success');
+        }
+
+        function scrollToAttendanceSection() {
+            document.getElementById('attendance-admin-section')?.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function scrollToESijilSection() {
+            document.getElementById('esijil-admin-section')?.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function toggleAllReportFields(checked) {
+            document.querySelectorAll('.rep-field-cb').forEach(cb => { cb.checked = checked; });
+        }
+
+        function presetNameAndSchoolOnly() {
+            document.querySelectorAll('.rep-field-cb').forEach(cb => {
+                cb.checked = (cb.value === 'nama' || cb.value === 'sekolah');
+            });
+        }
+
+        function exportToCSV() {
+            const headers = ['Bil', 'Nama Penuh', 'No KP', 'Jantina', 'No Telefon', 'Email DELIMa', 'Kod Sekolah', 'Sekolah / Tempat Bertugas', 'Kategori', 'Gred SSPA', 'Opsyen', 'Jawatan', 'Status'];
+            const rows = teachers.map((t, i) => [
+                i + 1,
+                t.nama,
+                t.ic,
+                detectGenderFromIC(t.ic),
+                t.telefon,
+                t.delima,
+                getSchoolCode(t.sekolah),
+                canonicalSchoolName(t.sekolah),
+                t.kategori,
+                t.gred,
+                t.opsyen,
+                t.jawatan,
+                t.status
+            ]);
+            const csv = [headers, ...rows].map(r => r.map(v => `"${String(v || '').replace(/"/g, '""')}"`).join(',')).join('\n');
+            const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = `Direktori_GPI_GBA_Tahfiz_PPD_Bentong_${getTodayFormatted().replace(/\//g, '-')}.csv`;
+            link.click();
+            showToast('Fail Excel (CSV) direktori lengkap berjaya dimuat turun!', 'success');
+        }
+
+        function printAdminReport() {
+            window.print();
+        }
+
+        function renderDetailedStatistics() {
+            const active = teachers.filter(t => t.status === 'Sah / Aktif');
+            const gpiList = active.filter(t => t.kategori === 'GPI');
+            const gbaList = active.filter(t => t.kategori === 'GBA');
+            const tahfizList = active.filter(t => t.kategori === 'Tahfiz');
+            const uniqueSchools = new Set(active.map(t => canonicalSchoolName(t.sekolah)).filter(Boolean));
+            const pendingNewCount = teachers.filter(t => t.status === 'Menunggu Pengesahan PPD').length;
+            const pendingExitCount = teachers.filter(t => String(t.status || '').startsWith('Permohonan Keluar')).length;
+
+            const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+            setTxt('kpi-total', active.length);
+            setTxt('kpi-gpi', gpiList.length);
+            setTxt('kpi-gba', gbaList.length);
+            setTxt('kpi-tahfiz', tahfizList.length);
+            setTxt('kpi-schools', uniqueSchools.size);
+            setTxt('kpi-pending', pendingNewCount + pendingExitCount);
+
+            setTxt('stat-grand-total', teachers.length);
+            setTxt('stat-active-total-badge', active.length);
+
+            const countLP = list => {
+                const l = list.filter(x => detectGenderFromIC(x.ic) === 'Lelaki').length;
+                const p = list.length - l;
+                return { l, p, text: `${list.length} (${l} L / ${p} P)` };
+            };
+
+            const activeLP = countLP(active);
+            setTxt('stat-active-lelaki', activeLP.l);
+            setTxt('stat-active-perempuan', activeLP.p);
+            setTxt('stat-cat-gpi-lp', countLP(gpiList).text);
+            setTxt('stat-cat-gba-lp', countLP(gbaList).text);
+            setTxt('stat-cat-tahfiz-lp', countLP(tahfizList).text);
+
+            const skList = active.filter(t => classifySchoolType(t.sekolah) === 'SK');
+            const sjkcList = active.filter(t => classifySchoolType(t.sekolah) === 'SJKC');
+            const sjktList = active.filter(t => classifySchoolType(t.sekolah) === 'SJKT');
+            const sjkTotal = sjkcList.length + sjktList.length;
+            const srTotal = skList.length + sjkTotal;
+
+            setTxt('stat-sr-total-badge', srTotal);
+            setTxt('stat-sr-total', srTotal);
+            setTxt('stat-sk-total', skList.length);
+            setTxt('stat-sjk-total', sjkTotal);
+            setTxt('stat-sjkc-total', sjkcList.length);
+            setTxt('stat-sjkt-total', sjktList.length);
+
+            const smList = active.filter(t => classifySchoolType(t.sekolah) === 'SM');
+            const ppdList = active.filter(t => classifySchoolType(t.sekolah) === 'PPD');
+            const smLP = countLP(smList);
+            const ppdLP = countLP(ppdList);
+
+            setTxt('stat-sm-ppd-badge', smList.length + ppdList.length);
+            setTxt('stat-sm-total', smList.length);
+            setTxt('stat-sm-lp', `${smLP.l} L / ${smLP.p} P`);
+            setTxt('stat-ppd-total', ppdList.length);
+            setTxt('stat-ppd-lp', `${ppdLP.l} L / ${ppdLP.p} P`);
+            setTxt('stat-new-pending', pendingNewCount);
+
+            const exitRecords = teachers.filter(t => String(t.status || '').includes('Arkib') || String(t.status || '').startsWith('Permohonan Keluar'));
+            const byExitReason = kw => exitRecords.filter(t => String(t.status || '').toLowerCase().includes(kw));
+            const rBersara = byExitReason('bersara');
+            const rKeluar = byExitReason('bertukar');
+            const rBerhenti = byExitReason('berhenti');
+            const rMeninggal = byExitReason('meninggal');
+
+            setTxt('stat-exit-all-badge', exitRecords.length);
+            setTxt('stat-bersara-total', rBersara.length);
+            setTxt('stat-bersara-lp', `(${countLP(rBersara).l} L / ${countLP(rBersara).p} P)`);
+            setTxt('stat-keluar-total', rKeluar.length);
+            setTxt('stat-keluar-lp', `(${countLP(rKeluar).l} L / ${countLP(rKeluar).p} P)`);
+            setTxt('stat-berhenti-total', rBerhenti.length);
+            setTxt('stat-berhenti-lp', `(${countLP(rBerhenti).l} L / ${countLP(rBerhenti).p} P)`);
+            setTxt('stat-meninggal-total', rMeninggal.length);
+            setTxt('stat-meninggal-lp', `(${countLP(rMeninggal).l} L / ${countLP(rMeninggal).p} P)`);
+        }
+
+        function renderCharts() {
+            if (typeof Chart === 'undefined') return;
+            const active = teachers.filter(t => t.status === 'Sah / Aktif');
+
+            // 1. Carta Kategori
+            const ctxKat = document.getElementById('chartKategori');
+            if (ctxKat) {
+                if (chartInstances.kat) chartInstances.kat.destroy();
+                const gpi = active.filter(t => t.kategori === 'GPI').length;
+                const gba = active.filter(t => t.kategori === 'GBA').length;
+                const tahfiz = active.filter(t => t.kategori === 'Tahfiz').length;
+                chartInstances.kat = new Chart(ctxKat, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['GPI', 'GBA', 'Tahfiz'],
+                        datasets: [{
+                            data: [gpi, gba, tahfiz],
+                            backgroundColor: ['#059669', '#0284c7', '#7c3aed'],
+                            borderWidth: 2
+                        }]
+                    },
+                    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } }
+                });
+            }
+
+            // 2. Carta Gred SSPA
+            const greds = ['DG5', 'DG6', 'DG7', 'DG8', 'DG9', 'DG10', 'DG12', 'DG13', 'DG14'];
+            const gredCounts = greds.map(g => active.filter(t => t.gred === g).length);
+            const sumList = document.getElementById('gred-summary-list');
+            if (sumList) {
+                sumList.innerHTML = greds.map((g, i) => `
+                    <div class="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-100 text-xs">
+                        <span class="font-bold text-slate-700">${g}</span>
+                        <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-900 font-extrabold">${gredCounts[i]} orang</span>
+                    </div>
+                `).join('');
+            }
+            const ctxGred = document.getElementById('chartGred');
+            if (ctxGred) {
+                if (chartInstances.gred) chartInstances.gred.destroy();
+                chartInstances.gred = new Chart(ctxGred, {
+                    type: 'bar',
+                    data: {
+                        labels: greds,
+                        datasets: [{
+                            label: 'Bilangan Guru',
+                            data: gredCounts,
+                            backgroundColor: '#047857',
+                            borderRadius: 6
+                        }]
+                    },
+                    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { precision: 0 } } } }
+                });
+            }
+
+            // 3. Carta Taburan Sekolah (15 Teratas)
+            const ctxSek = document.getElementById('chartSekolah');
+            if (ctxSek) {
+                if (chartInstances.sek) chartInstances.sek.destroy();
+                const mapSek = {};
+                active.forEach(t => {
+                    const s = canonicalSchoolName(t.sekolah) || 'LAIN-LAIN';
+                    mapSek[s] = (mapSek[s] || 0) + 1;
+                });
+                const sortedSek = Object.entries(mapSek).sort((a, b) => b[1] - a[1]).slice(0, 15);
+                chartInstances.sek = new Chart(ctxSek, {
+                    type: 'bar',
+                    data: {
+                        labels: sortedSek.map(x => x[0]),
+                        datasets: [{
+                            label: 'Bilangan Aktif',
+                            data: sortedSek.map(x => x[1]),
+                            backgroundColor: '#0d9488',
+                            borderRadius: 6
+                        }]
+                    },
+                    options: {
+                        indexAxis: 'y',
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { display: false } },
+                        scales: { x: { beginAtZero: true, ticks: { precision: 0 } } }
+                    }
+                });
+            }
+
+            // 4. Carta Jawatan
+            const ctxJaw = document.getElementById('chartJawatan');
+            if (ctxJaw) {
+                if (chartInstances.jaw) chartInstances.jaw.destroy();
+                const mapJaw = {};
+                active.forEach(t => {
+                    const j = t.jawatan || 'GPI Biasa';
+                    mapJaw[j] = (mapJaw[j] || 0) + 1;
+                });
+                const sortedJaw = Object.entries(mapJaw).sort((a, b) => b[1] - a[1]);
+                chartInstances.jaw = new Chart(ctxJaw, {
+                    type: 'pie',
+                    data: {
+                        labels: sortedJaw.map(x => x[0]),
+                        datasets: [{
+                            data: sortedJaw.map(x => x[1]),
+                            backgroundColor: ['#059669', '#0284c7', '#d97706', '#7c3aed', '#dc2626', '#0d9488', '#4f46e5', '#db2777']
+                        }]
+                    },
+                    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 10 } } } } }
+                });
             }
         }
 
